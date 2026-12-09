@@ -286,7 +286,7 @@ export function ResourceManager({
           role="dialog"
           aria-modal="true"
         >
-          <div className="glass my-6 w-full max-w-3xl rounded-2xl p-5 shadow-2xl sm:p-6">
+          <div className="glass my-6 w-full max-w-4xl rounded-2xl p-5 shadow-2xl sm:p-6">
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-lg font-bold">

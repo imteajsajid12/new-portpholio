@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { assetUrl } from '@/lib/assets';
 import { cn } from '@/lib/utils';
 import type { BlogPost } from '@/lib/types';
 
@@ -10,14 +11,25 @@ export function BlogCard({ post }: { post: BlogPost }) {
       aria-label={`Read article: ${post.title}`}
     >
       <div className={cn('relative aspect-video overflow-hidden bg-gradient-to-br', post.gradient)}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <i
-            className={cn(
-              post.icon,
-              'text-8xl text-white/30 transition-transform duration-500 group-hover:scale-110',
-            )}
+        {post.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={assetUrl(post.imageUrl)}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-        </div>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <i
+              className={cn(
+                post.icon,
+                'text-8xl text-white/30 transition-transform duration-500 group-hover:scale-110',
+              )}
+            />
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent" />
         <div className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-xs">
           <i className={cn(post.categoryIcon, post.categoryAccent, 'mr-1')} /> {post.category}
         </div>

@@ -1,17 +1,19 @@
 import Link from 'next/link';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { BrandName, initialOf } from '@/components/ui/BrandName';
 
-export function BlogHeader() {
+export function BlogHeader({ name }: { name: string }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 glass shadow-lg">
       <div className="mx-auto flex h-20 max-w-4xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white transition-transform group-hover:scale-110">
-            A
+            {initialOf(name)}
           </div>
-          <span className="hidden text-lg font-bold sm:block">
-            Alex<span className="gradient-text">.dev</span>
-          </span>
+          <BrandName
+            name={name}
+            className="hidden max-w-[14rem] truncate text-lg font-bold sm:block"
+          />
         </Link>
 
         <div className="flex items-center gap-3">

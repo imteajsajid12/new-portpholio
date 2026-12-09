@@ -21,7 +21,7 @@ export default async function HomePage() {
   return (
     <>
       <Background />
-      <Navbar resumeUrl={data.profile.resumeUrl} social={data.profile.social} />
+      <Navbar name={data.profile.name} resumeUrl={data.profile.resumeUrl} social={data.profile.social} />
 
       <main>
         <Hero profile={data.profile} />

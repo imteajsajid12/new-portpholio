@@ -1,10 +1,8 @@
 'use client';
 
 import { ResourceManager } from '@/components/admin/ResourceManager';
+import { assetUrl } from '@/lib/assets';
 import type { FieldConfig } from '@/components/admin/admin-form';
-
-const CONTENT_HELP =
-  'JSON array of blocks. Supported: { "type": "paragraph", "text" }, { "type": "heading", "level": 2|3, "text" }, { "type": "list", "items": ["..."], "ordered"?: true }, { "type": "code", "language": "ts", "code": "..." }, { "type": "quote", "text", "cite"?: "..." }';
 
 const FIELDS: FieldConfig[] = [
   { key: 'id', label: 'Slug / ID', required: true, help: 'Used in /blog/<id>.' },
@@ -19,8 +17,22 @@ const FIELDS: FieldConfig[] = [
   { key: 'gradient', label: 'Gradient classes' },
   { key: 'url', label: 'URL', help: 'Should match /blog/<id>.' },
   { key: 'excerpt', label: 'Excerpt', type: 'textarea', span: 2 },
+  {
+    key: 'imageUrl',
+    label: 'Cover image / thumbnail',
+    type: 'image',
+    span: 2,
+    help: 'Shown on the blog card and article page. A 16:9 image works best.',
+  },
   { key: 'tags', label: 'Tags', type: 'tags', span: 2, help: 'Comma separated.' },
-  { key: 'content', label: 'Content blocks', type: 'json', span: 2, help: CONTENT_HELP },
+  {
+    key: 'content',
+    label: 'Article content',
+    type: 'blogBlocks',
+    span: 2,
+    required: true,
+    help: 'Write and format the article. Add headings, lists, code, quotes, and inline images.',
+  },
 ];
 
 const EMPTY = {
@@ -36,6 +48,7 @@ const EMPTY = {
   icon: 'fas fa-brain',
   author: 'Alex Morgan',
   url: '/blog/',
+  imageUrl: '',
   tags: [] as string[],
   content: [] as unknown[],
 };
@@ -52,6 +65,22 @@ export default function AdminBlogPage() {
       fields={FIELDS}
       emptyItem={EMPTY}
       columns={[
+        {
+          key: 'imageUrl',
+          label: 'Cover',
+          render: (item) => {
+            const image = String(item.imageUrl ?? '');
+            return image ? (
+              <span
+                className="block h-10 w-16 rounded-lg border border-white/10 bg-cover bg-center"
+                style={{ backgroundImage: `url(${assetUrl(image)})` }}
+                aria-hidden="true"
+              />
+            ) : (
+              <span className="text-gray-500">—</span>
+            );
+          },
+        },
         { key: 'title', label: 'Title' },
         { key: 'category', label: 'Category' },
         { key: 'date', label: 'Date' },

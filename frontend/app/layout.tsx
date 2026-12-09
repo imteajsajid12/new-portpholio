@@ -2,20 +2,38 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { ToastProvider } from '@/components/ui/Toast';
+import { getProfile } from '@/lib/api';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'Alex Morgan — Software Engineer Portfolio',
-  description:
-    'Alex Morgan — Full-Stack Software Engineer crafting elegant, scalable digital experiences.',
-  authors: [{ name: 'Alex Morgan' }],
-  openGraph: {
-    title: 'Alex Morgan — Software Engineer Portfolio',
-    description:
-      'Alex Morgan — Full-Stack Software Engineer crafting elegant, scalable digital experiences.',
-    type: 'website',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfile();
+  const name = profile.name.trim() || 'Portfolio';
+  const role = profile.role.trim();
+  const title = role ? `${name} — ${role}` : name;
+  const cleanBio = profile.bio.replace(/\s+/g, ' ').trim();
+  const description =
+    cleanBio.length > 160 ? `${cleanBio.slice(0, 157).trimEnd()}...` : cleanBio || `${name} — ${role}.`;
+
+  return {
+    title: {
+      default: title,
+      template: `%s — ${name}`,
+    },
+    description,
+    authors: [{ name }],
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      siteName: name,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

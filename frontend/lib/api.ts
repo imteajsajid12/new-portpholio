@@ -1,5 +1,5 @@
-import { blog as fallbackBlog, portfolio as fallbackData } from './data';
-import type { BlogPost, PortfolioData } from './types';
+import { blog as fallbackBlog, portfolio as fallbackData, profile as fallbackProfile } from './data';
+import type { BlogPost, PortfolioData, Profile } from './types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
@@ -23,6 +23,14 @@ async function fetchJson<T>(path: string, timeoutMs = 3000): Promise<T | null> {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Loads the public profile used for branding, navigation and page metadata.
+ */
+export async function getProfile(): Promise<Profile> {
+  const data = await fetchJson<Profile>('/api/profile');
+  return data ?? fallbackProfile;
 }
 
 /**

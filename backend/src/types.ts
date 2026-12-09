@@ -95,7 +95,8 @@ export type ContentBlock =
   | { type: 'heading'; level: 2 | 3; text: string }
   | { type: 'list'; ordered?: boolean; items: string[] }
   | { type: 'code'; language: string; code: string }
-  | { type: 'quote'; text: string; cite?: string };
+  | { type: 'quote'; text: string; cite?: string }
+  | { type: 'image'; src: string; alt?: string; caption?: string };
 
 export interface BlogPost {
   id: string;
@@ -110,8 +111,10 @@ export interface BlogPost {
   icon: string;
   author: string;
   url: string;
+  imageUrl?: string;
   tags: string[];
   content: ContentBlock[];
+  contentHtml?: string;
 }
 
 export interface Repo {

@@ -1,5 +1,6 @@
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { BackToTop } from '@/components/ui/BackToTop';
+import { BrandName, initialOf } from '@/components/ui/BrandName';
 import type { Profile } from '@/lib/types';
 
 interface FooterProps {
@@ -21,15 +22,13 @@ export function Footer({ profile }: FooterProps) {
           <div className="md:col-span-2">
             <div className="mb-4 flex items-center gap-2">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
-                A
+                {initialOf(profile.name)}
               </div>
-              <span className="text-lg font-bold">
-                Alex<span className="gradient-text">.dev</span>
-              </span>
+              <BrandName name={profile.name} className="text-lg font-bold" />
             </div>
             <p className="mb-4 max-w-md text-sm leading-relaxed text-gray-400">
-              Full-Stack Software Engineer passionate about building beautiful, performant, and
-              accessible digital experiences.
+              {profile.role} passionate about building beautiful, performant, and accessible
+              digital experiences.
             </p>
             <SocialLinks
               links={profile.social}
@@ -66,7 +65,7 @@ export function Footer({ profile }: FooterProps) {
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-sm text-gray-400">
-            © {new Date().getFullYear()} Alex Morgan. Crafted with{' '}
+            © {new Date().getFullYear()} {profile.name}. Crafted with{' '}
             <i className="fas fa-heart text-red-400" /> and lots of ☕
           </p>
           <BackToTop />

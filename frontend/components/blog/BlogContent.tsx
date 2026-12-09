@@ -1,3 +1,4 @@
+import { assetUrl } from '@/lib/assets';
 import type { ContentBlock } from '@/lib/types';
 
 export function BlogContent({ blocks }: { blocks: ContentBlock[] }) {
@@ -71,6 +72,24 @@ export function BlogContent({ blocks }: { blocks: ContentBlock[] }) {
                   <footer className="mt-2 text-sm not-italic text-gray-500">— {block.cite}</footer>
                 ) : null}
               </blockquote>
+            );
+
+          case 'image':
+            return (
+              <figure key={index} className="space-y-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetUrl(block.src)}
+                  alt={block.alt ?? ''}
+                  loading="lazy"
+                  className="w-full rounded-2xl border border-white/10 object-cover"
+                />
+                {block.caption ? (
+                  <figcaption className="text-center text-sm text-gray-500">
+                    {block.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
             );
 
           default:

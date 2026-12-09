@@ -9,7 +9,13 @@ import { AdminShell } from './AdminShell';
 
 type State = 'loading' | 'ready' | 'error';
 
-export function AdminGuard({ children }: { children: ReactNode }) {
+export function AdminGuard({
+  portfolioName,
+  children,
+}: {
+  portfolioName: string;
+  children: ReactNode;
+}) {
   const router = useRouter();
   const [state, setState] = useState<State>('loading');
   const [admin, setAdmin] = useState<AdminUser | null>(null);
@@ -72,5 +78,9 @@ export function AdminGuard({ children }: { children: ReactNode }) {
     );
   }
 
-  return <AdminShell admin={admin}>{children}</AdminShell>;
+  return (
+    <AdminShell admin={admin} portfolioName={portfolioName}>
+      {children}
+    </AdminShell>
+  );
 }

@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { Background } from '@/components/layout/Background';
 import { LoginForm } from '@/components/admin/LoginForm';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
-  title: 'Admin Login — Alex Morgan',
+  title: 'Admin Login',
   robots: { index: false, follow: false },
 };
 

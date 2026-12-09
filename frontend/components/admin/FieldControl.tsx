@@ -2,6 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
+import { assetUrl } from '@/lib/assets';
+import { BlogBlockEditor } from './BlogBlockEditor';
 import { HeroTechField } from './HeroTechField';
 import { cn } from '@/lib/utils';
 import { errorMessage, type DraftState, type FieldConfig } from './admin-form';
@@ -90,7 +92,7 @@ export function FieldControl({
             className="group relative h-24 w-24 overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition hover:border-brand-500/50 disabled:opacity-70"
             aria-label="Upload profile photo"
           >
-            <Avatar name={fallbackText ?? ''} src={image} className="h-full w-full text-2xl" />
+            <Avatar name={fallbackText ?? ''} src={assetUrl(image)} className="h-full w-full text-2xl" />
             <span
               className={cn(
                 'absolute inset-0 flex items-center justify-center bg-slate-950/60 text-xs font-medium text-white transition',
@@ -153,6 +155,138 @@ export function FieldControl({
 
         {field.help ? <p className="mt-2 text-xs text-gray-500">{field.help}</p> : null}
       </div>
+    );
+  }
+
+  if (field.type === 'image') {
+    const image = String(value ?? '');
+    const busy = uploading || disabled;
+
+    async function handleFile(file: File | undefined) {
+      if (!file || !onUpload) return;
+      if (!/^image\/(png|jpe?g|webp|gif)$/i.test(file.type)) {
+        setUploadError('Use a PNG, JPEG, WebP or GIF image.');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        setUploadError('Image must be 5 MB or smaller.');
+        return;
+      }
+
+      setUploading(true);
+      setUploadError('');
+      try {
+        const url = await onUpload(file);
+        onChange(url);
+      } catch (err) {
+        setUploadError(errorMessage(err));
+      } finally {
+        setUploading(false);
+      }
+    }
+
+    return (
+      <div>
+        {label}
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
+          <button
+            type="button"
+            onClick={() => fileInput.current?.click()}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => {
+              event.preventDefault();
+              void handleFile(event.dataTransfer.files[0]);
+            }}
+            disabled={busy}
+            className="group relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-white/5 transition hover:border-brand-500/50 disabled:opacity-70"
+            aria-label="Upload cover image"
+          >
+            {image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={assetUrl(image)} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <span className="flex h-full flex-col items-center justify-center gap-2 text-xs text-gray-500">
+                <i className="fas fa-image text-2xl" />
+                Upload a cover image
+              </span>
+            )}
+            <span
+              className={cn(
+                'absolute inset-0 flex items-center justify-center bg-slate-950/60 text-xs font-medium text-white transition',
+                uploading ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+              )}
+            >
+              {uploading ? (
+                <i className="fas fa-spinner fa-spin" />
+              ) : (
+                <>
+                  <i className="fas fa-camera mr-1" /> Change
+                </>
+              )}
+            </span>
+          </button>
+
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => fileInput.current?.click()}
+                disabled={busy}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium transition hover:bg-white/10 disabled:opacity-60"
+              >
+                <i className="fas fa-upload" /> {image ? 'Replace image' : 'Upload image'}
+              </button>
+              {image ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange('');
+                    setUploadError('');
+                  }}
+                  disabled={busy}
+                  className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs font-medium text-red-400 transition hover:bg-red-500/20 disabled:opacity-60"
+                >
+                  <i className="fas fa-trash" /> Remove
+                </button>
+              ) : null}
+            </div>
+            <p className="text-xs text-gray-500">
+              PNG, JPEG, WebP or GIF · up to 5 MB. Recommended 1200×675 (16:9).
+            </p>
+            {uploadError ? <p className="text-xs text-red-400">{uploadError}</p> : null}
+            {error ? <p className="text-xs text-red-400">{error}</p> : null}
+          </div>
+        </div>
+
+        <input
+          ref={fileInput}
+          id={id}
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          className="sr-only"
+          onChange={(event) => {
+            void handleFile(event.target.files?.[0]);
+            event.target.value = '';
+          }}
+        />
+
+        {field.help ? <p className="mt-2 text-xs text-gray-500">{field.help}</p> : null}
+      </div>
+    );
+  }
+
+  if (field.type === 'blogBlocks') {
+    return (
+      <BlogBlockEditor
+        label={field.label}
+        value={value}
+        error={error}
+        help={field.help}
+        required={field.required}
+        disabled={disabled}
+        onUpload={onUpload}
+        onChange={onChange}
+      />
     );
   }
 

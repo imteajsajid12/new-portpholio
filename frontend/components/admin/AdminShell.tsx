@@ -7,6 +7,7 @@ import { adminApi, type AdminUser } from '@/lib/admin-api';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/utils';
+import { BrandName, initialOf } from '@/components/ui/BrandName';
 
 const NAV = [
   { href: '/admin', label: 'Dashboard', icon: 'fa-gauge-high' },
@@ -24,7 +25,15 @@ function isActive(pathname: string, href: string): boolean {
   return href === '/admin' ? pathname === '/admin' : pathname.startsWith(href);
 }
 
-export function AdminShell({ admin, children }: { admin: AdminUser; children: ReactNode }) {
+export function AdminShell({
+  admin,
+  portfolioName,
+  children,
+}: {
+  admin: AdminUser;
+  portfolioName: string;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const toast = useToast();
@@ -60,12 +69,13 @@ export function AdminShell({ admin, children }: { admin: AdminUser; children: Re
       >
         <Link href="/admin" className="mb-8 flex items-center gap-2" onClick={() => setOpen(false)}>
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white">
-            A
+            {initialOf(portfolioName)}
           </div>
-          <div>
-            <div className="text-sm font-bold leading-tight">
-              Alex<span className="gradient-text">.dev</span>
-            </div>
+          <div className="min-w-0">
+            <BrandName
+              name={portfolioName}
+              className="block max-w-[11rem] truncate text-sm font-bold leading-tight"
+            />
             <div className="text-[11px] text-gray-400">Admin Console</div>
           </div>
         </Link>

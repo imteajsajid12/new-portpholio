@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { SocialLinks } from '@/components/ui/SocialLinks';
+import { BrandName, initialOf } from '@/components/ui/BrandName';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import type { SocialLink } from '@/lib/types';
 
@@ -29,11 +30,12 @@ const DESKTOP_IDS = ['home', 'about', 'experience', 'skills', 'projects', 'blog'
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
 interface NavbarProps {
+  name: string;
   resumeUrl: string;
   social: SocialLink[];
 }
 
-export function Navbar({ resumeUrl, social }: NavbarProps) {
+export function Navbar({ name, resumeUrl, social }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
@@ -67,11 +69,12 @@ export function Navbar({ resumeUrl, social }: NavbarProps) {
           <div className="flex h-20 items-center justify-between">
             <a href="#home" className="group flex items-center gap-2">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white transition-transform group-hover:scale-110">
-                A
+                {initialOf(name)}
               </div>
-              <span className="hidden text-lg font-bold sm:block">
-                Alex<span className="gradient-text">.dev</span>
-              </span>
+              <BrandName
+                name={name}
+                className="hidden max-w-[14rem] truncate text-lg font-bold sm:block"
+              />
             </a>
 
             <div className="hidden items-center gap-8 lg:flex">

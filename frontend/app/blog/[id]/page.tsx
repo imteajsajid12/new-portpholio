@@ -7,7 +7,9 @@ import { BlogContent } from '@/components/blog/BlogContent';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import { BlogCard } from '@/components/cards/BlogCard';
 import { Reveal } from '@/components/ui/Reveal';
-import { getBlogPost, getBlogPosts } from '@/lib/api';
+import { getBlogPost, getBlogPosts, getProfile } from '@/lib/api';
+import { initialOf } from '@/components/ui/BrandName';
+import { assetUrl } from '@/lib/assets';
 import { cn } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -20,11 +22,11 @@ export async function generateMetadata({ params }: BlogDetailProps): Promise<Met
   const post = await getBlogPost(params.id);
 
   if (!post) {
-    return { title: 'Article not found — Alex Morgan' };
+    return { title: 'Article not found' };
   }
 
   return {
-    title: `${post.title} — Alex Morgan`,
+    title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -41,14 +43,15 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
     notFound();
   }
 
-  const allPosts = await getBlogPosts();
+  const [allPosts, profile] = await Promise.all([getBlogPosts(), getProfile()]);
   const related = allPosts.filter((entry) => entry.id !== post.id).slice(0, 2);
+  const authorName = post.author || profile.name;
 
   return (
     <>
       <ReadingProgress />
       <Background />
-      <BlogHeader />
+      <BlogHeader name={profile.name} />
 
       <main className="relative px-4 pb-24 pt-28 sm:px-6 lg:px-8">
         <article className="mx-auto max-w-3xl">
@@ -80,11 +83,11 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
-                  A
+                  {initialOf(authorName)}
                 </div>
                 <div>
-                  <div className="font-medium">{post.author}</div>
-                  <div className="text-xs text-gray-400">Full-Stack Software Engineer</div>
+                  <div className="font-medium">{authorName}</div>
+                  <div className="text-xs text-gray-400">{profile.role}</div>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -101,11 +104,20 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
 
             <div
               className={cn(
-                'relative mb-10 flex aspect-[16/7] items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br',
+                'relative mb-10 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br',
                 post.gradient,
               )}
             >
-              <i className={cn(post.icon, 'text-[10rem] text-white/20')} />
+              {post.imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={assetUrl(post.imageUrl)}
+                  alt={post.title}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <i className={cn(post.icon, 'text-[10rem] text-white/20')} />
+              )}
             </div>
           </Reveal>
 

@@ -140,8 +140,10 @@ export const collectionDefs: Record<CollectionName, CollectionDef> = {
       { key: 'icon', column: 'icon' },
       { key: 'author', column: 'author' },
       { key: 'url', column: 'url' },
+      { key: 'imageUrl', column: 'image_url' },
       { key: 'tags', column: 'tags', kind: 'json' },
       { key: 'content', column: 'content', kind: 'json' },
+      { key: 'contentHtml', column: 'content_html' },
     ],
   },
   repos: {

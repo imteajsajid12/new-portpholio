@@ -135,6 +135,8 @@ CREATE TABLE IF NOT EXISTS blog_posts (
   url TEXT NOT NULL,
   tags TEXT NOT NULL,
   content TEXT NOT NULL,
+  image_url TEXT NOT NULL DEFAULT '',
+  content_html TEXT NOT NULL DEFAULT '',
   sort_order INTEGER NOT NULL DEFAULT 0
 );
 
@@ -179,5 +181,15 @@ export function createSchema(): void {
         JSON.stringify(heroTech),
       );
     }
+  }
+
+  const blogColumns = db.prepare('PRAGMA table_info(blog_posts)').all() as {
+    name: string;
+  }[];
+  if (!blogColumns.some((column) => column.name === 'image_url')) {
+    db.exec("ALTER TABLE blog_posts ADD COLUMN image_url TEXT NOT NULL DEFAULT ''");
+  }
+  if (!blogColumns.some((column) => column.name === 'content_html')) {
+    db.exec("ALTER TABLE blog_posts ADD COLUMN content_html TEXT NOT NULL DEFAULT ''");
   }
 }

@@ -109,9 +109,9 @@ COOKIE_SECURE=false                      # optional; defaults to true when NODE_
 
 ## Media uploads
 
-Profile photos are uploaded from **Admin → Profile** and stored on disk in
-`backend/data/uploads` (gitignored). The API accepts raw image bytes at
-`POST /api/admin/uploads`, validates the magic bytes, and serves the result from
+Profile photos, blog cover images and inline article images are uploaded from the admin
+dashboard and stored on disk in `backend/data/uploads` (gitignored). The API accepts raw image
+bytes at `POST /api/admin/uploads`, validates the magic bytes, and serves the result from
 `/uploads/<file>`.
 
 - Formats: PNG, JPEG, WebP, GIF
@@ -148,7 +148,7 @@ All admin routes except login/logout require a valid session cookie.
 | GET | `/api/admin/stats` | Counts + unread messages + recent inbox |
 | GET/PUT | `/api/admin/profile` | Read/update profile |
 | GET/PUT | `/api/admin/github` | Read/update GitHub stats |
-| POST | `/api/admin/uploads` | Upload a profile image (raw bytes, max 5 MB) |
+| POST | `/api/admin/uploads` | Upload an image (raw bytes, max 5 MB) |
 | GET/POST | `/api/admin/:collection` | List/create a collection |
 | PUT/DELETE | `/api/admin/:collection/:id` | Update/delete a record |
 | GET | `/api/admin/messages` | List contact messages |
@@ -169,7 +169,7 @@ All admin routes except login/logout require a valid session cookie.
 | `/admin/skills` | Skill cards + proficiency groups |
 | `/admin/experience` | Career timeline |
 | `/admin/education` | Degrees & certifications |
-| `/admin/blog` | Articles + content blocks |
+| `/admin/blog` | Articles, cover image and block-based article editor |
 | `/admin/github` | Repos + contribution heatmap |
 | `/admin/messages` | Contact inbox |
 
@@ -177,6 +177,8 @@ The hero visual is a dynamic tech orbit: choose one to six technologies, pick a 
 and color, and reorder them from **Admin → Profile**. The change publishes to the live site
 immediately.
 
-Nested arrays (social links, stats, highlights, blog content blocks, skill group items) are
-edited as validated JSON in the admin forms. Success and error feedback appears as animated
-toasts, and the admin UI is fully theme-aware with reduced-motion support.
+Blog posts are written with a block editor for paragraphs, headings, lists, code, quotes and
+inline images. Cover images and inline images are uploaded directly from the post form. Other
+nested arrays (social links, stats, highlights, skill group items) are edited as validated JSON
+in the admin forms. Success and error feedback appears as animated toasts, and the admin UI is
+fully theme-aware with reduced-motion support.

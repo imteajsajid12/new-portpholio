@@ -1,3 +1,6 @@
+import { blocksToHtml, isRichTextEmpty } from '@/lib/blog-html';
+import type { ContentBlock } from '@/lib/types';
+
 export type FieldType =
   | 'text'
   | 'textarea'
@@ -8,7 +11,9 @@ export type FieldType =
   | 'stringList'
   | 'json'
   | 'avatar'
-  | 'techList';
+  | 'image'
+  | 'techList'
+  | 'richText';
 
 export interface FieldConfig {
   key: string;
@@ -21,6 +26,7 @@ export interface FieldConfig {
   span?: 1 | 2;
   emptyJson?: string;
   fallbackKey?: string;
+  hidden?: boolean;
 }
 
 export interface DraftState {
@@ -64,6 +70,14 @@ export function itemToDraft(
               }))
           : [];
         break;
+      case 'richText': {
+        const html = typeof raw === 'string' ? raw : '';
+        const fallback = field.fallbackKey ? item[field.fallbackKey] : null;
+        values[field.key] = html.trim()
+          ? html
+          : blocksToHtml(Array.isArray(fallback) ? (fallback as ContentBlock[]) : []);
+        break;
+      }
       case 'checkbox':
         values[field.key] = Boolean(raw);
         break;
@@ -121,6 +135,15 @@ export function draftToItem(draft: DraftState, fields: FieldConfig[]): DraftResu
         .split('\n')
         .map((entry) => entry.trim())
         .filter(Boolean);
+      continue;
+    }
+
+    if (field.type === 'richText') {
+      const html = String(draft.values[field.key] ?? '');
+      data[field.key] = html;
+      if (field.required && isRichTextEmpty(html)) {
+        errors[field.key] = 'Write some article content';
+      }
       continue;
     }
 

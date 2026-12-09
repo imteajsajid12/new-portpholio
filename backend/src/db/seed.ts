@@ -150,8 +150,10 @@ export function seedDatabase(): void {
         icon: post.icon,
         author: post.author,
         url: post.url,
+        image_url: post.imageUrl ?? '',
         tags: JSON.stringify(post.tags),
         content: JSON.stringify(post.content),
+        content_html: post.contentHtml ?? '',
         sort_order: index + 1,
       });
     });

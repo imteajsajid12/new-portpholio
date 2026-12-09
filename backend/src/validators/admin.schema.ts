@@ -1,3 +1,4 @@
+import sanitizeHtml from 'sanitize-html';
 import { z } from 'zod';
 
 const requiredText = z.string().trim().min(1, 'Required');
@@ -12,6 +13,12 @@ const contentBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('list'), ordered: z.boolean().optional(), items: z.array(z.string()) }),
   z.object({ type: z.literal('code'), language: z.string(), code: z.string() }),
   z.object({ type: z.literal('quote'), text: z.string(), cite: z.string().optional() }),
+  z.object({
+    type: z.literal('image'),
+    src: z.string().trim().min(1, 'Image is required').max(2000),
+    alt: z.string().max(300).optional(),
+    caption: z.string().max(500).optional(),
+  }),
 ]);
 
 export const loginSchema = z.object({
@@ -119,22 +126,90 @@ export const educationSchema = z.object({
   footerIcon: z.string().optional(),
 });
 
-export const blogSchema = z.object({
-  id: requiredText,
-  title: requiredText,
-  excerpt: z.string(),
-  category: z.string(),
-  categoryIcon: z.string(),
-  categoryAccent: z.string(),
-  date: z.string(),
-  readTime: z.string(),
-  gradient: z.string(),
-  icon: z.string(),
-  author: z.string(),
-  url: z.string(),
-  tags: z.array(z.string()),
-  content: z.array(contentBlockSchema),
-});
+const cleanRichHtml = (value: string): string =>
+  sanitizeHtml(value, {
+    allowedTags: [
+      'p',
+      'br',
+      'strong',
+      'b',
+      'em',
+      'i',
+      'u',
+      's',
+      'strike',
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'ul',
+      'ol',
+      'li',
+      'blockquote',
+      'pre',
+      'code',
+      'a',
+      'img',
+      'figure',
+      'figcaption',
+    ],
+    allowedAttributes: {
+      a: ['href', 'target', 'rel'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+      pre: ['class'],
+      code: ['class'],
+    },
+    allowedClasses: {
+      pre: ['ql-syntax'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto', 'tel'],
+    allowedSchemesByTag: {
+      img: ['http', 'https'],
+    },
+    transformTags: {
+      a: sanitizeHtml.simpleTransform('a', {
+        rel: 'noopener noreferrer',
+        target: '_blank',
+      }),
+    },
+  });
+
+const richTextHasContent = (html: string): boolean => {
+  const text = sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > 0 || /<(?:img|pre|blockquote|ul|ol)\b/i.test(html);
+};
+
+export const blogSchema = z
+  .object({
+    id: requiredText,
+    title: requiredText,
+    excerpt: z.string(),
+    category: z.string(),
+    categoryIcon: z.string(),
+    categoryAccent: z.string(),
+    date: z.string(),
+    readTime: z.string(),
+    gradient: z.string(),
+    icon: z.string(),
+    author: z.string(),
+    url: z.string(),
+    imageUrl: z.string().trim().max(600).optional().default(''),
+    tags: z.array(z.string()),
+    content: z.array(contentBlockSchema).default([]),
+    contentHtml: z
+      .string()
+      .max(500_000)
+      .optional()
+      .default('')
+      .transform(cleanRichHtml),
+  })
+  .refine((data) => data.content.length > 0 || richTextHasContent(data.contentHtml), {
+    message: 'Add article content',
+    path: ['contentHtml'],
+  });
 
 export const repoSchema = z.object({
   name: requiredText,
