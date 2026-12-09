@@ -1,0 +1,133 @@
+export type SkillCategory = 'frontend' | 'backend' | 'database' | 'devops' | 'tools';
+
+export type ProjectCategory = 'web' | 'mobile' | 'ai' | 'saas';
+
+export interface SocialLink {
+  label: string;
+  icon: string;
+  url: string;
+}
+
+export interface Profile {
+  name: string;
+  handle: string;
+  role: string;
+  tagline: string;
+  bio: string;
+  email: string;
+  phone: string;
+  location: string;
+  yearsExperience: number;
+  available: boolean;
+  resumeUrl: string;
+  social: SocialLink[];
+  roles: string[];
+  stats: { label: string; value: number; suffix?: string }[];
+  highlights: { label: string; value: string; icon: string }[];
+}
+
+export interface Skill {
+  name: string;
+  icon: string;
+  color: string;
+  level: number;
+  category: SkillCategory;
+}
+
+export interface SkillGroup {
+  title: string;
+  icon: string;
+  accent: string;
+  items: { name: string; level: number }[];
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  category: ProjectCategory;
+  tags: string[];
+  gradient: string;
+  icon: string;
+  featured: boolean;
+  github: string;
+  demo: string;
+}
+
+export interface Experience {
+  id: string;
+  period: string;
+  role: string;
+  company: string;
+  companyAccent: string;
+  icon: string;
+  gradient: string;
+  type: string;
+  mode: string;
+  description: string;
+  tags: string[];
+}
+
+export interface Education {
+  id: string;
+  period: string;
+  title: string;
+  institution: string;
+  icon: string;
+  accent: string;
+  gradient: string;
+  description: string;
+  footerLabel: string;
+  footerValue: string;
+  footerIcon?: string;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  categoryIcon: string;
+  categoryAccent: string;
+  date: string;
+  readTime: string;
+  gradient: string;
+  icon: string;
+  author: string;
+  url: string;
+}
+
+export interface Repo {
+  name: string;
+  description: string;
+  language: string;
+  languageColor: string;
+  stars: string;
+  forks: string;
+  url: string;
+  visibility: 'Public' | 'Private';
+}
+
+export interface GithubStats {
+  handle: string;
+  role: string;
+  repos: string;
+  stars: string;
+  followers: string;
+  contributions: string;
+  profileUrl: string;
+  contributionsLastYear: string;
+  graph: number[];
+}
+
+export interface PortfolioData {
+  profile: Profile;
+  skills: Skill[];
+  skillGroups: SkillGroup[];
+  projects: Project[];
+  experience: Experience[];
+  education: Education[];
+  blog: BlogPost[];
+  repos: Repo[];
+  github: GithubStats;
+}
