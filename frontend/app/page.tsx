@@ -13,7 +13,7 @@ import { GitHub } from '@/components/sections/GitHub';
 import { Contact } from '@/components/sections/Contact';
 import { getPortfolioData } from '@/lib/api';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const data = await getPortfolioData();

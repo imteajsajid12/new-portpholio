@@ -1,4 +1,5 @@
 import type { Profile } from '../types.js';
+import { heroTech } from './hero-tech.js';
 
 export const profile: Profile = {
   name: 'Alex Morgan',
@@ -12,6 +13,8 @@ export const profile: Profile = {
   yearsExperience: 5,
   available: true,
   resumeUrl: '#',
+  avatarUrl: '',
+  heroTech,
   roles: [
     'Full-Stack Developer',
     'Software Engineer',

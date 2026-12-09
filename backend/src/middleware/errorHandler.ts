@@ -21,6 +21,23 @@ export function errorHandler(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _next: NextFunction,
 ): void {
+  const isBodyError =
+    typeof error === 'object' &&
+    error !== null &&
+    ('type' in error || 'status' in error);
+
+  if (isBodyError) {
+    const bodyError = error as { type?: unknown; status?: unknown };
+    if (bodyError.type === 'entity.too.large' || bodyError.status === 413) {
+      res.status(413).json({ error: 'Upload is too large. Maximum size is 5 MB.' });
+      return;
+    }
+    if (bodyError.status === 400 || bodyError.type === 'entity.parse.failed') {
+      res.status(400).json({ error: 'The request body could not be parsed.' });
+      return;
+    }
+  }
+
   const statusCode = error instanceof HttpError ? error.statusCode : 500;
   const message =
     error instanceof HttpError

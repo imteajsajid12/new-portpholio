@@ -1,0 +1,160 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Background } from '@/components/layout/Background';
+import { BlogHeader } from '@/components/blog/BlogHeader';
+import { BlogContent } from '@/components/blog/BlogContent';
+import { ReadingProgress } from '@/components/blog/ReadingProgress';
+import { BlogCard } from '@/components/cards/BlogCard';
+import { Reveal } from '@/components/ui/Reveal';
+import { getBlogPost, getBlogPosts } from '@/lib/api';
+import { cn } from '@/lib/utils';
+
+export const dynamic = 'force-dynamic';
+
+interface BlogDetailProps {
+  params: { id: string };
+}
+
+export async function generateMetadata({ params }: BlogDetailProps): Promise<Metadata> {
+  const post = await getBlogPost(params.id);
+
+  if (!post) {
+    return { title: 'Article not found — Alex Morgan' };
+  }
+
+  return {
+    title: `${post.title} — Alex Morgan`,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: 'article',
+    },
+  };
+}
+
+export default async function BlogDetailPage({ params }: BlogDetailProps) {
+  const post = await getBlogPost(params.id);
+
+  if (!post) {
+    notFound();
+  }
+
+  const allPosts = await getBlogPosts();
+  const related = allPosts.filter((entry) => entry.id !== post.id).slice(0, 2);
+
+  return (
+    <>
+      <ReadingProgress />
+      <Background />
+      <BlogHeader />
+
+      <main className="relative px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+        <article className="mx-auto max-w-3xl">
+          <Reveal>
+            <Link
+              href="/#blog"
+              className="mb-8 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-brand-400"
+            >
+              <i className="fas fa-arrow-left text-xs" /> Back to all articles
+            </Link>
+
+            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <span className="inline-flex items-center rounded-full glass px-3 py-1 text-xs">
+                <i className={cn(post.categoryIcon, post.categoryAccent, 'mr-1')} /> {post.category}
+              </span>
+              <span className="text-gray-400">
+                <i className="far fa-calendar mr-1" /> {post.date}
+              </span>
+              <span className="text-gray-400">
+                <i className="far fa-clock mr-1" /> {post.readTime}
+              </span>
+            </div>
+
+            <h1 className="mb-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+              {post.title}
+            </h1>
+            <p className="mb-6 text-lg leading-relaxed text-gray-400">{post.excerpt}</p>
+
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
+                  A
+                </div>
+                <div>
+                  <div className="font-medium">{post.author}</div>
+                  <div className="text-xs text-gray-400">Full-Stack Software Engineer</div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {post.tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-gray-400"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div
+              className={cn(
+                'relative mb-10 flex aspect-[16/7] items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br',
+                post.gradient,
+              )}
+            >
+              <i className={cn(post.icon, 'text-[10rem] text-white/20')} />
+            </div>
+          </Reveal>
+
+          <BlogContent blocks={post.content} />
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
+            <div className="flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full bg-white/5 px-3 py-1 text-xs text-gray-400"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+            <Link
+              href="/#contact"
+              className="flex items-center gap-2 text-sm font-medium text-brand-400 transition-all hover:gap-3"
+            >
+              Let&apos;s work together <i className="fas fa-arrow-right text-xs" />
+            </Link>
+          </div>
+        </article>
+
+        {related.length > 0 ? (
+          <section className="mx-auto mt-20 max-w-4xl">
+            <h2 className="mb-6 text-2xl font-bold">
+              More <span className="gradient-text">articles</span>
+            </h2>
+            <div className="grid gap-6 md:grid-cols-2">
+              {related.map((entry, index) => (
+                <Reveal key={entry.id} delay={index * 100}>
+                  <BlogCard post={entry} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <div className="mx-auto mt-12 max-w-3xl text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-xl glass px-6 py-3 font-medium transition hover:bg-white/10"
+          >
+            <i className="fas fa-house" /> Back to portfolio
+          </Link>
+        </div>
+      </main>
+    </>
+  );
+}

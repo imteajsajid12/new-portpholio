@@ -1,5 +1,5 @@
-import { portfolio as fallbackData } from './data';
-import type { PortfolioData } from './types';
+import { blog as fallbackBlog, portfolio as fallbackData } from './data';
+import type { BlogPost, PortfolioData } from './types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
@@ -10,7 +10,7 @@ async function fetchJson<T>(path: string, timeoutMs = 3000): Promise<T | null> {
   try {
     const res = await fetch(`${API_URL}${path}`, {
       signal: controller.signal,
-      next: { revalidate: 60 },
+      cache: 'no-store',
       headers: { Accept: 'application/json' },
     });
 
@@ -33,6 +33,23 @@ async function fetchJson<T>(path: string, timeoutMs = 3000): Promise<T | null> {
 export async function getPortfolioData(): Promise<PortfolioData> {
   const data = await fetchJson<PortfolioData>('/api/portfolio');
   return data ?? fallbackData;
+}
+
+/**
+ * Loads all blog posts (used for the index and "related" lists).
+ */
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  const data = await fetchJson<BlogPost[]>('/api/blog');
+  return data ?? fallbackBlog;
+}
+
+/**
+ * Loads a single blog post by id/slug, falling back to bundled content.
+ */
+export async function getBlogPost(id: string): Promise<BlogPost | null> {
+  const data = await fetchJson<BlogPost>(`/api/blog/${encodeURIComponent(id)}`);
+  if (data) return data;
+  return fallbackBlog.find((post) => post.id === id) ?? null;
 }
 
 export const apiBaseUrl = API_URL;

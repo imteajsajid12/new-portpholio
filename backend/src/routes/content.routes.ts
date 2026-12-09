@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   getBlog,
+  getBlogPost,
   getEducation,
   getExperience,
   getPortfolio,
@@ -19,4 +20,5 @@ contentRouter.get('/projects', getProjects);
 contentRouter.get('/experience', getExperience);
 contentRouter.get('/education', getEducation);
 contentRouter.get('/blog', getBlog);
+contentRouter.get('/blog/:id', getBlogPost);
 contentRouter.get('/repos', getRepos);

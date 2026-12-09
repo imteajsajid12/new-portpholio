@@ -1,6 +1,12 @@
 import { cn } from '@/lib/utils';
 
-const LEVEL_CLASSES = ['bg-white/5', 'bg-brand-500/30', 'bg-brand-500/60', 'bg-brand-500'];
+const LEVEL_CLASSES = [
+  'bg-white/5',
+  'bg-brand-500/20',
+  'bg-brand-500/40',
+  'bg-brand-500/70',
+  'bg-brand-500',
+];
 
 export function ContributionGraph({ graph }: { graph: number[] }) {
   return (

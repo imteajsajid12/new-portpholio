@@ -1,0 +1,150 @@
+import { z } from 'zod';
+
+const requiredText = z.string().trim().min(1, 'Required');
+
+const contentBlockSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('paragraph'), text: z.string() }),
+  z.object({
+    type: z.literal('heading'),
+    level: z.union([z.literal(2), z.literal(3)]),
+    text: z.string(),
+  }),
+  z.object({ type: z.literal('list'), ordered: z.boolean().optional(), items: z.array(z.string()) }),
+  z.object({ type: z.literal('code'), language: z.string(), code: z.string() }),
+  z.object({ type: z.literal('quote'), text: z.string(), cite: z.string().optional() }),
+]);
+
+export const loginSchema = z.object({
+  email: z.string().trim().email('Enter a valid email address'),
+  password: z.string().min(1, 'Password is required'),
+});
+
+export const profileSchema = z.object({
+  name: requiredText,
+  handle: requiredText,
+  role: requiredText,
+  tagline: z.string(),
+  bio: z.string(),
+  email: z.string().trim().email(),
+  phone: z.string(),
+  location: z.string(),
+  yearsExperience: z.number().int().min(0).max(80),
+  available: z.boolean(),
+  resumeUrl: z.string(),
+  avatarUrl: z.string().max(600).optional().default(''),
+  heroTech: z
+    .array(
+      z.object({
+        name: requiredText.max(40),
+        icon: requiredText.max(120),
+        color: requiredText.max(80),
+      }),
+    )
+    .min(1, 'Add at least one technology')
+    .max(6, 'Keep the hero stack to 6 technologies or fewer'),
+  social: z.array(z.object({ label: requiredText, icon: z.string(), url: z.string() })),
+  roles: z.array(z.string()),
+  stats: z.array(
+    z.object({ label: requiredText, value: z.number(), suffix: z.string().optional() }),
+  ),
+  highlights: z.array(z.object({ label: requiredText, value: z.string(), icon: z.string() })),
+});
+
+export const githubSchema = z.object({
+  handle: requiredText,
+  role: z.string(),
+  repos: z.string(),
+  stars: z.string(),
+  followers: z.string(),
+  contributions: z.string(),
+  profileUrl: z.string(),
+  contributionsLastYear: z.string(),
+  graph: z.array(z.number().int().min(0).max(4)),
+});
+
+export const skillSchema = z.object({
+  name: requiredText,
+  icon: z.string(),
+  color: z.string(),
+  level: z.number().int().min(0).max(100),
+  category: z.enum(['frontend', 'backend', 'database', 'devops', 'tools']),
+});
+
+export const skillGroupSchema = z.object({
+  id: requiredText,
+  title: requiredText,
+  icon: z.string(),
+  accent: z.string(),
+  items: z.array(z.object({ name: requiredText, level: z.number().int().min(0).max(100) })),
+});
+
+export const projectSchema = z.object({
+  id: requiredText,
+  title: requiredText,
+  description: z.string(),
+  category: z.enum(['web', 'mobile', 'ai', 'saas']),
+  tags: z.array(z.string()),
+  gradient: z.string(),
+  icon: z.string(),
+  featured: z.boolean(),
+  github: z.string(),
+  demo: z.string(),
+});
+
+export const experienceSchema = z.object({
+  id: requiredText,
+  period: z.string(),
+  role: requiredText,
+  company: requiredText,
+  companyAccent: z.string(),
+  icon: z.string(),
+  gradient: z.string(),
+  type: z.string(),
+  mode: z.string(),
+  description: z.string(),
+  tags: z.array(z.string()),
+});
+
+export const educationSchema = z.object({
+  id: requiredText,
+  period: z.string(),
+  title: requiredText,
+  institution: z.string(),
+  icon: z.string(),
+  accent: z.string(),
+  gradient: z.string(),
+  description: z.string(),
+  footerLabel: z.string(),
+  footerValue: z.string(),
+  footerIcon: z.string().optional(),
+});
+
+export const blogSchema = z.object({
+  id: requiredText,
+  title: requiredText,
+  excerpt: z.string(),
+  category: z.string(),
+  categoryIcon: z.string(),
+  categoryAccent: z.string(),
+  date: z.string(),
+  readTime: z.string(),
+  gradient: z.string(),
+  icon: z.string(),
+  author: z.string(),
+  url: z.string(),
+  tags: z.array(z.string()),
+  content: z.array(contentBlockSchema),
+});
+
+export const repoSchema = z.object({
+  name: requiredText,
+  description: z.string(),
+  language: z.string(),
+  languageColor: z.string(),
+  stars: z.string(),
+  forks: z.string(),
+  url: z.string(),
+  visibility: z.enum(['Public', 'Private']),
+});
+
+export const messageReadSchema = z.object({ read: z.boolean() });

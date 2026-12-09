@@ -1,6 +1,7 @@
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatCounter } from '@/components/ui/StatCounter';
+import { Avatar } from '@/components/ui/Avatar';
 import { cn } from '@/lib/utils';
 import type { Profile } from '@/lib/types';
 
@@ -22,40 +23,14 @@ export function About({ profile }: { profile: Profile }) {
             <div className="relative mx-auto max-w-sm">
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-brand-500 to-cyan-500 opacity-30 blur-2xl" />
               <div className="relative aspect-square overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600/20 to-cyan-500/20 glass p-1">
-                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-3xl bg-slate-900">
-                  <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="aboutBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#1e1b4b" />
-                        <stop offset="100%" stopColor="#0c4a6e" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="400" height="400" fill="url(#aboutBg)" />
-                    <rect x="0" y="300" width="400" height="100" fill="#0f172a" />
-                    <rect x="130" y="220" width="140" height="90" rx="4" fill="#1e293b" />
-                    <rect x="140" y="230" width="120" height="70" fill="#06b6d4" opacity="0.3" />
-                    <rect x="150" y="240" width="60" height="3" fill="#8b5cf6" />
-                    <rect x="150" y="250" width="80" height="3" fill="#22d3ee" />
-                    <rect x="150" y="260" width="50" height="3" fill="#8b5cf6" />
-                    <rect x="150" y="270" width="70" height="3" fill="#22d3ee" />
-                    <rect x="150" y="280" width="40" height="3" fill="#8b5cf6" />
-                    <ellipse cx="320" cy="290" rx="20" ry="5" fill="#4a2c1a" />
-                    <rect x="300" y="260" width="40" height="35" rx="3" fill="#6b4423" />
-                    <path
-                      d="M 340 270 Q 355 275 355 285 Q 355 295 340 290"
-                      stroke="#6b4423"
-                      strokeWidth="3"
-                      fill="none"
-                    />
-                    <rect x="50" y="270" width="30" height="35" rx="2" fill="#8b5cf6" />
-                    <ellipse cx="65" cy="260" rx="20" ry="25" fill="#10b981" />
-                    <ellipse cx="55" cy="250" rx="12" ry="18" fill="#059669" />
-                    <ellipse cx="75" cy="255" rx="12" ry="18" fill="#059669" />
-                    <circle cx="50" cy="80" r="2" fill="#fff" opacity="0.6" />
-                    <circle cx="350" cy="60" r="2" fill="#fff" opacity="0.6" />
-                    <circle cx="320" cy="140" r="1.5" fill="#fff" opacity="0.5" />
-                    <circle cx="80" cy="150" r="1.5" fill="#fff" opacity="0.5" />
-                  </svg>
+                <div className="relative h-full w-full overflow-hidden rounded-3xl bg-slate-900">
+                  <Avatar
+                    name={profile.name}
+                    src={profile.avatarUrl}
+                    className="h-full w-full"
+                    textClassName="text-7xl"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
                 </div>
               </div>
               <div className="absolute -bottom-6 -right-6 rounded-2xl glass p-5">
@@ -71,8 +46,8 @@ export function About({ profile }: { profile: Profile }) {
 
           <Reveal direction="left" className="lg:col-span-3">
             <h3 className="mb-4 text-2xl font-bold sm:text-3xl">
-              A dedicated <span className="gradient-text">Software Engineer</span> based in San
-              Francisco 🌉
+              A dedicated <span className="gradient-text">Software Engineer</span> based in{' '}
+              {profile.location}
             </h3>
             <p className="mb-4 leading-relaxed text-gray-400">
               As a Full-Stack Software Engineer, I specialize in building exceptional digital

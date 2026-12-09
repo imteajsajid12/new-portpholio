@@ -29,6 +29,7 @@ export const skills: Skill[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: 'core-languages',
     title: 'Core Languages',
     icon: 'fas fa-code',
     accent: 'text-brand-400',
@@ -40,6 +41,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: 'frameworks',
     title: 'Frameworks',
     icon: 'fas fa-layer-group',
     accent: 'text-cyan-400',

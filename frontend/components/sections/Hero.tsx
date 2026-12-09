@@ -1,14 +1,89 @@
 import { Reveal } from '@/components/ui/Reveal';
 import { Typewriter } from '@/components/ui/Typewriter';
 import { SocialLinks } from '@/components/ui/SocialLinks';
-import type { Profile } from '@/lib/types';
+import { Avatar } from '@/components/ui/Avatar';
+import type { HeroTech, Profile } from '@/lib/types';
 
-const FLOATING_TECH = [
-  { icon: 'devicon-react-original', color: 'text-cyan-400', position: '-top-4 -right-4', delay: 0 },
-  { icon: 'devicon-nodejs-plain', color: 'text-green-400', position: 'top-1/2 -left-8', delay: 1 },
-  { icon: 'devicon-typescript-plain', color: 'text-blue-400', position: '-bottom-4 right-8', delay: 2 },
-  { icon: 'devicon-python-plain', color: 'text-yellow-400', position: 'bottom-12 -left-4', delay: 3 },
+const FALLBACK_HERO_TECH: HeroTech[] = [
+  { name: 'React', icon: 'devicon-react-original', color: 'text-cyan-400' },
+  { name: 'Node.js', icon: 'devicon-nodejs-plain', color: 'text-green-500' },
+  { name: 'Python', icon: 'devicon-python-plain', color: 'text-yellow-400' },
 ];
+
+function TechOrbit({
+  items,
+  projectCount,
+  name,
+  avatarUrl,
+}: {
+  items: HeroTech[];
+  projectCount: number;
+  name: string;
+  avatarUrl: string;
+}) {
+  const techs = items.length > 0 ? items.slice(0, 6) : FALLBACK_HERO_TECH;
+
+  return (
+    <div className="relative h-[19rem] w-[19rem] sm:h-[26rem] sm:w-[26rem] lg:h-[28rem] lg:w-[28rem]">
+      <div className="absolute inset-[10%] rounded-full bg-gradient-to-br from-brand-500/30 via-cyan-400/20 to-transparent blur-3xl" />
+
+      <div className="absolute inset-[4%] animate-[spin_28s_linear_infinite] rounded-full border border-dashed border-brand-500/30" />
+      <div className="absolute inset-[15%] animate-[spin_20s_linear_infinite_reverse] rounded-full border border-dashed border-cyan-400/25" />
+      <div className="absolute inset-[19%] rounded-full border border-white/10 bg-slate-950/50 shadow-[0_0_80px_rgba(6,182,212,0.2)] backdrop-blur-xl" />
+
+      <div className="absolute inset-[24%] rounded-full bg-gradient-to-br from-brand-600 via-brand-500 to-cyan-500 p-[5px] shadow-[0_0_60px_rgba(139,92,246,0.5)]">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-slate-950">
+          <Avatar
+            name={name}
+            src={avatarUrl}
+            className="h-full w-full"
+            textClassName="text-4xl sm:text-6xl"
+          />
+          <div className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/15" />
+        </div>
+      </div>
+
+      {techs.map((tech, index) => {
+        const startAngle = techs.length % 2 === 0 ? -90 + 180 / techs.length : -90;
+        const angle = (startAngle + (360 / techs.length) * index) * (Math.PI / 180);
+        const left = 50 + Math.cos(angle) * 40;
+        const top = 50 + Math.sin(angle) * 40;
+
+        return (
+          <div
+            key={`${tech.name}-${index}`}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${left}%`, top: `${top}%` }}
+          >
+            <div className="animate-float" style={{ animationDelay: `${index * 0.45}s` }}>
+              <div
+                className="glass flex min-w-[64px] flex-col items-center gap-1 rounded-2xl px-2 py-2 shadow-xl transition hover:scale-105 sm:min-w-[78px] sm:px-2.5 sm:py-2.5"
+                title={tech.name}
+              >
+                <i className={`${tech.icon} ${tech.color} text-xl sm:text-2xl`} />
+                <span className="max-w-[70px] truncate text-[8px] font-medium text-gray-300 sm:max-w-[80px] sm:text-[10px]">
+                  {tech.name}
+                </span>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+
+      <div className="absolute -bottom-8 left-1/2 hidden -translate-x-1/2 rounded-2xl glass p-3 sm:block">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500">
+            <i className="fas fa-code text-lg text-slate-50" />
+          </div>
+          <div>
+            <div className="text-xl font-bold gradient-text">{projectCount}+</div>
+            <div className="text-[10px] text-gray-400">Projects Built</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Hero({ profile }: { profile: Profile }) {
   const [firstName, ...rest] = profile.name.split(' ');
@@ -72,70 +147,14 @@ export function Hero({ profile }: { profile: Profile }) {
 
         <Reveal direction="left" className="order-1 flex justify-center lg:order-2">
           <div className="relative">
-            <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 opacity-30 blur-3xl" />
-
-            <div className="relative h-72 w-72 sm:h-96 sm:w-96">
-              <div className="absolute inset-0 animate-[spin_20s_linear_infinite] rounded-full border-2 border-dashed border-brand-500/40" />
-              <div className="absolute inset-4 animate-[spin_25s_linear_infinite_reverse] rounded-full border-2 border-dashed border-cyan-400/40" />
-
-              <div className="absolute inset-8 overflow-hidden rounded-full bg-gradient-to-br from-brand-600 to-cyan-500 p-1">
-                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-slate-900">
-                  <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#8b5cf6" />
-                        <stop offset="100%" stopColor="#06b6d4" />
-                      </linearGradient>
-                      <linearGradient id="heroSkin" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#f4c9a0" />
-                        <stop offset="100%" stopColor="#e0a878" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="200" height="200" fill="url(#heroBg)" />
-                    <path d="M 40 200 Q 40 150 100 140 Q 160 150 160 200 Z" fill="#1e293b" />
-                    <rect x="85" y="120" width="30" height="25" fill="url(#heroSkin)" />
-                    <ellipse cx="100" cy="90" rx="38" ry="45" fill="url(#heroSkin)" />
-                    <path
-                      d="M 62 80 Q 62 45 100 42 Q 138 45 138 80 Q 138 65 125 60 Q 115 55 100 58 Q 85 55 75 60 Q 62 65 62 80 Z"
-                      fill="#2d1b10"
-                    />
-                    <ellipse cx="85" cy="90" rx="3" ry="4" fill="#2d1b10" />
-                    <ellipse cx="115" cy="90" rx="3" ry="4" fill="#2d1b10" />
-                    <path
-                      d="M 88 108 Q 100 115 112 108"
-                      stroke="#2d1b10"
-                      strokeWidth="2"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="85" cy="90" r="10" stroke="#1e293b" strokeWidth="2" fill="none" />
-                    <circle cx="115" cy="90" r="10" stroke="#1e293b" strokeWidth="2" fill="none" />
-                    <line x1="95" y1="90" x2="105" y2="90" stroke="#1e293b" strokeWidth="2" />
-                  </svg>
-                </div>
-              </div>
-
-              {FLOATING_TECH.map((tech) => (
-                <div
-                  key={tech.icon}
-                  className={`absolute ${tech.position} animate-float rounded-2xl glass p-3`}
-                  style={{ animationDelay: `${tech.delay}s` }}
-                >
-                  <i className={`${tech.icon} ${tech.color} text-3xl`} />
-                </div>
-              ))}
-            </div>
-
-            <div className="absolute -bottom-6 -right-6 hidden rounded-2xl glass p-4 sm:block">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500">
-                  <i className="fas fa-code text-xl text-white" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold gradient-text">{projectCount}+</div>
-                  <div className="text-xs text-gray-400">Projects Built</div>
-                </div>
-              </div>
+            <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-r from-brand-500 to-cyan-500 opacity-25 blur-3xl" />
+            <div className="relative">
+              <TechOrbit
+                items={profile.heroTech ?? []}
+                projectCount={projectCount}
+                name={profile.name}
+                avatarUrl={profile.avatarUrl}
+              />
             </div>
           </div>
         </Reveal>

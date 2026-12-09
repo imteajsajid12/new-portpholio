@@ -1,0 +1,195 @@
+import { randomUUID } from 'node:crypto';
+import { env } from '../config.js';
+import {
+  blog,
+  education,
+  experience,
+  github,
+  profile,
+  projects,
+  repos,
+  skillGroups,
+  skills,
+} from '../data/index.js';
+import { hashPassword } from '../lib/password.js';
+import { db, transaction } from './connection.js';
+
+const SEED_VERSION = '1';
+
+function insert(table: string, row: Record<string, unknown>): void {
+  const columns = Object.keys(row);
+  const placeholders = columns.map(() => '?').join(', ');
+  const values = columns.map((column) => row[column]);
+  db.prepare(
+    `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${placeholders})`,
+  ).run(...values);
+}
+
+export function seedDatabase(): void {
+  const seeded = db.prepare('SELECT value FROM app_meta WHERE key = ?').get('seed_version');
+  if (seeded) return;
+
+  transaction(() => {
+    insert('profile', {
+      id: 1,
+      name: profile.name,
+      handle: profile.handle,
+      role: profile.role,
+      tagline: profile.tagline,
+      bio: profile.bio,
+      email: profile.email,
+      phone: profile.phone,
+      location: profile.location,
+      years_experience: profile.yearsExperience,
+      available: profile.available ? 1 : 0,
+      resume_url: profile.resumeUrl,
+      avatar_url: profile.avatarUrl,
+      hero_tech: JSON.stringify(profile.heroTech),
+      social: JSON.stringify(profile.social),
+      roles: JSON.stringify(profile.roles),
+      stats: JSON.stringify(profile.stats),
+      highlights: JSON.stringify(profile.highlights),
+    });
+
+    insert('github', {
+      id: 1,
+      handle: github.handle,
+      role: github.role,
+      repos: github.repos,
+      stars: github.stars,
+      followers: github.followers,
+      contributions: github.contributions,
+      profile_url: github.profileUrl,
+      contributions_last_year: github.contributionsLastYear,
+      graph: JSON.stringify(github.graph),
+    });
+
+    skills.forEach((skill, index) => {
+      insert('skills', {
+        name: skill.name,
+        icon: skill.icon,
+        color: skill.color,
+        level: skill.level,
+        category: skill.category,
+        sort_order: index + 1,
+      });
+    });
+
+    skillGroups.forEach((group, index) => {
+      insert('skill_groups', {
+        id: group.id,
+        title: group.title,
+        icon: group.icon,
+        accent: group.accent,
+        items: JSON.stringify(group.items),
+        sort_order: index + 1,
+      });
+    });
+
+    projects.forEach((project, index) => {
+      insert('projects', {
+        id: project.id,
+        title: project.title,
+        description: project.description,
+        category: project.category,
+        tags: JSON.stringify(project.tags),
+        gradient: project.gradient,
+        icon: project.icon,
+        featured: project.featured ? 1 : 0,
+        github: project.github,
+        demo: project.demo,
+        sort_order: index + 1,
+      });
+    });
+
+    experience.forEach((item, index) => {
+      insert('experience', {
+        id: item.id,
+        period: item.period,
+        role: item.role,
+        company: item.company,
+        company_accent: item.companyAccent,
+        icon: item.icon,
+        gradient: item.gradient,
+        type: item.type,
+        mode: item.mode,
+        description: item.description,
+        tags: JSON.stringify(item.tags),
+        sort_order: index + 1,
+      });
+    });
+
+    education.forEach((item, index) => {
+      insert('education', {
+        id: item.id,
+        period: item.period,
+        title: item.title,
+        institution: item.institution,
+        icon: item.icon,
+        accent: item.accent,
+        gradient: item.gradient,
+        description: item.description,
+        footer_label: item.footerLabel,
+        footer_value: item.footerValue,
+        footer_icon: item.footerIcon ?? '',
+        sort_order: index + 1,
+      });
+    });
+
+    blog.forEach((post, index) => {
+      insert('blog_posts', {
+        id: post.id,
+        title: post.title,
+        excerpt: post.excerpt,
+        category: post.category,
+        category_icon: post.categoryIcon,
+        category_accent: post.categoryAccent,
+        date: post.date,
+        read_time: post.readTime,
+        gradient: post.gradient,
+        icon: post.icon,
+        author: post.author,
+        url: post.url,
+        tags: JSON.stringify(post.tags),
+        content: JSON.stringify(post.content),
+        sort_order: index + 1,
+      });
+    });
+
+    repos.forEach((repo, index) => {
+      insert('repos', {
+        name: repo.name,
+        description: repo.description,
+        language: repo.language,
+        language_color: repo.languageColor,
+        stars: repo.stars,
+        forks: repo.forks,
+        url: repo.url,
+        visibility: repo.visibility,
+        sort_order: index + 1,
+      });
+    });
+
+    db.prepare('INSERT INTO app_meta (key, value) VALUES (?, ?)').run(
+      'seed_version',
+      SEED_VERSION,
+    );
+  });
+}
+
+export function seedAdmin(): void {
+  const row = db.prepare('SELECT COUNT(*) AS count FROM admin_users').get();
+  const total = Number(row?.count ?? 0);
+  if (total > 0) return;
+
+  const { salt, hash } = hashPassword(env.admin.password);
+
+  insert('admin_users', {
+    id: randomUUID(),
+    email: env.admin.email.toLowerCase(),
+    name: env.admin.name,
+    password_salt: salt,
+    password_hash: hash,
+    created_at: new Date().toISOString(),
+  });
+}

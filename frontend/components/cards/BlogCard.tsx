@@ -1,13 +1,21 @@
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { BlogPost } from '@/lib/types';
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <article className="glass card-hover group overflow-hidden rounded-2xl">
+    <Link
+      href={post.url}
+      className="glass card-hover group block overflow-hidden rounded-2xl"
+      aria-label={`Read article: ${post.title}`}
+    >
       <div className={cn('relative aspect-video overflow-hidden bg-gradient-to-br', post.gradient)}>
         <div className="absolute inset-0 flex items-center justify-center">
           <i
-            className={cn(post.icon, 'text-8xl text-white/30 transition-transform duration-500 group-hover:scale-110')}
+            className={cn(
+              post.icon,
+              'text-8xl text-white/30 transition-transform duration-500 group-hover:scale-110',
+            )}
           />
         </div>
         <div className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-xs">
@@ -25,6 +33,13 @@ export function BlogCard({ post }: { post: BlogPost }) {
         </div>
         <h3 className="mb-2 text-xl font-bold transition group-hover:text-brand-400">{post.title}</h3>
         <p className="mb-4 text-sm leading-relaxed text-gray-400">{post.excerpt}</p>
+        <div className="mb-4 flex flex-wrap gap-2">
+          {post.tags.slice(0, 3).map((tag) => (
+            <span key={tag} className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-gray-400">
+              #{tag}
+            </span>
+          ))}
+        </div>
         <div className="flex items-center justify-between border-t border-white/10 pt-4">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 text-xs font-bold">
@@ -32,14 +47,11 @@ export function BlogCard({ post }: { post: BlogPost }) {
             </div>
             <span className="text-sm">{post.author}</span>
           </div>
-          <a
-            href={post.url}
-            className="flex items-center gap-1 text-sm font-medium text-brand-400 transition-all hover:gap-2"
-          >
+          <span className="flex items-center gap-1 text-sm font-medium text-brand-400 transition-all group-hover:gap-2">
             Read <i className="fas fa-arrow-right text-xs" />
-          </a>
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

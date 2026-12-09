@@ -8,6 +8,12 @@ export interface SocialLink {
   url: string;
 }
 
+export interface HeroTech {
+  name: string;
+  icon: string;
+  color: string;
+}
+
 export interface Profile {
   name: string;
   handle: string;
@@ -20,6 +26,8 @@ export interface Profile {
   yearsExperience: number;
   available: boolean;
   resumeUrl: string;
+  avatarUrl: string;
+  heroTech: HeroTech[];
   social: SocialLink[];
   roles: string[];
   stats: { label: string; value: number; suffix?: string }[];
@@ -35,6 +43,7 @@ export interface Skill {
 }
 
 export interface SkillGroup {
+  id: string;
   title: string;
   icon: string;
   accent: string;
@@ -82,6 +91,13 @@ export interface Education {
   footerIcon?: string;
 }
 
+export type ContentBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'heading'; level: 2 | 3; text: string }
+  | { type: 'list'; ordered?: boolean; items: string[] }
+  | { type: 'code'; language: string; code: string }
+  | { type: 'quote'; text: string; cite?: string };
+
 export interface BlogPost {
   id: string;
   title: string;
@@ -95,6 +111,8 @@ export interface BlogPost {
   icon: string;
   author: string;
   url: string;
+  tags: string[];
+  content: ContentBlock[];
 }
 
 export interface Repo {
