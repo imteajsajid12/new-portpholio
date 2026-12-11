@@ -141,6 +141,22 @@ On Vercel, `DB_PATH` automatically defaults to `/tmp/portfolio.db`.
 
 Run `vercel dev` locally to exercise both services and the binding together.
 
+### Using two separate Vercel projects
+
+If the backend is deployed as its own Vercel project, do not use the root `vercel.json`
+services config for that deployment. Configure:
+
+- Backend project: Root Directory `backend`, Framework Preset `Express`, Node.js `24.x`,
+  entrypoint `src/server.ts`, and the `ADMIN_*` / `COOKIE_SECURE` variables.
+- Frontend project: Root Directory `frontend`, Framework Preset `Next.js`, and:
+  - `BACKEND_URL=https://your-backend.vercel.app` for server-side requests.
+  - `BACKEND_ORIGIN=https://your-backend.vercel.app` so Next.js proxies `/api/*` and
+    `/uploads/*` through the frontend domain.
+  - Leave `NEXT_PUBLIC_API_URL` unset so browser requests stay same-origin.
+
+Verify the backend first at `https://your-backend.vercel.app/api/health`. It must return
+`200` with `{"status":"ok"}` before the frontend can use it.
+
 ## Media uploads
 
 Profile photos, blog cover images and inline article images are uploaded from the admin
