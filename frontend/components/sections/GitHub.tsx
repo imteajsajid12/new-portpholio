@@ -19,9 +19,9 @@ const LEGEND = [
 
 export function GitHub({ stats, repos }: GitHubProps) {
   const statCards = [
-    { label: 'Repos', value: stats.repos },
-    { label: 'Stars', value: stats.stars },
-    { label: 'Followers', value: stats.followers },
+    { label: stats.reposLabel ?? 'Repos', value: stats.repos },
+    { label: stats.starsLabel ?? 'Stars', value: stats.stars },
+    { label: stats.followersLabel ?? 'Followers', value: stats.followers },
   ];
 
   return (
@@ -29,10 +29,10 @@ export function GitHub({ stats, repos }: GitHubProps) {
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-16">
           <SectionHeading
-            eyebrow="07. GITHUB"
-            title="My"
-            highlight="Open Source"
-            subtitle="Contributions and repositories on GitHub"
+            eyebrow={stats.sectionEyebrow ?? '07. GITHUB'}
+            title={stats.sectionTitle ?? 'My'}
+            highlight={stats.sectionHighlight ?? 'Open Source'}
+            subtitle={stats.sectionSubtitle ?? 'Contributions and repositories on GitHub'}
           />
         </Reveal>
 
@@ -62,7 +62,7 @@ export function GitHub({ stats, repos }: GitHubProps) {
                 href={stats.profileUrl}
                 className="flex w-full items-center justify-center gap-2 rounded-xl glass py-3 font-medium transition hover:bg-white/10"
               >
-                <i className="fab fa-github" /> View Profile
+                <i className="fab fa-github" /> {stats.profileLabel ?? 'View Profile'}
               </a>
             </div>
           </Reveal>
@@ -70,7 +70,7 @@ export function GitHub({ stats, repos }: GitHubProps) {
           <Reveal delay={100} className="lg:col-span-2">
             <div className="glass rounded-2xl p-6">
               <div className="mb-6 flex items-center justify-between">
-                <h3 className="text-xl font-bold">Contribution Activity</h3>
+                <h3 className="text-xl font-bold">{stats.activityTitle ?? 'Contribution Activity'}</h3>
                 <span className="text-sm text-gray-400">{stats.contributionsLastYear}</span>
               </div>
 
@@ -88,11 +88,18 @@ export function GitHub({ stats, repos }: GitHubProps) {
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {repos.map((repo, index) => (
-            <Reveal key={repo.name} delay={index * 100}>
-              <RepoCard repo={repo} />
-            </Reveal>
-          ))}
+          {repos.length === 0 ? (
+            <div className="glass rounded-2xl p-6 text-center text-sm text-gray-400 md:col-span-2 lg:col-span-3">
+              <i className="fab fa-github mb-2 block text-2xl text-brand-400/70" />
+              No pinned repositories yet.
+            </div>
+          ) : (
+            repos.map((repo, index) => (
+              <Reveal key={repo.name} delay={index * 100}>
+                <RepoCard repo={repo} />
+              </Reveal>
+            ))
+          )}
         </div>
       </div>
     </section>

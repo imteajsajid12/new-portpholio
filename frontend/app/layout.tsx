@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/providers/ThemeProvider';
 import { ToastProvider } from '@/components/ui/Toast';
 import { getProfile } from '@/lib/api';
 import './globals.css';
+import 'react-quill/dist/quill.snow.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();

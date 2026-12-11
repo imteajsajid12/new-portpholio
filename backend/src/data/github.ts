@@ -66,4 +66,13 @@ export const github: GithubStats = {
   contributionsLastYear: '1,247 contributions in the last year',
   profileUrl: '#',
   graph: buildContributionGraph(),
+  sectionEyebrow: '07. GITHUB',
+  sectionTitle: 'My',
+  sectionHighlight: 'Open Source',
+  sectionSubtitle: 'Contributions and repositories on GitHub',
+  activityTitle: 'Contribution Activity',
+  profileLabel: 'View Profile',
+  reposLabel: 'Repos',
+  starsLabel: 'Stars',
+  followersLabel: 'Followers',
 };

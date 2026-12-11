@@ -62,6 +62,15 @@ export function seedDatabase(): void {
       profile_url: github.profileUrl,
       contributions_last_year: github.contributionsLastYear,
       graph: JSON.stringify(github.graph),
+      section_eyebrow: github.sectionEyebrow,
+      section_title: github.sectionTitle,
+      section_highlight: github.sectionHighlight,
+      section_subtitle: github.sectionSubtitle,
+      activity_title: github.activityTitle,
+      profile_label: github.profileLabel,
+      repos_label: github.reposLabel,
+      stars_label: github.starsLabel,
+      followers_label: github.followersLabel,
     });
 
     skills.forEach((skill, index) => {

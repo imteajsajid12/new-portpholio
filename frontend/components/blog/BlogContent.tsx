@@ -1,7 +1,22 @@
 import { assetUrl } from '@/lib/assets';
 import type { ContentBlock } from '@/lib/types';
 
-export function BlogContent({ blocks }: { blocks: ContentBlock[] }) {
+export function BlogContent({
+  blocks,
+  html,
+}: {
+  blocks: ContentBlock[];
+  html?: string;
+}) {
+  if (html && html.trim()) {
+    return (
+      <div
+        className="blog-prose"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {blocks.map((block, index) => {

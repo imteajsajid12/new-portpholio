@@ -55,7 +55,16 @@ CREATE TABLE IF NOT EXISTS github (
   contributions TEXT NOT NULL,
   profile_url TEXT NOT NULL,
   contributions_last_year TEXT NOT NULL,
-  graph TEXT NOT NULL
+  graph TEXT NOT NULL,
+  section_eyebrow TEXT NOT NULL DEFAULT '07. GITHUB',
+  section_title TEXT NOT NULL DEFAULT 'My',
+  section_highlight TEXT NOT NULL DEFAULT 'Open Source',
+  section_subtitle TEXT NOT NULL DEFAULT 'Contributions and repositories on GitHub',
+  activity_title TEXT NOT NULL DEFAULT 'Contribution Activity',
+  profile_label TEXT NOT NULL DEFAULT 'View Profile',
+  repos_label TEXT NOT NULL DEFAULT 'Repos',
+  stars_label TEXT NOT NULL DEFAULT 'Stars',
+  followers_label TEXT NOT NULL DEFAULT 'Followers'
 );
 
 CREATE TABLE IF NOT EXISTS skills (
@@ -191,5 +200,27 @@ export function createSchema(): void {
   }
   if (!blogColumns.some((column) => column.name === 'content_html')) {
     db.exec("ALTER TABLE blog_posts ADD COLUMN content_html TEXT NOT NULL DEFAULT ''");
+  }
+
+  const githubColumns = db.prepare('PRAGMA table_info(github)').all() as {
+    name: string;
+  }[];
+  const githubSectionDefaults: Record<string, string> = {
+    section_eyebrow: "'07. GITHUB'",
+    section_title: "'My'",
+    section_highlight: "'Open Source'",
+    section_subtitle: "'Contributions and repositories on GitHub'",
+    activity_title: "'Contribution Activity'",
+    profile_label: "'View Profile'",
+    repos_label: "'Repos'",
+    stars_label: "'Stars'",
+    followers_label: "'Followers'",
+  };
+  for (const [column, fallback] of Object.entries(githubSectionDefaults)) {
+    if (!githubColumns.some((existing) => existing.name === column)) {
+      db.exec(
+        `ALTER TABLE github ADD COLUMN ${column} TEXT NOT NULL DEFAULT ${fallback}`,
+      );
+    }
   }
 }

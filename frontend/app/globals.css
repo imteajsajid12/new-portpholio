@@ -351,6 +351,262 @@ html:not(.dark) .admin-shimmer {
   transition: stroke-dashoffset 1s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+/* Rich text editor (Quill / Summernote-style) */
+.rich-text-editor .ql-toolbar.ql-snow {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+.rich-text-editor .ql-container.ql-snow {
+  border-color: rgba(255, 255, 255, 0.1);
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.rich-text-editor .ql-editor {
+  min-height: 320px;
+  color: #e2e8f0;
+  line-height: 1.7;
+}
+.rich-text-editor .ql-editor.ql-blank::before {
+  color: #64748b;
+  font-style: normal;
+}
+.rich-text-editor .ql-editor h2 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.rich-text-editor .ql-editor h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.rich-text-editor .ql-editor h4 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.rich-text-editor .ql-editor p {
+  margin: 0 0 0.75rem;
+}
+.rich-text-editor .ql-editor a {
+  color: #a78bfa;
+  text-decoration: underline;
+}
+.rich-text-editor .ql-editor blockquote {
+  border-left: 4px solid #8b5cf6;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.75rem 1rem;
+  color: #cbd5e1;
+}
+.rich-text-editor .ql-editor pre.ql-syntax,
+.rich-text-editor .ql-editor pre {
+  border-radius: 0.75rem;
+  background: #0b1120;
+  color: #a5f3fc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+.rich-text-editor .ql-editor img {
+  max-width: 100%;
+  border-radius: 0.75rem;
+}
+.rich-text-editor .ql-snow .ql-stroke {
+  stroke: #94a3b8;
+}
+.rich-text-editor .ql-snow .ql-fill,
+.rich-text-editor .ql-snow .ql-stroke.ql-fill {
+  fill: #94a3b8;
+}
+.rich-text-editor .ql-snow .ql-picker {
+  color: #94a3b8;
+}
+.rich-text-editor .ql-snow .ql-picker-options {
+  background-color: #0f172a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.rich-text-editor .ql-snow .ql-picker-item:hover,
+.rich-text-editor .ql-snow .ql-picker-item.ql-selected {
+  color: #a78bfa;
+}
+.rich-text-editor .ql-snow button:hover .ql-stroke,
+.rich-text-editor .ql-snow button.ql-active .ql-stroke,
+.rich-text-editor .ql-snow .ql-picker-label:hover .ql-stroke,
+.rich-text-editor .ql-snow .ql-picker-label.ql-active .ql-stroke {
+  stroke: #8b5cf6;
+}
+.rich-text-editor .ql-snow button:hover .ql-fill,
+.rich-text-editor .ql-snow button.ql-active .ql-fill {
+  fill: #8b5cf6;
+}
+html:not(.dark) .rich-text-editor .ql-toolbar.ql-snow {
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(15, 23, 42, 0.03);
+}
+html:not(.dark) .rich-text-editor .ql-container.ql-snow {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+html:not(.dark) .rich-text-editor .ql-editor {
+  color: #0f172a;
+}
+html:not(.dark) .rich-text-editor .ql-editor h2,
+html:not(.dark) .rich-text-editor .ql-editor h3,
+html:not(.dark) .rich-text-editor .ql-editor h4 {
+  color: #0f172a;
+}
+html:not(.dark) .rich-text-editor .ql-editor blockquote {
+  background: rgba(15, 23, 42, 0.04);
+  color: #475569;
+}
+html:not(.dark) .rich-text-editor .ql-snow .ql-stroke {
+  stroke: #475569;
+}
+html:not(.dark) .rich-text-editor .ql-snow .ql-fill,
+html:not(.dark) .rich-text-editor .ql-snow .ql-stroke.ql-fill {
+  fill: #475569;
+}
+html:not(.dark) .rich-text-editor .ql-snow .ql-picker {
+  color: #475569;
+}
+html:not(.dark) .rich-text-editor .ql-snow .ql-picker-options {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Published article rich text */
+.blog-prose {
+  color: #cbd5e1;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.blog-prose > * + * {
+  margin-top: 1.25rem;
+}
+.blog-prose h2 {
+  margin-top: 2.5rem;
+  scroll-margin-top: 7rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.blog-prose h3 {
+  margin-top: 2rem;
+  scroll-margin-top: 7rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.blog-prose h4 {
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.blog-prose strong,
+.blog-prose b {
+  color: #ffffff;
+  font-weight: 600;
+}
+.blog-prose a {
+  color: #a78bfa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s;
+}
+.blog-prose a:hover {
+  color: #c4b5fd;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.5rem;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.5rem;
+}
+.blog-prose li::marker {
+  color: #8b5cf6;
+}
+.blog-prose blockquote {
+  border-left: 4px solid #8b5cf6;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.85rem 1.25rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  color: #cbd5e1;
+}
+.blog-prose blockquote p {
+  margin: 0;
+}
+.blog-prose code {
+  border-radius: 0.375rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+  color: #a5f3fc;
+}
+.blog-prose pre {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  background: #0b1120;
+  padding: 1rem;
+}
+.blog-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: #a5f3fc;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.blog-prose img {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+.blog-prose figure {
+  margin: 1.5rem 0;
+}
+.blog-prose figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+html:not(.dark) .blog-prose {
+  color: #475569;
+}
+html:not(.dark) .blog-prose h2,
+html:not(.dark) .blog-prose h3,
+html:not(.dark) .blog-prose h4,
+html:not(.dark) .blog-prose strong,
+html:not(.dark) .blog-prose b {
+  color: #0f172a;
+}
+html:not(.dark) .blog-prose blockquote {
+  background: rgba(15, 23, 42, 0.04);
+  color: #475569;
+}
+html:not(.dark) .blog-prose code {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0e7490;
+}
+html:not(.dark) .blog-prose img {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

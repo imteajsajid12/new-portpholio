@@ -3,8 +3,8 @@
 import { useRef, useState } from 'react';
 import { Avatar } from '@/components/ui/Avatar';
 import { assetUrl } from '@/lib/assets';
-import { BlogBlockEditor } from './BlogBlockEditor';
 import { HeroTechField } from './HeroTechField';
+import { RichTextEditor } from './RichTextEditor';
 import { cn } from '@/lib/utils';
 import { errorMessage, type DraftState, type FieldConfig } from './admin-form';
 
@@ -275,9 +275,9 @@ export function FieldControl({
     );
   }
 
-  if (field.type === 'blogBlocks') {
+  if (field.type === 'richText') {
     return (
-      <BlogBlockEditor
+      <RichTextEditor
         label={field.label}
         value={value}
         error={error}
@@ -431,23 +431,25 @@ export function FieldGrid({
 }: FieldGridProps) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      {fields.map((field) => (
-        <div key={field.key} className={field.span === 2 ? 'sm:col-span-2' : undefined}>
-          <FieldControl
-            field={field}
-            value={draft.values[field.key]}
-            jsonValue={draft.json[field.key] ?? ''}
-            error={errors[field.key]}
-            disabled={disabledKeys.includes(field.key)}
-            fallbackText={
-              field.fallbackKey ? String(draft.values[field.fallbackKey] ?? '') : field.label
-            }
-            onUpload={onUpload}
-            onChange={(value) => onChange(field.key, value)}
-            onJsonChange={(value) => onJsonChange(field.key, value)}
-          />
-        </div>
-      ))}
+      {fields
+        .filter((field) => !field.hidden)
+        .map((field) => (
+          <div key={field.key} className={field.span === 2 ? 'sm:col-span-2' : undefined}>
+            <FieldControl
+              field={field}
+              value={draft.values[field.key]}
+              jsonValue={draft.json[field.key] ?? ''}
+              error={errors[field.key]}
+              disabled={disabledKeys.includes(field.key)}
+              fallbackText={
+                field.fallbackKey ? String(draft.values[field.fallbackKey] ?? '') : field.label
+              }
+              onUpload={onUpload}
+              onChange={(value) => onChange(field.key, value)}
+              onJsonChange={(value) => onJsonChange(field.key, value)}
+            />
+          </div>
+        ))}
     </div>
   );
 }

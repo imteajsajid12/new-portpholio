@@ -67,6 +67,15 @@ export const githubSchema = z.object({
   profileUrl: z.string(),
   contributionsLastYear: z.string(),
   graph: z.array(z.number().int().min(0).max(4)),
+  sectionEyebrow: z.string().trim().max(60).default('07. GITHUB'),
+  sectionTitle: z.string().trim().max(120).default('My'),
+  sectionHighlight: z.string().trim().max(120).default('Open Source'),
+  sectionSubtitle: z.string().trim().max(300).default('Contributions and repositories on GitHub'),
+  activityTitle: z.string().trim().max(120).default('Contribution Activity'),
+  profileLabel: z.string().trim().max(60).default('View Profile'),
+  reposLabel: z.string().trim().max(40).default('Repos'),
+  starsLabel: z.string().trim().max(40).default('Stars'),
+  followersLabel: z.string().trim().max(40).default('Followers'),
 });
 
 export const skillSchema = z.object({

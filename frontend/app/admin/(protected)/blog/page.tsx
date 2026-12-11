@@ -15,7 +15,7 @@ const FIELDS: FieldConfig[] = [
   { key: 'categoryAccent', label: 'Category accent class' },
   { key: 'icon', label: 'Cover icon class' },
   { key: 'gradient', label: 'Gradient classes' },
-  { key: 'url', label: 'URL', help: 'Should match /blog/<id>.' },
+  { key: 'url', label: 'URL', help: 'Optional. Cards always link to /blog/<id>.' },
   { key: 'excerpt', label: 'Excerpt', type: 'textarea', span: 2 },
   {
     key: 'imageUrl',
@@ -26,12 +26,20 @@ const FIELDS: FieldConfig[] = [
   },
   { key: 'tags', label: 'Tags', type: 'tags', span: 2, help: 'Comma separated.' },
   {
-    key: 'content',
+    key: 'contentHtml',
     label: 'Article content',
-    type: 'blogBlocks',
+    type: 'richText',
     span: 2,
     required: true,
-    help: 'Write and format the article. Add headings, lists, code, quotes, and inline images.',
+    fallbackKey: 'content',
+    help: 'Write and format the article with the rich text editor. Add headings, lists, code, quotes and inline images.',
+  },
+  {
+    key: 'content',
+    label: 'Legacy blocks',
+    type: 'json',
+    emptyJson: '[]',
+    hidden: true,
   },
 ];
 
@@ -51,6 +59,7 @@ const EMPTY = {
   imageUrl: '',
   tags: [] as string[],
   content: [] as unknown[],
+  contentHtml: '',
 };
 
 export default function AdminBlogPage() {
@@ -85,10 +94,15 @@ export default function AdminBlogPage() {
         { key: 'category', label: 'Category' },
         { key: 'date', label: 'Date' },
         {
-          key: 'content',
-          label: 'Blocks',
-          render: (item) =>
-            Array.isArray(item.content) ? `${item.content.length} blocks` : '—',
+          key: 'contentHtml',
+          label: 'Content',
+          render: (item) => {
+            const html = String(item.contentHtml ?? '');
+            if (html.trim()) return 'Rich text';
+            return Array.isArray(item.content) && item.content.length > 0
+              ? `${item.content.length} legacy blocks`
+              : '—';
+          },
         },
       ]}
     />

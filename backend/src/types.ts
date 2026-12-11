@@ -138,6 +138,15 @@ export interface GithubStats {
   profileUrl: string;
   contributionsLastYear: string;
   graph: number[];
+  sectionEyebrow: string;
+  sectionTitle: string;
+  sectionHighlight: string;
+  sectionSubtitle: string;
+  activityTitle: string;
+  profileLabel: string;
+  reposLabel: string;
+  starsLabel: string;
+  followersLabel: string;
 }
 
 export interface PortfolioData {

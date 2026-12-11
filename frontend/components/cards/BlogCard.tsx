@@ -4,9 +4,11 @@ import { cn } from '@/lib/utils';
 import type { BlogPost } from '@/lib/types';
 
 export function BlogCard({ post }: { post: BlogPost }) {
+  const href = `/blog/${encodeURIComponent(post.id)}`;
+
   return (
     <Link
-      href={post.url}
+      href={href}
       className="glass card-hover group block overflow-hidden rounded-2xl"
       aria-label={`Read article: ${post.title}`}
     >

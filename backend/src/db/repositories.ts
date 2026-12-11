@@ -369,6 +369,17 @@ function mapGithub(row: Record<string, unknown>): GithubStats {
     profileUrl: String(row.profile_url ?? ''),
     contributionsLastYear: String(row.contributions_last_year ?? ''),
     graph: parseJson(row.graph, [] as number[]),
+    sectionEyebrow: String(row.section_eyebrow ?? '07. GITHUB'),
+    sectionTitle: String(row.section_title ?? 'My'),
+    sectionHighlight: String(row.section_highlight ?? 'Open Source'),
+    sectionSubtitle: String(
+      row.section_subtitle ?? 'Contributions and repositories on GitHub',
+    ),
+    activityTitle: String(row.activity_title ?? 'Contribution Activity'),
+    profileLabel: String(row.profile_label ?? 'View Profile'),
+    reposLabel: String(row.repos_label ?? 'Repos'),
+    starsLabel: String(row.stars_label ?? 'Stars'),
+    followersLabel: String(row.followers_label ?? 'Followers'),
   };
 }
 
@@ -382,7 +393,9 @@ export function updateGithub(stats: GithubStats): GithubStats {
   db.prepare(
     `UPDATE github SET
        handle = ?, role = ?, repos = ?, stars = ?, followers = ?, contributions = ?,
-       profile_url = ?, contributions_last_year = ?, graph = ?
+       profile_url = ?, contributions_last_year = ?, graph = ?, section_eyebrow = ?,
+       section_title = ?, section_highlight = ?, section_subtitle = ?, activity_title = ?,
+       profile_label = ?, repos_label = ?, stars_label = ?, followers_label = ?
      WHERE id = 1`,
   ).run(
     stats.handle,
@@ -394,6 +407,15 @@ export function updateGithub(stats: GithubStats): GithubStats {
     stats.profileUrl,
     stats.contributionsLastYear,
     JSON.stringify(stats.graph),
+    stats.sectionEyebrow,
+    stats.sectionTitle,
+    stats.sectionHighlight,
+    stats.sectionSubtitle,
+    stats.activityTitle,
+    stats.profileLabel,
+    stats.reposLabel,
+    stats.starsLabel,
+    stats.followersLabel,
   );
   return getGithub();
 }
