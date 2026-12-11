@@ -117,6 +117,9 @@ The repository is configured for a single Vercel project with two
 - Public `/api/*` and `/uploads/*` rewrites to `backend`.
 - Everything else to `frontend`.
 - A `BACKEND_URL` service binding injected into `frontend` for server-side API calls.
+- `backend` deploys from `backend/src/server.ts`, which exports the Express app. Vercel
+  bundles the TypeScript source; the gitignored `dist/` folder is only used by local
+  `npm start`.
 
 Set these project environment variables in Vercel:
 
