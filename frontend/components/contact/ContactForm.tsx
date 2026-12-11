@@ -1,9 +1,8 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { apiPath } from '@/lib/api-base';
 import { cn } from '@/lib/utils';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -29,7 +28,7 @@ export function ContactForm() {
     setFeedback('');
 
     try {
-      const res = await fetch(`${API_URL}/api/contact`, {
+      const res = await fetch(apiPath('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

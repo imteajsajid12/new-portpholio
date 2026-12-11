@@ -22,6 +22,16 @@ export function createApp(): Express {
     }),
   );
   app.use(express.json({ limit: '1mb' }));
+  app.get('/uploads/:file', (req, res, next) => {
+    const filename = String(req.params.file ?? '');
+    if (!/^(?!\.{1,2}$)[A-Za-z0-9._-]+$/.test(filename)) {
+      next();
+      return;
+    }
+    res.sendFile(filename, { root: uploadDir, maxAge: '1h' }, (error) => {
+      if (error && !res.headersSent) next();
+    });
+  });
   app.use('/uploads', express.static(uploadDir, { maxAge: '1h', index: false }));
 
   app.get('/api/health', (_req, res) => {

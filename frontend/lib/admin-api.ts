@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+import { apiPath } from './api-base';
 
 export interface AdminUser {
   id: string;
@@ -61,7 +61,7 @@ interface Payload<T> {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(apiPath(path), {
     ...init,
     credentials: 'include',
     headers: {
@@ -138,7 +138,7 @@ export const adminApi = {
   },
 
   async uploadImage(file: File): Promise<string> {
-    const res = await fetch(`${API_URL}/api/admin/uploads`, {
+    const res = await fetch(apiPath('/api/admin/uploads'), {
       method: 'POST',
       credentials: 'include',
       headers: {

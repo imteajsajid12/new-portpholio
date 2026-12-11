@@ -20,7 +20,7 @@ export const env = {
   isProduction: nodeEnv === 'production',
   port: Number(process.env.PORT ?? 4000),
   corsOrigins: parseOrigins(process.env.CORS_ORIGIN),
-  dbPath: process.env.DB_PATH,
+  dbPath: process.env.DB_PATH ?? (process.env.VERCEL ? '/tmp/portfolio.db' : undefined),
   session: {
     cookieName: process.env.SESSION_COOKIE ?? 'portfolio_sid',
     ttlMs: Number(process.env.SESSION_TTL_MS ?? 7 * 24 * 60 * 60 * 1000),

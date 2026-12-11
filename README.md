@@ -107,6 +107,37 @@ SESSION_TTL_MS=604800000                 # optional (default 7 days)
 COOKIE_SECURE=false                      # optional; defaults to true when NODE_ENV=production
 ```
 
+## Deploying on Vercel (services)
+
+The repository is configured for a single Vercel project with two
+[services](https://vercel.com/docs/services): `frontend` (Next.js) and `backend` (Express).
+
+`vercel.json` declares:
+
+- Public `/api/*` and `/uploads/*` rewrites to `backend`.
+- Everything else to `frontend`.
+- A `BACKEND_URL` service binding injected into `frontend` for server-side API calls.
+
+Set these project environment variables in Vercel:
+
+```
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=use-a-strong-password
+ADMIN_NAME=Portfolio Admin
+COOKIE_SECURE=true
+```
+
+Do **not** set `NEXT_PUBLIC_API_URL` or `BACKEND_URL` manually. The browser talks to the
+backend through the same-origin `/api` rewrite, and server-side rendering uses the binding.
+On Vercel, `DB_PATH` automatically defaults to `/tmp/portfolio.db`.
+
+> **Storage caveat:** Vercel Functions have an ephemeral filesystem. SQLite data and uploaded
+> images written to `/tmp` do not survive cold starts and are not shared across instances, so
+> admin edits, sessions, and uploads are only best-effort in previews/demos. For durable
+> production data, use a persistent database and object storage instead.
+
+Run `vercel dev` locally to exercise both services and the binding together.
+
 ## Media uploads
 
 Profile photos, blog cover images and inline article images are uploaded from the admin
