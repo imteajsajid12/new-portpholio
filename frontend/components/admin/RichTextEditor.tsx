@@ -93,8 +93,8 @@ export function RichTextEditor({
       setUploadError('Use a PNG, JPEG, WebP or GIF image.');
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      setUploadError('Image must be 5 MB or smaller.');
+    if (file.size > 4 * 1024 * 1024) {
+      setUploadError('Image must be 4 MB or smaller.');
       return;
     }
 

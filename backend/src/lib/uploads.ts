@@ -1,9 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import { mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { env } from '../config.js';
 import { databaseFile } from '../db/connection.js';
+import { deleteMongoImage, saveMongoImage } from '../db/mongo.js';
 
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 export const uploadDir = path.join(path.dirname(databaseFile), 'uploads');
 
 mkdirSync(uploadDir, { recursive: true });
@@ -35,7 +37,10 @@ function sniffImage(buffer: Buffer): SniffedImage | null {
   return null;
 }
 
-export function saveImage(buffer: Buffer, declaredMime: string): string | null {
+export async function saveImage(
+  buffer: Buffer,
+  declaredMime: string,
+): Promise<string | null> {
   const sniffed = sniffImage(buffer);
   if (!sniffed) return null;
 
@@ -45,14 +50,24 @@ export function saveImage(buffer: Buffer, declaredMime: string): string | null {
   }
 
   const filename = `${Date.now().toString(36)}-${randomUUID().slice(0, 8)}.${sniffed.extension}`;
-  writeFileSync(path.join(uploadDir, filename), buffer);
+  if (env.mongoUri) {
+    await saveMongoImage(filename, sniffed.mime, buffer);
+  } else {
+    writeFileSync(path.join(uploadDir, filename), buffer);
+  }
   return `/uploads/${filename}`;
 }
 
-export function removeUpload(url: string | null | undefined): void {
+export async function removeUpload(url: string | null | undefined): Promise<void> {
   if (!url || !url.startsWith('/uploads/')) return;
   const filename = path.basename(url.split('?')[0] ?? '');
   if (!/^[A-Za-z0-9._-]+$/.test(filename)) return;
+
+  if (env.mongoUri) {
+    await deleteMongoImage(filename);
+    return;
+  }
+
   try {
     unlinkSync(path.join(uploadDir, filename));
   } catch {

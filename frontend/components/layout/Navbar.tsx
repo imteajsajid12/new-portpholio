@@ -19,6 +19,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About', icon: 'fas fa-user' },
   { id: 'experience', label: 'Experience', icon: 'fas fa-briefcase' },
   { id: 'education', label: 'Education', icon: 'fas fa-graduation-cap' },
+  { id: 'certifications', label: 'Certifications', icon: 'fas fa-certificate' },
   { id: 'skills', label: 'Skills', icon: 'fas fa-code' },
   { id: 'projects', label: 'Projects', icon: 'fas fa-rocket' },
   { id: 'blog', label: 'Blog', icon: 'fas fa-blog' },
@@ -26,7 +27,16 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact', icon: 'fas fa-envelope' },
 ];
 
-const DESKTOP_IDS = ['home', 'about', 'experience', 'skills', 'projects', 'blog', 'contact'];
+const DESKTOP_IDS = [
+  'home',
+  'about',
+  'experience',
+  'certifications',
+  'skills',
+  'projects',
+  'blog',
+  'contact',
+];
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
 interface NavbarProps {
@@ -77,7 +87,7 @@ export function Navbar({ name, resumeUrl, social }: NavbarProps) {
               />
             </a>
 
-            <div className="hidden items-center gap-8 lg:flex">
+            <div className="hidden items-center gap-6 lg:flex xl:gap-8">
               {desktopItems.map((item) => (
                 <a
                   key={item.id}

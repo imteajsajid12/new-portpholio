@@ -1,15 +1,26 @@
 import { TagChip } from '@/components/ui/TagChip';
+import { assetUrl } from '@/lib/assets';
 import type { Project } from '@/lib/types';
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="glass card-hover group overflow-hidden rounded-2xl">
       <div className={`relative aspect-video overflow-hidden bg-gradient-to-br ${project.gradient}`}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <i
-            className={`fas ${project.icon} text-8xl text-white/30 transition-transform duration-500 group-hover:scale-110`}
+        {project.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={assetUrl(project.imageUrl)}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-        </div>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <i
+              className={`fas ${project.icon} text-8xl text-white/30 transition-transform duration-500 group-hover:scale-110`}
+            />
+          </div>
+        )}
         {project.featured ? (
           <div className="absolute right-4 top-4 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-3 py-1 text-xs font-bold text-slate-900">
             <i className="fas fa-star mr-1" /> Featured

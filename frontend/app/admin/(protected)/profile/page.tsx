@@ -10,7 +10,7 @@ const FIELDS: FieldConfig[] = [
     type: 'avatar',
     span: 2,
     fallbackKey: 'name',
-    help: 'Shown in the about section. PNG, JPEG, WebP or GIF up to 5 MB.',
+    help: 'Shown in the about section. PNG, JPEG, WebP or GIF up to 4 MB.',
   },
   {
     key: 'heroTech',

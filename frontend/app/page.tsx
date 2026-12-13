@@ -6,6 +6,7 @@ import { TechMarquee } from '@/components/sections/TechMarquee';
 import { About } from '@/components/sections/About';
 import { Experience } from '@/components/sections/Experience';
 import { Education } from '@/components/sections/Education';
+import { Certifications } from '@/components/sections/Certifications';
 import { Skills } from '@/components/sections/Skills';
 import { Projects } from '@/components/sections/Projects';
 import { Blog } from '@/components/sections/Blog';
@@ -29,6 +30,7 @@ export default async function HomePage() {
         <About profile={data.profile} />
         <Experience items={data.experience} />
         <Education items={data.education} />
+        <Certifications items={data.certifications ?? []} />
         <Skills skills={data.skills} groups={data.skillGroups} />
         <Projects projects={data.projects} />
         <Blog posts={data.blog} />

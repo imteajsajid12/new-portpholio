@@ -16,6 +16,7 @@ const NAV = [
   { href: '/admin/skills', label: 'Skills', icon: 'fa-layer-group' },
   { href: '/admin/experience', label: 'Experience', icon: 'fa-briefcase' },
   { href: '/admin/education', label: 'Education', icon: 'fa-graduation-cap' },
+  { href: '/admin/certifications', label: 'Certifications', icon: 'fa-certificate' },
   { href: '/admin/blog', label: 'Blog', icon: 'fa-newspaper' },
   { href: '/admin/github', label: 'GitHub', icon: 'fa-code-branch' },
   { href: '/admin/messages', label: 'Messages', icon: 'fa-envelope' },

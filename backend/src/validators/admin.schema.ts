@@ -67,7 +67,7 @@ export const githubSchema = z.object({
   profileUrl: z.string(),
   contributionsLastYear: z.string(),
   graph: z.array(z.number().int().min(0).max(4)),
-  sectionEyebrow: z.string().trim().max(60).default('07. GITHUB'),
+  sectionEyebrow: z.string().trim().max(60).default('08. GITHUB'),
   sectionTitle: z.string().trim().max(120).default('My'),
   sectionHighlight: z.string().trim().max(120).default('Open Source'),
   sectionSubtitle: z.string().trim().max(300).default('Contributions and repositories on GitHub'),
@@ -102,6 +102,7 @@ export const projectSchema = z.object({
   tags: z.array(z.string()),
   gradient: z.string(),
   icon: z.string(),
+  imageUrl: z.string().trim().max(600).optional().default(''),
   featured: z.boolean(),
   github: z.string(),
   demo: z.string(),
@@ -190,6 +191,20 @@ const richTextHasContent = (html: string): boolean => {
     .trim();
   return text.length > 0 || /<(?:img|pre|blockquote|ul|ol)\b/i.test(html);
 };
+
+export const certificationSchema = z.object({
+  id: requiredText,
+  title: requiredText,
+  issuer: requiredText,
+  date: z.string(),
+  description: z.string(),
+  imageUrl: z.string().trim().max(600).optional().default(''),
+  credentialUrl: z.string().trim().max(1000).optional().default(''),
+  credentialId: z.string().trim().max(200).optional().default(''),
+  skills: z.array(z.string()).optional().default([]),
+  icon: z.string(),
+  gradient: z.string(),
+});
 
 export const blogSchema = z
   .object({

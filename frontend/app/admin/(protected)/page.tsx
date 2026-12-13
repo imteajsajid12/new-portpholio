@@ -178,6 +178,11 @@ export default function AdminDashboardPage() {
       { label: 'Repositories', value: stats.repos, color: '#f59e0b' },
       { label: 'Experience', value: stats.experience, color: '#10b981' },
       { label: 'Education', value: stats.education, color: '#3b82f6' },
+      {
+        label: 'Certifications',
+        value: stats.certifications ?? 0,
+        color: '#14b8a6',
+      },
     ];
   }, [stats]);
 

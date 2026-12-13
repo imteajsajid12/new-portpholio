@@ -59,8 +59,8 @@ export function FieldControl({
         setUploadError('Use a PNG, JPEG, WebP or GIF image.');
         return;
       }
-      if (file.size > 5 * 1024 * 1024) {
-        setUploadError('Image must be 5 MB or smaller.');
+      if (file.size > 4 * 1024 * 1024) {
+        setUploadError('Image must be 4 MB or smaller.');
         return;
       }
 
@@ -134,7 +134,7 @@ export function FieldControl({
               ) : null}
             </div>
             <p className="text-xs text-gray-500">
-              PNG, JPEG, WebP or GIF · up to 5 MB. Drag a file onto the preview.
+              PNG, JPEG, WebP or GIF · up to 4 MB. Drag a file onto the preview.
             </p>
             {uploadError ? <p className="text-xs text-red-400">{uploadError}</p> : null}
             {error ? <p className="text-xs text-red-400">{error}</p> : null}
@@ -168,8 +168,8 @@ export function FieldControl({
         setUploadError('Use a PNG, JPEG, WebP or GIF image.');
         return;
       }
-      if (file.size > 5 * 1024 * 1024) {
-        setUploadError('Image must be 5 MB or smaller.');
+      if (file.size > 4 * 1024 * 1024) {
+        setUploadError('Image must be 4 MB or smaller.');
         return;
       }
 
@@ -251,7 +251,7 @@ export function FieldControl({
               ) : null}
             </div>
             <p className="text-xs text-gray-500">
-              PNG, JPEG, WebP or GIF · up to 5 MB. Recommended 1200×675 (16:9).
+              PNG, JPEG, WebP or GIF · up to 4 MB. Recommended 1200×675 (16:9).
             </p>
             {uploadError ? <p className="text-xs text-red-400">{uploadError}</p> : null}
             {error ? <p className="text-xs text-red-400">{error}</p> : null}

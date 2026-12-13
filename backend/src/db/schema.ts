@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS github (
   profile_url TEXT NOT NULL,
   contributions_last_year TEXT NOT NULL,
   graph TEXT NOT NULL,
-  section_eyebrow TEXT NOT NULL DEFAULT '07. GITHUB',
+  section_eyebrow TEXT NOT NULL DEFAULT '08. GITHUB',
   section_title TEXT NOT NULL DEFAULT 'My',
   section_highlight TEXT NOT NULL DEFAULT 'Open Source',
   section_subtitle TEXT NOT NULL DEFAULT 'Contributions and repositories on GitHub',
@@ -93,6 +93,7 @@ CREATE TABLE IF NOT EXISTS projects (
   tags TEXT NOT NULL,
   gradient TEXT NOT NULL,
   icon TEXT NOT NULL,
+  image_url TEXT NOT NULL DEFAULT '',
   featured INTEGER NOT NULL,
   github TEXT NOT NULL,
   demo TEXT NOT NULL,
@@ -126,6 +127,21 @@ CREATE TABLE IF NOT EXISTS education (
   footer_label TEXT NOT NULL,
   footer_value TEXT NOT NULL,
   footer_icon TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS certifications (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  issuer TEXT NOT NULL,
+  date TEXT NOT NULL,
+  description TEXT NOT NULL,
+  image_url TEXT NOT NULL DEFAULT '',
+  credential_url TEXT NOT NULL DEFAULT '',
+  credential_id TEXT NOT NULL DEFAULT '',
+  skills TEXT NOT NULL DEFAULT '[]',
+  icon TEXT NOT NULL,
+  gradient TEXT NOT NULL,
   sort_order INTEGER NOT NULL DEFAULT 0
 );
 
@@ -173,40 +189,68 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 CREATE INDEX IF NOT EXISTS idx_messages_created ON contact_messages (created_at DESC);
 `;
 
-export function createSchema(): void {
-  db.exec(SCHEMA);
+async function addColumn(
+  table: string,
+  column: string,
+  definition: string,
+): Promise<boolean> {
+  try {
+    await db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+    return true;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      /duplicate column name|already exists/i.test(error.message)
+    ) {
+      return false;
+    }
+    throw error;
+  }
+}
 
-  const profileColumns = db.prepare('PRAGMA table_info(profile)').all() as {
-    name: string;
-  }[];
+export async function createSchema(): Promise<void> {
+  await db.exec(SCHEMA);
+
+  const profileColumns = await db.all<{ name: string }>(
+    "SELECT name FROM pragma_table_info('profile')",
+  );
   if (!profileColumns.some((column) => column.name === 'avatar_url')) {
-    db.exec("ALTER TABLE profile ADD COLUMN avatar_url TEXT NOT NULL DEFAULT ''");
+    await addColumn('profile', 'avatar_url', "TEXT NOT NULL DEFAULT ''");
   }
   if (!profileColumns.some((column) => column.name === 'hero_tech')) {
-    db.exec("ALTER TABLE profile ADD COLUMN hero_tech TEXT NOT NULL DEFAULT '[]'");
-    const hasProfile = db.prepare('SELECT id FROM profile WHERE id = 1').get();
-    if (hasProfile) {
-      db.prepare('UPDATE profile SET hero_tech = ? WHERE id = 1').run(
-        JSON.stringify(heroTech),
-      );
+    const added = await addColumn('profile', 'hero_tech', "TEXT NOT NULL DEFAULT '[]'");
+    if (added) {
+      const hasProfile = await db.get('SELECT id FROM profile WHERE id = 1');
+      if (hasProfile) {
+        await db.run('UPDATE profile SET hero_tech = ? WHERE id = 1', [
+          JSON.stringify(heroTech),
+        ]);
+      }
     }
   }
 
-  const blogColumns = db.prepare('PRAGMA table_info(blog_posts)').all() as {
-    name: string;
-  }[];
-  if (!blogColumns.some((column) => column.name === 'image_url')) {
-    db.exec("ALTER TABLE blog_posts ADD COLUMN image_url TEXT NOT NULL DEFAULT ''");
-  }
-  if (!blogColumns.some((column) => column.name === 'content_html')) {
-    db.exec("ALTER TABLE blog_posts ADD COLUMN content_html TEXT NOT NULL DEFAULT ''");
+  const projectColumns = await db.all<{ name: string }>(
+    "SELECT name FROM pragma_table_info('projects')",
+  );
+  if (!projectColumns.some((column) => column.name === 'image_url')) {
+    await addColumn('projects', 'image_url', "TEXT NOT NULL DEFAULT ''");
   }
 
-  const githubColumns = db.prepare('PRAGMA table_info(github)').all() as {
-    name: string;
-  }[];
+  const blogColumns = await db.all<{ name: string }>(
+    "SELECT name FROM pragma_table_info('blog_posts')",
+  );
+  if (!blogColumns.some((column) => column.name === 'image_url')) {
+    await addColumn('blog_posts', 'image_url', "TEXT NOT NULL DEFAULT ''");
+  }
+  if (!blogColumns.some((column) => column.name === 'content_html')) {
+    await addColumn('blog_posts', 'content_html', "TEXT NOT NULL DEFAULT ''");
+  }
+
+  const githubColumns = await db.all<{ name: string }>(
+    "SELECT name FROM pragma_table_info('github')",
+  );
   const githubSectionDefaults: Record<string, string> = {
-    section_eyebrow: "'07. GITHUB'",
+    section_eyebrow: "'08. GITHUB'",
     section_title: "'My'",
     section_highlight: "'Open Source'",
     section_subtitle: "'Contributions and repositories on GitHub'",
@@ -218,9 +262,7 @@ export function createSchema(): void {
   };
   for (const [column, fallback] of Object.entries(githubSectionDefaults)) {
     if (!githubColumns.some((existing) => existing.name === column)) {
-      db.exec(
-        `ALTER TABLE github ADD COLUMN ${column} TEXT NOT NULL DEFAULT ${fallback}`,
-      );
+      await addColumn('github', column, `TEXT NOT NULL DEFAULT ${fallback}`);
     }
   }
 }

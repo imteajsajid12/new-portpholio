@@ -30,7 +30,7 @@ adminRouter.post(
   '/admin/uploads',
   express.raw({
     type: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'application/octet-stream'],
-    limit: '5mb',
+    limit: '4mb',
   }),
   uploadImage,
 );
@@ -49,6 +49,7 @@ const collections: CollectionName[] = [
   'skill-groups',
   'experience',
   'education',
+  'certifications',
   'blog',
   'repos',
 ];

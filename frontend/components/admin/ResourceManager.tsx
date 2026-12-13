@@ -5,6 +5,7 @@ import { ApiError, adminApi } from '@/lib/admin-api';
 import { useToast } from '@/components/ui/Toast';
 import { draftToItem, errorMessage, itemToDraft, type DraftState, type FieldConfig } from './admin-form';
 import { FieldGrid } from './FieldControl';
+import { ConfirmDialog } from './ConfirmDialog';
 
 export interface ColumnConfig {
   key: string;
@@ -58,6 +59,8 @@ export function ResourceManager({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const toast = useToast();
+  const [pendingDelete, setPendingDelete] = useState<Record<string, unknown> | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -170,19 +173,29 @@ export function ResourceManager({
     }
   }
 
-  async function remove(item: Record<string, unknown>) {
-    const id = String(item[idKey] ?? '');
-    if (!window.confirm(`Delete "${id}"? This cannot be undone.`)) return;
+  async function confirmDelete() {
+    if (!pendingDelete) return;
+
+    const id = String(pendingDelete[idKey] ?? '');
+    setDeleting(true);
 
     try {
       await adminApi.remove(resource, id);
       toast.success(`${itemLabel} deleted`, 'The public site has been updated.');
+      setPendingDelete(null);
       await load();
     } catch (error) {
+      setPendingDelete(null);
       setLoadError(errorMessage(error));
       toast.error(`Could not delete ${itemLabel}`, errorMessage(error));
+    } finally {
+      setDeleting(false);
     }
   }
+
+  const pendingTitle = pendingDelete
+    ? String(pendingDelete.title ?? pendingDelete[idKey] ?? '')
+    : '';
 
   return (
     <div>
@@ -265,7 +278,7 @@ export function ResourceManager({
                         </button>
                         <button
                           type="button"
-                          onClick={() => void remove(item)}
+                          onClick={() => setPendingDelete(item)}
                           className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10"
                         >
                           <i className="fas fa-trash mr-1" /> Delete
@@ -348,6 +361,19 @@ export function ResourceManager({
           </div>
         </div>
       ) : null}
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title={`Delete ${itemLabel}?`}
+        description={`This will permanently delete “${pendingTitle}”. This action cannot be undone.`}
+        confirmLabel="Delete"
+        busyLabel="Deleting..."
+        busy={deleting}
+        onConfirm={() => void confirmDelete()}
+        onClose={() => {
+          if (!deleting) setPendingDelete(null);
+        }}
+      />
     </div>
   );
 }

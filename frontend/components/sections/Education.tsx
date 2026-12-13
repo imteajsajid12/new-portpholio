@@ -4,6 +4,9 @@ import { EducationCard } from '@/components/cards/EducationCard';
 import type { Education as EducationType } from '@/lib/types';
 
 export function Education({ items }: { items: EducationType[] }) {
+  const degrees = items.filter((item) => !item.footerIcon);
+  if (degrees.length === 0) return null;
+
   return (
     <section id="education" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
@@ -17,7 +20,7 @@ export function Education({ items }: { items: EducationType[] }) {
         </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {items.map((item, index) => (
+          {degrees.map((item, index) => (
             <Reveal key={item.id} delay={index * 100}>
               <EducationCard item={item} />
             </Reveal>

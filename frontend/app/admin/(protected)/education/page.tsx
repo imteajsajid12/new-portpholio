@@ -35,7 +35,7 @@ export default function AdminEducationPage() {
   return (
     <ResourceManager
       title="Education"
-      description="Degrees and certifications shown in the Academic Background section."
+      description="Degrees shown in Academic Background. Entries with a footer icon are treated as certifications and hidden here; manage those in Certifications."
       resource="education"
       idKey="id"
       itemLabel="education entry"

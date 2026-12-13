@@ -7,26 +7,32 @@ import {
   listItems,
 } from '../db/repositories.js';
 
-export function getPortfolio(_req: Request, res: Response): void {
-  res.json({ data: getPortfolioData() });
+function positiveInt(value: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER): number {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed < 1) return fallback;
+  return Math.min(Math.trunc(parsed), max);
 }
 
-export function getProfile(_req: Request, res: Response): void {
-  res.json({ data: readProfile() });
+export async function getPortfolio(req: Request, res: Response): Promise<void> {
+  const blogLimit = positiveInt(req.query.blogLimit, 0, 24) || undefined;
+  res.json({ data: await getPortfolioData(blogLimit) });
 }
 
-export function getSkills(_req: Request, res: Response): void {
-  res.json({
-    data: {
-      skills: listItems('skills'),
-      skillGroups: listItems('skill-groups'),
-    },
-  });
+export async function getProfile(_req: Request, res: Response): Promise<void> {
+  res.json({ data: await readProfile() });
 }
 
-export function getProjects(req: Request, res: Response): void {
+export async function getSkills(_req: Request, res: Response): Promise<void> {
+  const [skills, skillGroups] = await Promise.all([
+    listItems('skills'),
+    listItems('skill-groups'),
+  ]);
+  res.json({ data: { skills, skillGroups } });
+}
+
+export async function getProjects(req: Request, res: Response): Promise<void> {
   const { category } = req.query;
-  const projects = listItems('projects');
+  const projects = await listItems('projects');
   const data =
     typeof category === 'string' && category !== 'all'
       ? projects.filter((project) => project.category === category)
@@ -34,20 +40,42 @@ export function getProjects(req: Request, res: Response): void {
   res.json({ data });
 }
 
-export function getExperience(_req: Request, res: Response): void {
-  res.json({ data: listItems('experience') });
+export async function getExperience(_req: Request, res: Response): Promise<void> {
+  res.json({ data: await listItems('experience') });
 }
 
-export function getEducation(_req: Request, res: Response): void {
-  res.json({ data: listItems('education') });
+export async function getEducation(_req: Request, res: Response): Promise<void> {
+  res.json({ data: await listItems('education') });
 }
 
-export function getBlog(_req: Request, res: Response): void {
-  res.json({ data: listItems('blog') });
+export async function getCertifications(_req: Request, res: Response): Promise<void> {
+  res.json({ data: await listItems('certifications') });
 }
 
-export function getBlogPost(req: Request, res: Response): void {
-  const post = findBlogPost(String(req.params.id ?? ''));
+export async function getBlog(req: Request, res: Response): Promise<void> {
+  const page = positiveInt(req.query.page, 1);
+  const limit = positiveInt(req.query.limit, 9, 24);
+  const posts = await listItems('blog');
+  const total = posts.length;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * limit;
+
+  res.json({
+    data: posts.slice(start, start + limit),
+    meta: {
+      page: safePage,
+      limit,
+      total,
+      totalPages,
+      hasNext: safePage < totalPages,
+      hasPrev: safePage > 1,
+    },
+  });
+}
+
+export async function getBlogPost(req: Request, res: Response): Promise<void> {
+  const post = await findBlogPost(String(req.params.id ?? ''));
 
   if (!post) {
     res.status(404).json({ error: 'Article not found' });
@@ -57,6 +85,7 @@ export function getBlogPost(req: Request, res: Response): void {
   res.json({ data: post });
 }
 
-export function getRepos(_req: Request, res: Response): void {
-  res.json({ data: { repos: listItems('repos'), stats: readGithub() } });
+export async function getRepos(_req: Request, res: Response): Promise<void> {
+  const [repos, stats] = await Promise.all([listItems('repos'), readGithub()]);
+  res.json({ data: { repos, stats } });
 }

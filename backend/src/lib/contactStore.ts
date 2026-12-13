@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { env } from '../config.js';
 import { db } from '../db/connection.js';
+import * as mongo from '../db/mongo.js';
 import type { ContactMessage } from '../types.js';
 
 export interface ContactInput {
@@ -20,28 +22,42 @@ function mapMessage(row: Record<string, unknown>): ContactMessage {
   };
 }
 
-export function saveContactMessage(input: ContactInput): ContactMessage {
+export async function saveContactMessage(input: ContactInput): Promise<ContactMessage> {
+  if (env.mongoUri) return mongo.saveMongoContactMessage(input);
+
   const message: ContactMessage = {
     id: randomUUID(),
     ...input,
     createdAt: new Date().toISOString(),
   };
 
-  db.prepare(
+  await db.run(
     `INSERT INTO contact_messages (id, name, email, subject, message, created_at, is_read)
      VALUES (?, ?, ?, ?, ?, ?, 0)`,
-  ).run(message.id, message.name, message.email, message.subject, message.message, message.createdAt);
+    [
+      message.id,
+      message.name,
+      message.email,
+      message.subject,
+      message.message,
+      message.createdAt,
+    ],
+  );
 
   return message;
 }
 
-export function countMessages(): number {
-  const row = db.prepare('SELECT COUNT(*) AS count FROM contact_messages').get();
+export async function countMessages(): Promise<number> {
+  if (env.mongoUri) return mongo.countMongoMessages();
+
+  const row = await db.get('SELECT COUNT(*) AS count FROM contact_messages');
   return Number(row?.count ?? 0);
 }
 
-export function countUnreadMessages(): number {
-  const row = db.prepare('SELECT COUNT(*) AS count FROM contact_messages WHERE is_read = 0').get();
+export async function countUnreadMessages(): Promise<number> {
+  if (env.mongoUri) return mongo.countMongoUnreadMessages();
+
+  const row = await db.get('SELECT COUNT(*) AS count FROM contact_messages WHERE is_read = 0');
   return Number(row?.count ?? 0);
 }
 
@@ -49,12 +65,14 @@ export interface AdminMessage extends ContactMessage {
   read: boolean;
 }
 
-export function listMessages(limit?: number): AdminMessage[] {
+export async function listMessages(limit?: number): Promise<AdminMessage[]> {
+  if (env.mongoUri) return mongo.listMongoMessages(limit);
+
   const base = `SELECT * FROM contact_messages ORDER BY created_at DESC`;
   const rows =
     typeof limit === 'number' && limit > 0
-      ? db.prepare(`${base} LIMIT ?`).all(limit)
-      : db.prepare(base).all();
+      ? await db.all(`${base} LIMIT ?`, [limit])
+      : await db.all(base);
 
   return rows.map((row) => ({
     ...mapMessage(row),
@@ -62,15 +80,20 @@ export function listMessages(limit?: number): AdminMessage[] {
   }));
 }
 
-export function setMessageRead(id: string, read: boolean): boolean {
-  const result = db
-    .prepare('UPDATE contact_messages SET is_read = ? WHERE id = ?')
-    .run(read ? 1 : 0, id);
+export async function setMessageRead(id: string, read: boolean): Promise<boolean> {
+  if (env.mongoUri) return mongo.setMongoMessageRead(id, read);
+
+  const result = await db.run('UPDATE contact_messages SET is_read = ? WHERE id = ?', [
+    read ? 1 : 0,
+    id,
+  ]);
   return Number(result.changes) > 0;
 }
 
-export function deleteMessage(id: string): boolean {
-  const result = db.prepare('DELETE FROM contact_messages WHERE id = ?').run(id);
+export async function deleteMessage(id: string): Promise<boolean> {
+  if (env.mongoUri) return mongo.deleteMongoMessage(id);
+
+  const result = await db.run('DELETE FROM contact_messages WHERE id = ?', [id]);
   return Number(result.changes) > 0;
 }
 
@@ -79,20 +102,21 @@ export interface DailyMessageCount {
   count: number;
 }
 
-export function messageActivity(days = 7): DailyMessageCount[] {
+export async function messageActivity(days = 7): Promise<DailyMessageCount[]> {
+  if (env.mongoUri) return mongo.mongoMessageActivity(days);
+
   const total = Math.max(1, Math.min(31, Math.floor(days)));
   const start = new Date();
   start.setUTCHours(0, 0, 0, 0);
   start.setUTCDate(start.getUTCDate() - (total - 1));
 
-  const rows = db
-    .prepare(
-      `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS count
-       FROM contact_messages
-       WHERE created_at >= ?
-       GROUP BY day`,
-    )
-    .all(start.toISOString()) as { day?: unknown; count?: unknown }[];
+  const rows = await db.all<{ day?: unknown; count?: unknown }>(
+    `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS count
+     FROM contact_messages
+     WHERE created_at >= ?
+     GROUP BY day`,
+    [start.toISOString()],
+  );
 
   const counts = new Map(rows.map((row) => [String(row.day ?? ''), Number(row.count ?? 0)]));
 

@@ -57,6 +57,7 @@ export interface Project {
   tags: string[];
   gradient: string;
   icon: string;
+  imageUrl?: string;
   featured: boolean;
   github: string;
   demo: string;
@@ -117,6 +118,29 @@ export interface BlogPost {
   contentHtml?: string;
 }
 
+export interface Certification {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  description: string;
+  imageUrl?: string;
+  credentialUrl?: string;
+  credentialId?: string;
+  skills?: string[];
+  icon: string;
+  gradient: string;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+}
+
 export interface Repo {
   name: string;
   description: string;
@@ -156,6 +180,7 @@ export interface PortfolioData {
   projects: Project[];
   experience: Experience[];
   education: Education[];
+  certifications: Certification[];
   blog: BlogPost[];
   repos: Repo[];
   github: GithubStats;

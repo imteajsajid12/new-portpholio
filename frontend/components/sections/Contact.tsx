@@ -34,7 +34,7 @@ export function Contact({ profile }: { profile: Profile }) {
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-16">
           <SectionHeading
-            eyebrow="08. CONTACT"
+            eyebrow="09. CONTACT"
             title="Let's"
             highlight="Connect"
             subtitle="Have a project in mind? Let's build something amazing together."

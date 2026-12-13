@@ -29,7 +29,7 @@ export function errorHandler(
   if (isBodyError) {
     const bodyError = error as { type?: unknown; status?: unknown };
     if (bodyError.type === 'entity.too.large' || bodyError.status === 413) {
-      res.status(413).json({ error: 'Upload is too large. Maximum size is 5 MB.' });
+      res.status(413).json({ error: 'Upload is too large. Maximum size is 4 MB.' });
       return;
     }
     if (bodyError.status === 400 || bodyError.type === 'entity.parse.failed') {

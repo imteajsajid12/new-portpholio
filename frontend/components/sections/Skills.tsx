@@ -38,7 +38,7 @@ export function Skills({ skills, groups }: SkillsProps) {
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-16">
           <SectionHeading
-            eyebrow="04. SKILLS"
+            eyebrow="05. SKILLS"
             title="My"
             highlight="Tech Stack"
             subtitle="Technologies and tools I work with every day"

@@ -5,6 +5,7 @@ import { adminApi, type AdminMessage } from '@/lib/admin-api';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/utils';
 import { errorMessage } from './admin-form';
+import { ConfirmDialog } from './ConfirmDialog';
 
 type Filter = 'all' | 'unread';
 
@@ -15,6 +16,8 @@ export function MessagesManager() {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [openId, setOpenId] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<AdminMessage | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -51,15 +54,22 @@ export function MessagesManager() {
     }
   }
 
-  async function remove(message: AdminMessage) {
-    if (!window.confirm(`Delete the message from "${message.name}"?`)) return;
+  async function confirmDelete() {
+    if (!pendingDelete) return;
+    const message = pendingDelete;
+
+    setDeleting(true);
     try {
       await adminApi.messageRemove(message.id);
       setMessages((prev) => prev.filter((entry) => entry.id !== message.id));
       toast.success('Message deleted', `The message from ${message.name} has been removed.`);
+      setPendingDelete(null);
     } catch (err) {
+      setPendingDelete(null);
       setError(errorMessage(err));
       toast.error('Could not delete the message', errorMessage(err));
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -163,7 +173,7 @@ export function MessagesManager() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => void remove(message)}
+                    onClick={() => setPendingDelete(message)}
                     className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-500/10"
                   >
                     <i className="fas fa-trash mr-1" /> Delete
@@ -180,6 +190,19 @@ export function MessagesManager() {
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete message?"
+        description={`This will permanently delete the message${pendingDelete ? ` from “${pendingDelete.name}”` : ''}. This action cannot be undone.`}
+        confirmLabel="Delete"
+        busyLabel="Deleting..."
+        busy={deleting}
+        onConfirm={() => void confirmDelete()}
+        onClose={() => {
+          if (!deleting) setPendingDelete(null);
+        }}
+      />
     </div>
   );
 }

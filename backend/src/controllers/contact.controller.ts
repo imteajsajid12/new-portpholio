@@ -2,7 +2,11 @@ import type { NextFunction, Request, Response } from 'express';
 import { saveContactMessage } from '../lib/contactStore.js';
 import { contactSchema } from '../validators/contact.schema.js';
 
-export function submitContact(req: Request, res: Response, next: NextFunction): void {
+export async function submitContact(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const parsed = contactSchema.safeParse(req.body);
 
@@ -17,7 +21,7 @@ export function submitContact(req: Request, res: Response, next: NextFunction): 
       return;
     }
 
-    const message = saveContactMessage(parsed.data);
+    const message = await saveContactMessage(parsed.data);
 
     res.status(201).json({
       data: { id: message.id, createdAt: message.createdAt },

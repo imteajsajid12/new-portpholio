@@ -29,7 +29,7 @@ export function GitHub({ stats, repos }: GitHubProps) {
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-16">
           <SectionHeading
-            eyebrow={stats.sectionEyebrow ?? '07. GITHUB'}
+            eyebrow={stats.sectionEyebrow ?? '08. GITHUB'}
             title={stats.sectionTitle ?? 'My'}
             highlight={stats.sectionHighlight ?? 'Open Source'}
             subtitle={stats.sectionSubtitle ?? 'Contributions and repositories on GitHub'}

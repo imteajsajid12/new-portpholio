@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { env } from '../config.js';
 import { db } from '../db/connection.js';
+import * as mongo from '../db/mongo.js';
 
 export interface AdminSession {
   id: string;
@@ -34,36 +35,42 @@ export function getSessionToken(req: Request): string | null {
   return cookies[env.session.cookieName] ?? null;
 }
 
-export function createSession(adminId: string): string {
+export async function createSession(adminId: string): Promise<string> {
   const token = randomBytes(32).toString('hex');
   const now = Date.now();
 
-  db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(now);
-  db.prepare('INSERT INTO sessions (id, admin_id, expires_at, created_at) VALUES (?, ?, ?, ?)').run(
-    token,
-    adminId,
-    now + env.session.ttlMs,
-    new Date(now).toISOString(),
-  );
+  if (env.mongoUri) {
+    await mongo.createMongoSession(adminId, token, env.session.ttlMs);
+    return token;
+  }
+
+  await db.batch([
+    { sql: 'DELETE FROM sessions WHERE expires_at <= ?', args: [now] },
+    {
+      sql: 'INSERT INTO sessions (id, admin_id, expires_at, created_at) VALUES (?, ?, ?, ?)',
+      args: [token, adminId, now + env.session.ttlMs, new Date(now).toISOString()],
+    },
+  ]);
 
   return token;
 }
 
-export function getSession(token: string): AdminSession | null {
-  const row = db
-    .prepare(
-      `SELECT a.id AS id, a.email AS email, a.name AS name, s.expires_at AS expires_at
-       FROM sessions s
-       JOIN admin_users a ON a.id = s.admin_id
-       WHERE s.id = ?`,
-    )
-    .get(token);
+export async function getSession(token: string): Promise<AdminSession | null> {
+  if (env.mongoUri) return mongo.getMongoSession(token);
+
+  const row = await db.get<Record<string, unknown>>(
+    `SELECT a.id AS id, a.email AS email, a.name AS name, s.expires_at AS expires_at
+     FROM sessions s
+     JOIN admin_users a ON a.id = s.admin_id
+     WHERE s.id = ?`,
+    [token],
+  );
 
   if (!row) return null;
 
   const expiresAt = Number(row.expires_at ?? 0);
   if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) {
-    db.prepare('DELETE FROM sessions WHERE id = ?').run(token);
+    await db.run('DELETE FROM sessions WHERE id = ?', [token]);
     return null;
   }
 
@@ -74,8 +81,13 @@ export function getSession(token: string): AdminSession | null {
   };
 }
 
-export function deleteSession(token: string): void {
-  db.prepare('DELETE FROM sessions WHERE id = ?').run(token);
+export async function deleteSession(token: string): Promise<void> {
+  if (env.mongoUri) {
+    await mongo.deleteMongoSession(token);
+    return;
+  }
+
+  await db.run('DELETE FROM sessions WHERE id = ?', [token]);
 }
 
 export function setSessionCookie(res: Response, token: string): void {

@@ -31,7 +31,7 @@ export function Projects({ projects }: { projects: Project[] }) {
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-16">
           <SectionHeading
-            eyebrow="05. PROJECTS"
+            eyebrow="06. PROJECTS"
             title="Featured"
             highlight="Work"
             subtitle="A selection of projects I've built and contributed to"

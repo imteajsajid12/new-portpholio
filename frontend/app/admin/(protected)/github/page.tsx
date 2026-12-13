@@ -10,7 +10,7 @@ const GITHUB_FIELDS: FieldConfig[] = [
   {
     key: 'sectionEyebrow',
     label: 'Section eyebrow',
-    help: 'Small label above the heading, e.g. 07. GITHUB.',
+    help: 'Small label above the heading, e.g. 08. GITHUB.',
   },
   { key: 'sectionTitle', label: 'Section title', help: 'Plain part of the heading.' },
   {

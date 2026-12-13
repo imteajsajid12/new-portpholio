@@ -57,7 +57,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
         <article className="mx-auto max-w-3xl">
           <Reveal>
             <Link
-              href="/#blog"
+              href="/blog"
               className="mb-8 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-brand-400"
             >
               <i className="fas fa-arrow-left text-xs" /> Back to all articles

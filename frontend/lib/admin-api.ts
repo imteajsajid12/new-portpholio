@@ -27,6 +27,7 @@ export interface AdminStats {
   skillGroups: number;
   experience: number;
   education: number;
+  certifications: number;
   blog: number;
   repos: number;
   featuredProjects: number;

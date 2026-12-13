@@ -21,6 +21,12 @@ export const env = {
   port: Number(process.env.PORT ?? 4000),
   corsOrigins: parseOrigins(process.env.CORS_ORIGIN),
   dbPath: process.env.DB_PATH ?? (process.env.VERCEL ? '/tmp/portfolio.db' : undefined),
+  database: {
+    url: process.env.TURSO_DATABASE_URL?.trim() ?? '',
+    authToken: process.env.TURSO_AUTH_TOKEN?.trim() ?? '',
+  },
+  mongoUri: process.env.MONGODB_URI?.trim() ?? '',
+  mongoDbName: process.env.MONGODB_DB?.trim() || 'portfolio',
   session: {
     cookieName: process.env.SESSION_COOKIE ?? 'portfolio_sid',
     ttlMs: Number(process.env.SESSION_TTL_MS ?? 7 * 24 * 60 * 60 * 1000),
