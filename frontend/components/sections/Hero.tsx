@@ -29,7 +29,7 @@ function TechOrbit({
 
       <div className="absolute inset-[4%] animate-[spin_28s_linear_infinite] rounded-full border border-dashed border-brand-500/30" />
       <div className="absolute inset-[15%] animate-[spin_20s_linear_infinite_reverse] rounded-full border border-dashed border-cyan-400/25" />
-      <div className="absolute inset-[19%] rounded-full border border-white/10 bg-slate-950/50 shadow-[0_0_80px_rgba(6,182,212,0.2)] backdrop-blur-xl" />
+      <div className="absolute inset-[19%] rounded-full border border-white/10 bg-slate-950/50 shadow-[0_0_80px_rgba(6,182,212,0.2)] backdrop-blur-md" />
 
       <div className="absolute inset-[24%] rounded-full bg-gradient-to-br from-brand-600 via-brand-500 to-cyan-500 p-[5px] shadow-[0_0_60px_rgba(139,92,246,0.5)]">
         <div className="relative h-full w-full overflow-hidden rounded-full bg-slate-950">
