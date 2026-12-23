@@ -2,6 +2,7 @@ import express, { Router } from 'express';
 import {
   adminMessages,
   adminStats,
+  changePassword,
   getAdminGithub,
   getAdminProfile,
   login,
@@ -12,6 +13,7 @@ import {
   removeMessage,
   saveGithub,
   saveProfile,
+  updateAccount,
   uploadImage,
   collectionSchemas,
 } from '../controllers/admin.controller.js';
@@ -36,6 +38,9 @@ adminRouter.post(
 );
 
 adminRouter.get('/admin/stats', adminStats);
+
+adminRouter.put('/admin/account', updateAccount);
+adminRouter.put('/admin/account/password', changePassword);
 
 adminRouter.get('/admin/profile', getAdminProfile);
 adminRouter.put('/admin/profile', saveProfile);

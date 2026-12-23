@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ApiError, adminApi, type AdminUser } from '@/lib/admin-api';
 import { errorMessage } from './admin-form';
+import { AdminAccountProvider } from './AdminAccountContext';
 import { AdminShell } from './AdminShell';
 
 type State = 'loading' | 'ready' | 'error';
@@ -79,8 +80,8 @@ export function AdminGuard({
   }
 
   return (
-    <AdminShell admin={admin} portfolioName={portfolioName}>
-      {children}
-    </AdminShell>
+    <AdminAccountProvider admin={admin} setAdmin={(next) => setAdmin(next)}>
+      <AdminShell portfolioName={portfolioName}>{children}</AdminShell>
+    </AdminAccountProvider>
   );
 }

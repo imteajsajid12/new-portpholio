@@ -99,6 +99,27 @@ export const adminApi = {
     return request<AdminUser>('/api/admin/me');
   },
 
+  updateAccount(input: {
+    name: string;
+    email: string;
+    currentPassword: string;
+  }): Promise<AdminUser> {
+    return request<AdminUser>('/api/admin/account', {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    });
+  },
+
+  changePassword(input: {
+    currentPassword: string;
+    newPassword: string;
+  }): Promise<{ ok: boolean }> {
+    return request<{ ok: boolean }>('/api/admin/account/password', {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    });
+  },
+
   stats(): Promise<AdminStats> {
     return request<AdminStats>('/api/admin/stats');
   },

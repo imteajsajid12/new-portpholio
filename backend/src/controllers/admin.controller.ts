@@ -7,11 +7,15 @@ import {
   countSkillsByCategory,
   createItem,
   deleteItem,
+  deleteOtherAdminSessions,
   findAdminByEmail,
+  getAdminById,
   getGithub,
   getItem,
   getProfile,
   listItems,
+  updateAdminAccount,
+  updateAdminPassword,
   updateGithub,
   updateItem,
   updateProfile,
@@ -26,7 +30,7 @@ import {
   setMessageRead,
 } from '../lib/contactStore.js';
 import { MAX_UPLOAD_BYTES, removeUpload, saveImage } from '../lib/uploads.js';
-import { verifyPassword } from '../lib/password.js';
+import { hashPassword, verifyPassword } from '../lib/password.js';
 import {
   clearSessionCookie,
   createSession,
@@ -35,6 +39,7 @@ import {
   setSessionCookie,
 } from '../lib/session.js';
 import {
+  accountSchema,
   blogSchema,
   certificationSchema,
   educationSchema,
@@ -42,6 +47,7 @@ import {
   githubSchema,
   loginSchema,
   messageReadSchema,
+  passwordChangeSchema,
   profileSchema,
   projectSchema,
   repoSchema,
@@ -94,6 +100,100 @@ export async function logout(req: Request, res: Response): Promise<void> {
 
 export function me(_req: Request, res: Response): void {
   res.json({ data: res.locals.admin });
+}
+
+function fieldError(res: Response, field: string, message: string, status = 422): void {
+  res.status(status).json({
+    error: message,
+    issues: [{ field, message }],
+  });
+}
+
+function isEmailConflict(error: unknown): boolean {
+  return error instanceof Error && /unique|duplicate key|E11000/i.test(error.message);
+}
+
+export async function updateAccount(req: Request, res: Response): Promise<void> {
+  const parsed = accountSchema.safeParse(req.body);
+  if (!parsed.success) {
+    validationError(res, parsed.error);
+    return;
+  }
+
+  const adminId = String(res.locals.admin?.id ?? '');
+  const admin = await getAdminById(adminId);
+  if (!admin) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
+
+  if (!verifyPassword(parsed.data.currentPassword, admin.passwordSalt, admin.passwordHash)) {
+    fieldError(res, 'currentPassword', 'Current password is incorrect');
+    return;
+  }
+
+  const existing = await findAdminByEmail(parsed.data.email);
+  if (existing && existing.id !== adminId) {
+    fieldError(res, 'email', 'That email is already in use', 409);
+    return;
+  }
+
+  try {
+    const updated = await updateAdminAccount(adminId, {
+      name: parsed.data.name,
+      email: parsed.data.email,
+    });
+    if (!updated) {
+      res.status(404).json({ error: 'Admin account not found' });
+      return;
+    }
+
+    res.json({
+      data: {
+        id: updated.id,
+        name: updated.name,
+        email: updated.email,
+      },
+    });
+  } catch (error) {
+    if (isEmailConflict(error)) {
+      fieldError(res, 'email', 'That email is already in use', 409);
+      return;
+    }
+    throw error;
+  }
+}
+
+export async function changePassword(req: Request, res: Response): Promise<void> {
+  const parsed = passwordChangeSchema.safeParse(req.body);
+  if (!parsed.success) {
+    validationError(res, parsed.error);
+    return;
+  }
+
+  const adminId = String(res.locals.admin?.id ?? '');
+  const admin = await getAdminById(adminId);
+  if (!admin) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
+
+  if (!verifyPassword(parsed.data.currentPassword, admin.passwordSalt, admin.passwordHash)) {
+    fieldError(res, 'currentPassword', 'Current password is incorrect');
+    return;
+  }
+
+  const { salt, hash } = hashPassword(parsed.data.newPassword);
+  const updated = await updateAdminPassword(adminId, salt, hash);
+  if (!updated) {
+    res.status(404).json({ error: 'Admin account not found' });
+    return;
+  }
+
+  const token = getSessionToken(req);
+  if (token) await deleteOtherAdminSessions(adminId, token);
+
+  res.json({ data: { ok: true } });
 }
 
 export async function adminStats(_req: Request, res: Response): Promise<void> {

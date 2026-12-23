@@ -3,11 +3,12 @@
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { adminApi, type AdminUser } from '@/lib/admin-api';
+import { adminApi } from '@/lib/admin-api';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useToast } from '@/components/ui/Toast';
 import { cn } from '@/lib/utils';
 import { BrandName, initialOf } from '@/components/ui/BrandName';
+import { useAdminAccount } from './AdminAccountContext';
 
 const NAV = [
   { href: '/admin', label: 'Dashboard', icon: 'fa-gauge-high' },
@@ -27,17 +28,16 @@ function isActive(pathname: string, href: string): boolean {
 }
 
 export function AdminShell({
-  admin,
   portfolioName,
   children,
 }: {
-  admin: AdminUser;
   portfolioName: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
   const router = useRouter();
   const toast = useToast();
+  const { admin } = useAdminAccount();
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -104,15 +104,21 @@ export function AdminShell({
         </nav>
 
         <div className="mt-6 border-t border-white/10 pt-4">
-          <div className="mb-3 flex items-center gap-3">
+          <Link
+            href="/admin/profile#account-settings"
+            onClick={() => setOpen(false)}
+            title="Manage account"
+            className="group mb-3 flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-white/5"
+          >
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 text-xs font-bold text-white">
               {admin.name.slice(0, 1).toUpperCase()}
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-medium">{admin.name}</div>
               <div className="truncate text-[11px] text-gray-400">{admin.email}</div>
             </div>
-          </div>
+            <i className="fas fa-gear text-[11px] text-gray-500 transition group-hover:text-brand-400" />
+          </Link>
           <button
             type="button"
             onClick={() => void logout()}

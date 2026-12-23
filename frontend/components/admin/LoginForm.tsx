@@ -130,7 +130,7 @@ export function LoginForm() {
         <Link href="/" className="transition hover:text-brand-400">
           <i className="fas fa-arrow-left mr-1" /> Back to site
         </Link>
-        <span className="text-xs">Credentials are set on the server.</span>
+        <span className="text-xs">Manage your login from the dashboard.</span>
       </div>
     </div>
   );

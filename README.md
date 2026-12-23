@@ -241,6 +241,8 @@ All admin routes except login/logout require a valid session cookie.
 | POST | `/api/admin/login` | Sign in and set the session cookie |
 | POST | `/api/admin/logout` | Clear the session |
 | GET | `/api/admin/me` | Current admin |
+| PUT | `/api/admin/account` | Update admin name and email (requires current password) |
+| PUT | `/api/admin/account/password` | Change admin password (signs out other sessions) |
 | GET | `/api/admin/stats` | Counts + unread messages + recent inbox |
 | GET/PUT | `/api/admin/profile` | Read/update profile |
 | GET/PUT | `/api/admin/github` | Read/update GitHub section copy and stats |
@@ -260,7 +262,7 @@ All admin routes except login/logout require a valid session cookie.
 | --- | --- |
 | `/admin/login` | Sign in |
 | `/admin` | Animated dashboard with KPI cards, charts, content health and inbox |
-| `/admin/profile` | Hero tech orbit, photo upload, bio, contact details, stats, highlights |
+| `/admin/profile` | Hero tech orbit, photo upload, bio, contact details, stats, highlights and admin account settings (name, Gmail/email, password) |
 | `/admin/projects` | Featured work |
 | `/admin/skills` | Skill cards + proficiency groups |
 | `/admin/experience` | Career timeline |

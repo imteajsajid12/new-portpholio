@@ -483,13 +483,7 @@ export interface MongoAdminRecord {
   passwordHash: string;
 }
 
-export async function findMongoAdminByEmail(
-  email: string,
-): Promise<MongoAdminRecord | null> {
-  const db = await getMongoDb();
-  const doc = await db.collection<MongoDoc>('admin_users').findOne({ email });
-  if (!doc) return null;
-
+function mapMongoAdmin(doc: Record<string, unknown>): MongoAdminRecord {
   return {
     id: String(doc._id ?? ''),
     email: String(doc.email ?? ''),
@@ -497,6 +491,58 @@ export async function findMongoAdminByEmail(
     passwordSalt: String(doc.passwordSalt ?? ''),
     passwordHash: String(doc.passwordHash ?? ''),
   };
+}
+
+export async function findMongoAdminByEmail(
+  email: string,
+): Promise<MongoAdminRecord | null> {
+  const db = await getMongoDb();
+  const doc = await db.collection<MongoDoc>('admin_users').findOne({ email });
+  return doc ? mapMongoAdmin(doc as Record<string, unknown>) : null;
+}
+
+export async function findMongoAdminById(
+  id: string,
+): Promise<MongoAdminRecord | null> {
+  const db = await getMongoDb();
+  const doc = await db.collection<MongoDoc>('admin_users').findOne({ _id: id });
+  return doc ? mapMongoAdmin(doc as Record<string, unknown>) : null;
+}
+
+export async function updateMongoAdminAccount(
+  id: string,
+  account: { name: string; email: string },
+): Promise<MongoAdminRecord | null> {
+  const db = await getMongoDb();
+  await db
+    .collection<MongoDoc>('admin_users')
+    .updateOne(
+      { _id: id },
+      { $set: { name: account.name, email: account.email.toLowerCase() } },
+    );
+  return findMongoAdminById(id);
+}
+
+export async function updateMongoAdminPassword(
+  id: string,
+  passwordSalt: string,
+  passwordHash: string,
+): Promise<boolean> {
+  const db = await getMongoDb();
+  const result = await db
+    .collection<MongoDoc>('admin_users')
+    .updateOne({ _id: id }, { $set: { passwordSalt, passwordHash } });
+  return result.matchedCount > 0;
+}
+
+export async function deleteMongoOtherAdminSessions(
+  adminId: string,
+  keepToken: string,
+): Promise<void> {
+  const db = await getMongoDb();
+  await db
+    .collection<MongoDoc>('sessions')
+    .deleteMany({ adminId, _id: { $ne: keepToken } });
 }
 
 export interface MongoAdminSession {

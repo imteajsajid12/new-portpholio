@@ -1,5 +1,6 @@
 'use client';
 
+import { AccountSettings } from '@/components/admin/AccountSettings';
 import { SingletonEditor } from '@/components/admin/SingletonEditor';
 import type { FieldConfig } from '@/components/admin/admin-form';
 
@@ -63,11 +64,14 @@ const FIELDS: FieldConfig[] = [
 
 export default function AdminProfilePage() {
   return (
-    <SingletonEditor
-      title="Profile"
-      description="Controls the hero tech orbit, bio, about section, contact details and footer."
-      resource="profile"
-      fields={FIELDS}
-    />
+    <div className="space-y-8">
+      <SingletonEditor
+        title="Profile"
+        description="Controls the hero tech orbit, bio, about section, contact details and footer."
+        resource="profile"
+        fields={FIELDS}
+      />
+      <AccountSettings />
+    </div>
   );
 }

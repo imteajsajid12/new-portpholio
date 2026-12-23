@@ -319,17 +319,7 @@ export interface AdminCredentials {
   passwordHash: string;
 }
 
-export async function findAdminByEmail(
-  email: string,
-): Promise<AdminCredentials | null> {
-  if (env.mongoUri) return mongo.findMongoAdminByEmail(email);
-
-  const row = await db.get<Record<string, unknown>>(
-    'SELECT * FROM admin_users WHERE email = ?',
-    [email],
-  );
-  if (!row) return null;
-
+function mapAdminRow(row: Record<string, unknown>): AdminCredentials {
   return {
     id: String(row.id ?? ''),
     email: String(row.email ?? ''),
@@ -337,6 +327,78 @@ export async function findAdminByEmail(
     passwordSalt: String(row.password_salt ?? ''),
     passwordHash: String(row.password_hash ?? ''),
   };
+}
+
+export async function findAdminByEmail(
+  email: string,
+): Promise<AdminCredentials | null> {
+  if (env.mongoUri) return mongo.findMongoAdminByEmail(email);
+
+  const row = await db.get<Record<string, unknown>>(
+    'SELECT * FROM admin_users WHERE email = ?',
+    [email.toLowerCase()],
+  );
+  return row ? mapAdminRow(row) : null;
+}
+
+export async function getAdminById(id: string): Promise<AdminCredentials | null> {
+  if (env.mongoUri) return mongo.findMongoAdminById(id);
+
+  const row = await db.get<Record<string, unknown>>(
+    'SELECT * FROM admin_users WHERE id = ?',
+    [id],
+  );
+  return row ? mapAdminRow(row) : null;
+}
+
+export interface AdminAccountUpdate {
+  name: string;
+  email: string;
+}
+
+export async function updateAdminAccount(
+  id: string,
+  account: AdminAccountUpdate,
+): Promise<AdminCredentials | null> {
+  if (env.mongoUri) return mongo.updateMongoAdminAccount(id, account);
+
+  await db.run('UPDATE admin_users SET name = ?, email = ? WHERE id = ?', [
+    account.name,
+    account.email.toLowerCase(),
+    id,
+  ]);
+  return getAdminById(id);
+}
+
+export async function updateAdminPassword(
+  id: string,
+  passwordSalt: string,
+  passwordHash: string,
+): Promise<boolean> {
+  if (env.mongoUri) {
+    return mongo.updateMongoAdminPassword(id, passwordSalt, passwordHash);
+  }
+
+  const result = await db.run(
+    'UPDATE admin_users SET password_salt = ?, password_hash = ? WHERE id = ?',
+    [passwordSalt, passwordHash, id],
+  );
+  return Number(result.changes) > 0;
+}
+
+export async function deleteOtherAdminSessions(
+  adminId: string,
+  keepToken: string,
+): Promise<void> {
+  if (env.mongoUri) {
+    await mongo.deleteMongoOtherAdminSessions(adminId, keepToken);
+    return;
+  }
+
+  await db.run('DELETE FROM sessions WHERE admin_id = ? AND id <> ?', [
+    adminId,
+    keepToken,
+  ]);
 }
 
 export async function countRows(table: string): Promise<number> {
