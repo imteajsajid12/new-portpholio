@@ -8,9 +8,9 @@ export function Education({ items }: { items: EducationType[] }) {
   if (degrees.length === 0) return null;
 
   return (
-    <section id="education" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
+    <section id="education" className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-5xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow="03. EDUCATION"
             title="Academic"

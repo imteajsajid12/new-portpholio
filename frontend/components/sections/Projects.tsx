@@ -27,9 +27,9 @@ export function Projects({ projects }: { projects: Project[] }) {
   );
 
   return (
-    <section id="projects" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
+    <section id="projects" className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow="06. PROJECTS"
             title="Featured"
@@ -38,22 +38,22 @@ export function Projects({ projects }: { projects: Project[] }) {
           />
         </Reveal>
 
-        <Reveal className="mb-10">
+        <Reveal className="mb-8 sm:mb-10">
           <FilterTabs options={FILTERS} value={filter} onChange={setFilter} />
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
-            <Reveal key={project.id}>
+            <Reveal key={project.id} className="min-w-0">
               <ProjectCard project={project} />
             </Reveal>
           ))}
         </div>
 
-        <Reveal className="mt-12 text-center">
+        <Reveal className="mt-10 text-center sm:mt-12">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl glass px-6 py-3 font-medium transition hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-xl glass px-5 py-2.5 text-sm font-medium transition hover:bg-white/10 sm:px-6 sm:py-3 sm:text-base"
           >
             View All Projects <i className="fas fa-arrow-right" />
           </a>

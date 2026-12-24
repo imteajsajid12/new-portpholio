@@ -10,10 +10,10 @@ const LEVEL_CLASSES = [
 
 export function ContributionGraph({ graph }: { graph: number[] }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto pb-1">
       <div
-        className="grid grid-rows-7 gap-1"
-        style={{ gridAutoFlow: 'column', gridAutoColumns: 'minmax(10px, 1fr)' }}
+        className="grid grid-rows-7 gap-[3px] sm:gap-1"
+        style={{ gridAutoFlow: 'column', gridAutoColumns: 'minmax(8px, 1fr)' }}
       >
         {graph.map((level, index) => (
           <div

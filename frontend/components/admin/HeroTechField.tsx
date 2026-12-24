@@ -120,7 +120,7 @@ export function HeroTechField({
                   <i className={cn(item.icon, item.color, 'text-2xl')} />
                 </span>
 
-                <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,0.7fr)]">
+                <div className="order-3 grid w-full min-w-0 gap-2 sm:order-none sm:w-auto sm:flex-1 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,0.7fr)]">
                   <input
                     aria-label="Technology name"
                     className={inputBase}
@@ -154,7 +154,7 @@ export function HeroTechField({
                   </select>
                 </div>
 
-                <div className="flex items-center gap-1">
+                <div className="order-2 flex items-center gap-1 sm:order-none">
                   <button
                     type="button"
                     onClick={() => move(index, -1)}

@@ -9,10 +9,10 @@ export function Certifications({ items }: { items: Certification[] }) {
   return (
     <section
       id="certifications"
-      className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8"
+      className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow="04. CERTIFICATIONS"
             title="Professional"

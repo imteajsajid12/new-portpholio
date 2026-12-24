@@ -64,6 +64,23 @@ export function Navbar({ name, resumeUrl, social }: NavbarProps) {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onChange);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onChange);
+    };
+  }, [open]);
+
   const close = () => setOpen(false);
   const desktopItems = NAV_ITEMS.filter((item) => DESKTOP_IDS.includes(item.id));
 
@@ -76,18 +93,18 @@ export function Navbar({ name, resumeUrl, social }: NavbarProps) {
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-20 items-center justify-between">
-            <a href="#home" className="group flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white transition-transform group-hover:scale-110">
+          <div className="flex h-16 items-center justify-between sm:h-20">
+            <a href="#home" className="group flex min-w-0 items-center gap-2">
+              <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white transition-transform group-hover:scale-110 sm:h-10 sm:w-10">
                 {initialOf(name)}
               </div>
               <BrandName
                 name={name}
-                className="hidden max-w-[14rem] truncate text-lg font-bold sm:block"
+                className="hidden max-w-[9rem] truncate text-base font-bold sm:block md:max-w-[12rem] md:text-lg lg:max-w-[13rem] xl:max-w-[14rem]"
               />
             </a>
 
-            <div className="hidden items-center gap-6 lg:flex xl:gap-8">
+            <div className="hidden items-center gap-4 lg:flex xl:gap-8">
               {desktopItems.map((item) => (
                 <a
                   key={item.id}
@@ -134,19 +151,19 @@ export function Navbar({ name, resumeUrl, social }: NavbarProps) {
 
       <aside
         className={cn(
-          'fixed right-0 top-0 z-[60] h-full w-80 max-w-[85vw] glass shadow-2xl transition-transform duration-300',
+          'fixed right-0 top-0 z-[60] flex h-full max-h-[100dvh] w-80 max-w-[85vw] flex-col overflow-y-auto overscroll-contain glass p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl transition-transform duration-300 sm:p-6',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
         aria-hidden={!open}
       >
-        <div className="p-6">
+        <div className="min-h-0 flex-1">
           <div className="mb-8 flex items-center justify-between">
             <span className="text-lg font-bold">Menu</span>
             <button
               type="button"
               onClick={close}
               aria-label="Close menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl glass"
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl glass"
             >
               <i className="fas fa-times" />
             </button>
@@ -158,7 +175,7 @@ export function Navbar({ name, resumeUrl, social }: NavbarProps) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={close}
-                className="flex items-center gap-3 rounded-xl px-4 py-3 transition hover:bg-white/10"
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition hover:bg-white/10 sm:text-base"
               >
                 <i className={cn(item.icon, 'w-5 text-brand-400')} /> {item.label}
               </a>
@@ -176,7 +193,7 @@ export function Navbar({ name, resumeUrl, social }: NavbarProps) {
               links={social}
               gap="gap-3"
               itemClassName="h-10 w-10"
-              className="mt-4"
+              className="mt-4 flex-wrap"
             />
           </div>
         </div>

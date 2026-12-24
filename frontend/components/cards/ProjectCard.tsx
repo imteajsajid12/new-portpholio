@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <i className="fas fa-star mr-1" /> Featured
           </div>
         ) : null}
-        <div className="absolute inset-0 flex items-center justify-center gap-3 bg-black/60 opacity-0 transition group-hover:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center gap-3 bg-black/60 opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:bg-black/40 [@media(hover:none)]:opacity-100">
           <a
             href={project.github}
             aria-label={`${project.title} source code`}
@@ -43,11 +43,13 @@ export function ProjectCard({ project }: { project: Project }) {
           </a>
         </div>
       </div>
-      <div className="p-6">
-        <h3 className="mb-2 text-xl font-bold transition group-hover:text-brand-400">
+      <div className="p-5 sm:p-6">
+        <h3 className="mb-2 break-words text-lg font-bold transition group-hover:text-brand-400 sm:text-xl">
           {project.title}
         </h3>
-        <p className="mb-4 text-sm leading-relaxed text-gray-400">{project.description}</p>
+        <p className="mb-4 break-words text-sm leading-relaxed text-gray-400">
+          {project.description}
+        </p>
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <TagChip key={tag}>{tag}</TagChip>

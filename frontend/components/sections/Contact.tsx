@@ -30,9 +30,9 @@ export function Contact({ profile }: { profile: Profile }) {
   ];
 
   return (
-    <section id="contact" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
+    <section id="contact" className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow="09. CONTACT"
             title="Let's"
@@ -42,41 +42,47 @@ export function Contact({ profile }: { profile: Profile }) {
         </Reveal>
 
         <div className="grid gap-8 lg:grid-cols-5">
-          <Reveal direction="right" className="space-y-4 lg:col-span-2">
+          <Reveal direction="right" className="min-w-0 space-y-4 lg:col-span-2">
             {items.map((item) => (
-              <div key={item.label} className="glass card-hover rounded-2xl p-6">
+              <div key={item.label} className="glass card-hover rounded-2xl p-5 sm:p-6">
                 <div className="flex items-center gap-4">
                   <div
                     className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient}`}
                   >
                     <i className={`${item.icon} text-xl text-white`} />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="mb-1 text-xs text-gray-400">{item.label}</div>
                     {item.href ? (
-                      <a href={item.href} className="font-medium transition hover:text-brand-400">
+                      <a
+                        href={item.href}
+                        className="block break-words font-medium transition [overflow-wrap:anywhere] hover:text-brand-400"
+                      >
                         {item.value}
                       </a>
                     ) : (
-                      <span className="font-medium">{item.value}</span>
+                      <span className="block break-words font-medium [overflow-wrap:anywhere]">
+                        {item.value}
+                      </span>
                     )}
                   </div>
                 </div>
               </div>
             ))}
 
-            <div className="glass rounded-2xl p-6">
+            <div className="glass rounded-2xl p-5 sm:p-6">
               <h3 className="mb-4 font-bold">Follow me</h3>
               <SocialLinks
                 links={profile.social}
                 gap="gap-3"
                 itemClassName="h-11 w-11"
                 iconClassName="text-lg"
+                className="flex-wrap"
               />
             </div>
           </Reveal>
 
-          <Reveal direction="left" className="lg:col-span-3">
+          <Reveal direction="left" className="min-w-0 lg:col-span-3">
             <ContactForm />
           </Reveal>
         </div>

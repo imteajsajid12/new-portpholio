@@ -13,7 +13,7 @@ export default function AdminLoginPage() {
   return (
     <>
       <Background />
-      <main className="relative flex min-h-screen items-center justify-center px-4 py-16">
+      <main className="relative flex min-h-screen items-center justify-center px-4 py-10 supports-[height:100svh]:min-h-[100svh] sm:py-16">
         <LoginForm />
       </main>
     </>

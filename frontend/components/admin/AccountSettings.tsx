@@ -247,7 +247,7 @@ export function AccountSettings() {
   return (
     <section
       id="account-settings"
-      className="admin-enter scroll-mt-24 glass rounded-2xl p-5 sm:p-6"
+      className="admin-enter scroll-mt-24 glass rounded-2xl p-4 sm:p-6"
       style={{ animationDelay: '280ms' }}
     >
       <div className="mb-5 flex items-start gap-3">
@@ -346,7 +346,7 @@ export function AccountSettings() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="glow-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+            className="glow-btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-slate-50 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
           >
             <i className={cn('fas', savingProfile ? 'fa-spinner fa-spin' : 'fa-floppy-disk')} />
             {savingProfile ? 'Saving...' : 'Save details'}
@@ -419,7 +419,7 @@ export function AccountSettings() {
           <button
             type="submit"
             disabled={savingPassword}
-            className="glow-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+            className="glow-btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-slate-50 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
           >
             <i className={cn('fas', savingPassword ? 'fa-spinner fa-spin' : 'fa-key')} />
             {savingPassword ? 'Updating...' : 'Update password'}

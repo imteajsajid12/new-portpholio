@@ -9,7 +9,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 const INITIAL = { name: '', email: '', subject: '', message: '' };
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition focus:border-brand-500 focus:outline-none';
+  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition placeholder:text-gray-500 focus:border-brand-500 focus:outline-none';
 
 export function ContactForm() {
   const [form, setForm] = useState(INITIAL);
@@ -61,7 +61,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl glass p-6 sm:p-8"
+      className="space-y-5 rounded-2xl glass p-4 sm:p-8"
       noValidate
     >
       <div className="grid gap-5 sm:grid-cols-2">

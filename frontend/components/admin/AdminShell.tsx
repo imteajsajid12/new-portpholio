@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { adminApi } from '@/lib/admin-api';
@@ -41,6 +41,30 @@ export function AdminShell({
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onChange);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onChange);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   const current = NAV.find((item) => isActive(pathname, item.href)) ?? {
     href: '/admin',
     label: 'Dashboard',
@@ -64,12 +88,16 @@ export function AdminShell({
     <div className="min-h-screen">
       <aside
         className={cn(
-          'glass fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r p-5 transition-transform duration-300 lg:translate-x-0',
+          'glass fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col border-r p-4 transition-transform duration-300 sm:p-5 lg:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <Link href="/admin" className="mb-8 flex items-center gap-2" onClick={() => setOpen(false)}>
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white">
+        <Link
+          href="/admin"
+          className="mb-6 flex min-w-0 items-center gap-2 sm:mb-8"
+          onClick={() => setOpen(false)}
+        >
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-lg font-bold text-white">
             {initialOf(portfolioName)}
           </div>
           <div className="min-w-0">
@@ -81,7 +109,7 @@ export function AdminShell({
           </div>
         </Link>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto">
+        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto">
           {NAV.map((item) => {
             const active = isActive(pathname, item.href);
             return (
@@ -103,7 +131,7 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="mt-6 border-t border-white/10 pt-4">
+        <div className="mt-4 flex-shrink-0 border-t border-white/10 pt-4">
           <Link
             href="/admin/profile#account-settings"
             onClick={() => setOpen(false)}
@@ -144,35 +172,37 @@ export function AdminShell({
         />
       ) : null}
 
-      <div className="lg:pl-64">
-        <header className="glass sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b px-4 lg:px-8">
-          <div className="flex items-center gap-3">
+      <div className="min-w-0 lg:pl-64">
+        <header className="glass sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b px-3 sm:gap-3 sm:px-4 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-white/10 hover:text-white lg:hidden"
               aria-label="Open menu"
             >
               <i className="fas fa-bars" />
             </button>
-            <div>
-              <div className="text-xs uppercase tracking-wide text-gray-400">Admin</div>
-              <div className="text-sm font-semibold">{current.label}</div>
+            <div className="min-w-0">
+              <div className="text-[10px] uppercase tracking-wide text-gray-400 sm:text-xs">Admin</div>
+              <div className="truncate text-sm font-semibold">{current.label}</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/"
-              className="hidden items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-400 transition hover:bg-white/10 hover:text-brand-400 sm:inline-flex"
+              aria-label="View site"
+              className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-gray-400 transition hover:bg-white/10 hover:text-brand-400 sm:px-3"
             >
-              <i className="fas fa-arrow-up-right-from-square text-xs" /> View site
+              <i className="fas fa-arrow-up-right-from-square text-xs" />
+              <span className="hidden sm:inline">View site</span>
             </Link>
             <ThemeToggle />
           </div>
         </header>
 
-        <main className="px-4 py-6 lg:px-8">{children}</main>
+        <main className="px-3 py-5 sm:px-5 sm:py-6 lg:px-8">{children}</main>
       </div>
     </div>
   );

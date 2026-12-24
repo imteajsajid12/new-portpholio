@@ -45,22 +45,22 @@ export function Pagination({ meta, basePath, className }: PaginationProps) {
       {meta.hasPrev ? (
         <Link
           href={href(meta.page - 1)}
-          className="inline-flex h-10 items-center gap-2 rounded-xl glass px-4 text-sm font-medium transition hover:bg-white/10"
+          className="inline-flex h-9 items-center gap-2 rounded-xl glass px-3 text-xs font-medium transition hover:bg-white/10 sm:h-10 sm:px-4 sm:text-sm"
         >
           <i className="fas fa-arrow-left text-xs" /> Previous
         </Link>
       ) : (
-        <span className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-xl border border-white/5 px-4 text-sm font-medium text-gray-600">
+        <span className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-xl border border-white/5 px-3 text-xs font-medium text-gray-600 sm:h-10 sm:px-4 sm:text-sm">
           <i className="fas fa-arrow-left text-xs" /> Previous
         </span>
       )}
 
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center justify-center gap-1">
         {items.map((item, index) =>
           item === 'ellipsis' ? (
             <span
               key={`ellipsis-${index}`}
-              className="flex h-10 w-10 items-center justify-center text-gray-500"
+              className="flex h-9 w-9 items-center justify-center text-gray-500 sm:h-10 sm:w-10"
             >
               …
             </span>
@@ -70,7 +70,7 @@ export function Pagination({ meta, basePath, className }: PaginationProps) {
               href={href(item)}
               aria-current={item === meta.page ? 'page' : undefined}
               className={cn(
-                'flex h-10 w-10 items-center justify-center rounded-xl text-sm font-medium transition',
+                'flex h-9 w-9 items-center justify-center rounded-xl text-xs font-medium transition sm:h-10 sm:w-10 sm:text-sm',
                 item === meta.page
                   ? 'bg-gradient-to-r from-brand-600 to-cyan-500 text-white shadow-lg'
                   : 'glass text-gray-400 hover:bg-white/10 hover:text-white',
@@ -85,12 +85,12 @@ export function Pagination({ meta, basePath, className }: PaginationProps) {
       {meta.hasNext ? (
         <Link
           href={href(meta.page + 1)}
-          className="inline-flex h-10 items-center gap-2 rounded-xl glass px-4 text-sm font-medium transition hover:bg-white/10"
+          className="inline-flex h-9 items-center gap-2 rounded-xl glass px-3 text-xs font-medium transition hover:bg-white/10 sm:h-10 sm:px-4 sm:text-sm"
         >
           Next <i className="fas fa-arrow-right text-xs" />
         </Link>
       ) : (
-        <span className="inline-flex h-10 cursor-not-allowed items-center gap-2 rounded-xl border border-white/5 px-4 text-sm font-medium text-gray-600">
+        <span className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-xl border border-white/5 px-3 text-xs font-medium text-gray-600 sm:h-10 sm:px-4 sm:text-sm">
           Next <i className="fas fa-arrow-right text-xs" />
         </span>
       )}

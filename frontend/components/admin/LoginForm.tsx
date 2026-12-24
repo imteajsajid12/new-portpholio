@@ -48,8 +48,8 @@ export function LoginForm() {
   }
 
   return (
-    <div className="glass w-full max-w-md rounded-3xl p-8 shadow-2xl">
-      <div className="mb-8 text-center">
+    <div className="glass w-full max-w-md rounded-2xl p-5 shadow-2xl sm:rounded-3xl sm:p-8">
+      <div className="mb-7 text-center sm:mb-8">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500 text-2xl font-bold text-white">
           A
         </div>
@@ -126,7 +126,7 @@ export function LoginForm() {
         </button>
       </form>
 
-      <div className="mt-6 flex items-center justify-between text-sm text-gray-400">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-400">
         <Link href="/" className="transition hover:text-brand-400">
           <i className="fas fa-arrow-left mr-1" /> Back to site
         </Link>

@@ -36,8 +36,8 @@ export function BlogCard({ post }: { post: BlogPost }) {
           <i className={cn(post.categoryIcon, post.categoryAccent, 'mr-1')} /> {post.category}
         </div>
       </div>
-      <div className="p-6">
-        <div className="mb-3 flex items-center gap-4 text-xs text-gray-400">
+      <div className="p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400">
           <span>
             <i className="far fa-calendar mr-1" /> {post.date}
           </span>
@@ -45,23 +45,28 @@ export function BlogCard({ post }: { post: BlogPost }) {
             <i className="far fa-clock mr-1" /> {post.readTime}
           </span>
         </div>
-        <h3 className="mb-2 text-xl font-bold transition group-hover:text-brand-400">{post.title}</h3>
-        <p className="mb-4 text-sm leading-relaxed text-gray-400">{post.excerpt}</p>
+        <h3 className="mb-2 break-words text-lg font-bold transition group-hover:text-brand-400 sm:text-xl">
+          {post.title}
+        </h3>
+        <p className="mb-4 break-words text-sm leading-relaxed text-gray-400">{post.excerpt}</p>
         <div className="mb-4 flex flex-wrap gap-2">
           {post.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-gray-400">
+            <span
+              key={tag}
+              className="max-w-full break-words rounded-full bg-white/5 px-2.5 py-1 text-[11px] text-gray-400"
+            >
               #{tag}
             </span>
           ))}
         </div>
-        <div className="flex items-center justify-between border-t border-white/10 pt-4">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 text-xs font-bold">
+        <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 text-xs font-bold">
               A
             </div>
-            <span className="text-sm">{post.author}</span>
+            <span className="truncate text-sm">{post.author}</span>
           </div>
-          <span className="flex items-center gap-1 text-sm font-medium text-brand-400 transition-all group-hover:gap-2">
+          <span className="flex flex-shrink-0 items-center gap-1 text-sm font-medium text-brand-400 transition-all group-hover:gap-2">
             Read <i className="fas fa-arrow-right text-xs" />
           </span>
         </div>

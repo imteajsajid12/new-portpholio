@@ -53,12 +53,12 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
       <Background />
       <BlogHeader name={profile.name} />
 
-      <main className="relative px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+      <main className="relative px-4 pb-20 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
         <article className="mx-auto max-w-3xl">
           <Reveal>
             <Link
               href="/blog"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-brand-400"
+              className="mb-6 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-brand-400 sm:mb-8"
             >
               <i className="fas fa-arrow-left text-xs" /> Back to all articles
             </Link>
@@ -75,19 +75,21 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               </span>
             </div>
 
-            <h1 className="mb-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+            <h1 className="mb-4 break-words text-2xl font-bold leading-tight sm:text-4xl lg:text-5xl">
               {post.title}
             </h1>
-            <p className="mb-6 text-lg leading-relaxed text-gray-400">{post.excerpt}</p>
+            <p className="mb-6 break-words text-base leading-relaxed text-gray-400 sm:text-lg">
+              {post.excerpt}
+            </p>
 
             <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
                   {initialOf(authorName)}
                 </div>
-                <div>
-                  <div className="font-medium">{authorName}</div>
-                  <div className="text-xs text-gray-400">{profile.role}</div>
+                <div className="min-w-0">
+                  <div className="truncate font-medium">{authorName}</div>
+                  <div className="truncate text-xs text-gray-400">{profile.role}</div>
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -116,7 +118,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <i className={cn(post.icon, 'text-[10rem] text-white/20')} />
+                <i className={cn(post.icon, 'text-6xl text-white/20 sm:text-[10rem]')} />
               )}
             </div>
           </Reveal>
@@ -144,13 +146,13 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
         </article>
 
         {related.length > 0 ? (
-          <section className="mx-auto mt-20 max-w-4xl">
-            <h2 className="mb-6 text-2xl font-bold">
+          <section className="mx-auto mt-14 max-w-4xl sm:mt-20">
+            <h2 className="mb-6 text-xl font-bold sm:text-2xl">
               More <span className="gradient-text">articles</span>
             </h2>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
               {related.map((entry, index) => (
-                <Reveal key={entry.id} delay={index * 100}>
+                <Reveal key={entry.id} delay={index * 100} className="min-w-0">
                   <BlogCard post={entry} />
                 </Reveal>
               ))}
@@ -158,10 +160,10 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
           </section>
         ) : null}
 
-        <div className="mx-auto mt-12 max-w-3xl text-center">
+        <div className="mx-auto mt-10 max-w-3xl text-center sm:mt-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-xl glass px-6 py-3 font-medium transition hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-xl glass px-5 py-2.5 text-sm font-medium transition hover:bg-white/10 sm:px-6 sm:py-3 sm:text-base"
           >
             <i className="fas fa-house" /> Back to portfolio
           </Link>

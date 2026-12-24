@@ -21,7 +21,7 @@ export function FilterTabs<T extends string>({
   className,
 }: FilterTabsProps<T>) {
   return (
-    <div role="tablist" className={cn('flex flex-wrap justify-center gap-3', className)}>
+    <div role="tablist" className={cn('flex flex-wrap justify-center gap-2 sm:gap-3', className)}>
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -32,7 +32,7 @@ export function FilterTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'rounded-xl px-5 py-2.5 text-sm font-medium transition',
+              'rounded-xl px-4 py-2 text-xs font-medium transition sm:px-5 sm:py-2.5 sm:text-sm',
               active
                 ? 'bg-gradient-to-r from-brand-600 to-cyan-500 text-white shadow-lg shadow-brand-600/20'
                 : 'glass hover:bg-white/10',

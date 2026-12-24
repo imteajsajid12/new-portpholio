@@ -17,17 +17,20 @@ const QUICK_LINKS = [
 
 export function Footer({ profile }: FooterProps) {
   return (
-    <footer className="relative border-t border-white/10 px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative border-t border-white/10 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 grid gap-8 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="mb-4 flex items-center gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
+        <div className="mb-8 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div className="sm:col-span-2">
+            <div className="mb-4 flex min-w-0 items-center gap-2">
+              <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 font-bold">
                 {initialOf(profile.name)}
               </div>
-              <BrandName name={profile.name} className="text-lg font-bold" />
+              <BrandName
+                name={profile.name}
+                className="min-w-0 max-w-[15rem] truncate text-lg font-bold"
+              />
             </div>
-            <p className="mb-4 max-w-md text-sm leading-relaxed text-gray-400">
+            <p className="mb-4 max-w-md break-words text-sm leading-relaxed text-gray-400">
               {profile.role} passionate about building beautiful, performant, and accessible
               digital experiences.
             </p>
@@ -35,6 +38,7 @@ export function Footer({ profile }: FooterProps) {
               links={profile.social}
               itemClassName="h-10 w-10"
               iconClassName="text-base"
+              className="flex-wrap"
             />
           </div>
 
@@ -51,21 +55,23 @@ export function Footer({ profile }: FooterProps) {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h4 className="mb-4 font-bold">Get in Touch</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li className="flex items-center gap-2">
-                <i className="fas fa-envelope text-brand-400" /> {profile.email}
+              <li className="flex items-start gap-2">
+                <i className="fas fa-envelope mt-1 flex-shrink-0 text-brand-400" />
+                <span className="min-w-0 break-all">{profile.email}</span>
               </li>
-              <li className="flex items-center gap-2">
-                <i className="fas fa-map-marker-alt text-brand-400" /> {profile.location}
+              <li className="flex items-start gap-2">
+                <i className="fas fa-map-marker-alt mt-1 flex-shrink-0 text-brand-400" />
+                <span className="min-w-0 break-words">{profile.location}</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-sm text-gray-400">
+          <p className="break-words text-center text-sm text-gray-400 sm:text-left">
             © {new Date().getFullYear()} {profile.name}. Crafted with{' '}
             <i className="fas fa-heart text-red-400" /> and lots of ☕
           </p>

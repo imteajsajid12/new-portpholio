@@ -25,9 +25,9 @@ export function GitHub({ stats, repos }: GitHubProps) {
   ];
 
   return (
-    <section id="github" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
+    <section id="github" className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow={stats.sectionEyebrow ?? '08. GITHUB'}
             title={stats.sectionTitle ?? 'My'}
@@ -37,46 +37,52 @@ export function GitHub({ stats, repos }: GitHubProps) {
         </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          <Reveal>
-            <div className="glass card-hover rounded-2xl p-6">
-              <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500">
-                  <i className="fab fa-github text-3xl text-white" />
+          <Reveal className="min-w-0">
+            <div className="glass card-hover rounded-2xl p-5 sm:p-6">
+              <div className="mb-5 flex items-center gap-3 sm:mb-6 sm:gap-4">
+                <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-cyan-500 sm:h-16 sm:w-16">
+                  <i className="fab fa-github text-2xl text-white sm:text-3xl" />
                 </div>
-                <div>
-                  <h3 className="text-xl font-bold">@{stats.handle}</h3>
-                  <p className="text-sm text-gray-400">{stats.role}</p>
+                <div className="min-w-0">
+                  <h3 className="truncate text-lg font-bold sm:text-xl">@{stats.handle}</h3>
+                  <p className="break-words text-xs text-gray-400 sm:text-sm">{stats.role}</p>
                 </div>
               </div>
 
-              <div className="mb-6 grid grid-cols-3 gap-3">
+              <div className="mb-5 grid grid-cols-3 gap-2 sm:mb-6 sm:gap-3">
                 {statCards.map((stat) => (
-                  <div key={stat.label} className="rounded-xl bg-white/5 p-3 text-center">
-                    <div className="text-2xl font-bold gradient-text">{stat.value}</div>
-                    <div className="text-xs text-gray-400">{stat.label}</div>
+                  <div key={stat.label} className="rounded-xl bg-white/5 p-2.5 text-center sm:p-3">
+                    <div className="text-lg font-bold gradient-text sm:text-2xl">{stat.value}</div>
+                    <div className="break-words text-[10px] leading-tight text-gray-400 sm:text-xs">
+                      {stat.label}
+                    </div>
                   </div>
                 ))}
               </div>
 
               <a
                 href={stats.profileUrl}
-                className="flex w-full items-center justify-center gap-2 rounded-xl glass py-3 font-medium transition hover:bg-white/10"
+                className="flex w-full items-center justify-center gap-2 rounded-xl glass px-4 py-2.5 text-sm font-medium transition hover:bg-white/10 sm:py-3 sm:text-base"
               >
                 <i className="fab fa-github" /> {stats.profileLabel ?? 'View Profile'}
               </a>
             </div>
           </Reveal>
 
-          <Reveal delay={100} className="lg:col-span-2">
-            <div className="glass rounded-2xl p-6">
-              <div className="mb-6 flex items-center justify-between">
-                <h3 className="text-xl font-bold">{stats.activityTitle ?? 'Contribution Activity'}</h3>
-                <span className="text-sm text-gray-400">{stats.contributionsLastYear}</span>
+          <Reveal delay={100} className="min-w-0 lg:col-span-2">
+            <div className="glass rounded-2xl p-5 sm:p-6">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 sm:mb-6">
+                <h3 className="break-words text-lg font-bold sm:text-xl">
+                  {stats.activityTitle ?? 'Contribution Activity'}
+                </h3>
+                <span className="text-xs text-gray-400 sm:text-sm">
+                  {stats.contributionsLastYear}
+                </span>
               </div>
 
               <ContributionGraph graph={stats.graph} />
 
-              <div className="mt-4 flex items-center justify-end gap-2 text-xs text-gray-400">
+              <div className="mt-4 flex flex-wrap items-center justify-end gap-2 text-xs text-gray-400">
                 <span>Less</span>
                 {LEGEND.map((cls) => (
                   <div key={cls} className={`h-3 w-3 rounded-sm ${cls}`} />

@@ -5,27 +5,32 @@ export function EducationCard({ item }: { item: Education }) {
   const isCertified = Boolean(item.footerIcon);
 
   return (
-    <div className="glass card-hover rounded-2xl p-6">
-      <div className="mb-4 flex items-start gap-4">
+    <div className="glass card-hover rounded-2xl p-5 sm:p-6">
+      <div className="mb-4 flex items-start gap-3 sm:gap-4">
         <div
           className={cn(
-            'flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white',
+            'flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-white sm:h-14 sm:w-14',
             item.gradient,
           )}
         >
-          <i className={cn(item.icon, 'text-2xl')} />
+          <i className={cn(item.icon, 'text-xl sm:text-2xl')} />
         </div>
-        <div className="flex-1">
-          <span className={cn('font-mono text-xs', item.accent)}>{item.period}</span>
-          <h3 className="mt-1 text-xl font-bold">{item.title}</h3>
-          <p className="text-gray-400">{item.institution}</p>
+        <div className="min-w-0 flex-1">
+          <span className={cn('break-words font-mono text-xs', item.accent)}>{item.period}</span>
+          <h3 className="mt-1 break-words text-lg font-bold sm:text-xl">{item.title}</h3>
+          <p className="break-words text-sm text-gray-400 sm:text-base">{item.institution}</p>
         </div>
       </div>
-      <p className="mb-3 text-sm leading-relaxed text-gray-400">{item.description}</p>
-      <div className="flex items-center justify-between border-t border-white/10 pt-3">
+      <p className="mb-3 break-words text-sm leading-relaxed text-gray-400">
+        {item.description}
+      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
         <span className="text-xs text-gray-500">{item.footerLabel}</span>
         <span
-          className={cn('font-bold', isCertified ? 'text-green-400' : 'gradient-text')}
+          className={cn(
+            'break-words text-sm font-bold sm:text-base',
+            isCertified ? 'text-green-400' : 'gradient-text',
+          )}
         >
           {item.footerIcon ? <i className={cn(item.footerIcon, 'mr-1')} /> : null}
           {item.footerValue}

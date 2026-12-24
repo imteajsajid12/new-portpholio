@@ -7,9 +7,9 @@ import type { Profile } from '@/lib/types';
 
 export function About({ profile }: { profile: Profile }) {
   return (
-    <section id="about" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
+    <section id="about" className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow="01. ABOUT ME"
             title="Get to"
@@ -28,13 +28,15 @@ export function About({ profile }: { profile: Profile }) {
                     name={profile.name}
                     src={profile.avatarUrl}
                     className="h-full w-full"
-                    textClassName="text-7xl"
+                    textClassName="text-6xl sm:text-7xl"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
                 </div>
               </div>
-              <div className="absolute -bottom-6 -right-6 rounded-2xl glass p-5">
-                <div className="text-4xl font-bold gradient-text">{profile.yearsExperience}+</div>
+              <div className="absolute -bottom-4 right-2 rounded-2xl glass p-4 sm:-bottom-6 sm:-right-6 sm:p-5">
+                <div className="text-3xl font-bold gradient-text sm:text-4xl">
+                  {profile.yearsExperience}+
+                </div>
                 <div className="text-xs text-gray-400">
                   Years of
                   <br />
@@ -44,8 +46,8 @@ export function About({ profile }: { profile: Profile }) {
             </div>
           </Reveal>
 
-          <Reveal direction="left" className="lg:col-span-3">
-            <h3 className="mb-4 text-2xl font-bold sm:text-3xl">
+          <Reveal direction="left" className="min-w-0 lg:col-span-3">
+            <h3 className="mb-4 break-words text-xl font-bold sm:text-2xl md:text-3xl">
               A dedicated <span className="gradient-text">Software Engineer</span> based in{' '}
               {profile.location}
             </h3>
@@ -62,12 +64,12 @@ export function About({ profile }: { profile: Profile }) {
               and the impact it creates.
             </p>
 
-            <div className="mb-8 grid gap-4 sm:grid-cols-2">
+            <div className="mb-8 grid gap-3 sm:grid-cols-2 sm:gap-4">
               {profile.highlights.map((item, index) => (
-                <div key={item.label} className="flex items-center gap-3">
+                <div key={item.label} className="flex min-w-0 items-center gap-3">
                   <div
                     className={cn(
-                      'flex h-10 w-10 items-center justify-center rounded-xl',
+                      'flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl',
                       index % 2 === 0 ? 'bg-brand-500/20' : 'bg-cyan-500/20',
                     )}
                   >
@@ -78,22 +80,24 @@ export function About({ profile }: { profile: Profile }) {
                       )}
                     />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs text-gray-500">{item.label}</div>
-                    <div className="font-medium">{item.value}</div>
+                    <div className="break-words font-medium">{item.value}</div>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
               {profile.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="glass card-hover rounded-2xl p-5 text-center"
+                  className="glass card-hover rounded-2xl p-3 text-center sm:p-5"
                 >
-                  <StatCounter value={stat.value} className="mb-1 text-3xl" />
-                  <div className="text-xs text-gray-400">{stat.label}</div>
+                  <StatCounter value={stat.value} className="mb-1 text-2xl sm:text-3xl" />
+                  <div className="break-words text-[10px] leading-tight text-gray-400 sm:text-xs">
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>

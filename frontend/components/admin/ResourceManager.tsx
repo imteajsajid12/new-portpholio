@@ -199,22 +199,24 @@ export function ResourceManager({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-          {description ? <p className="mt-1 text-sm text-gray-400">{description}</p> : null}
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">{title}</h1>
+          {description ? (
+            <p className="mt-1 break-words text-sm text-gray-400">{description}</p>
+          ) : null}
         </div>
         <button
           type="button"
           onClick={startCreate}
-          className="btn-shine glow-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-white"
+          className="btn-shine glow-btn inline-flex flex-shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-4 py-2.5 text-xs font-medium text-white sm:px-5 sm:text-sm"
         >
           <i className="fas fa-plus" /> New {itemLabel}
         </button>
       </div>
 
       <div className="glass overflow-hidden rounded-2xl">
-        <div className="flex flex-col gap-3 border-b border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-white/10 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
           <input
             type="search"
             value={query}
@@ -222,7 +224,7 @@ export function ResourceManager({
             placeholder={`Search ${title.toLowerCase()}...`}
             className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm outline-none transition placeholder:text-gray-500 focus:border-brand-500 sm:max-w-xs"
           />
-          <span className="text-xs text-gray-400">
+          <span className="flex-shrink-0 text-xs text-gray-400">
             {filtered.length} of {items.length} {items.length === 1 ? 'entry' : 'entries'}
           </span>
         </div>
@@ -295,24 +297,24 @@ export function ResourceManager({
 
       {mode ? (
         <div
-          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-slate-950/70 p-3 backdrop-blur-sm sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="glass my-6 w-full max-w-4xl rounded-2xl p-5 shadow-2xl sm:p-6">
-            <div className="mb-5 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-bold">
+          <div className="glass my-4 w-full max-w-4xl rounded-2xl p-4 shadow-2xl sm:my-6 sm:p-6">
+            <div className="mb-5 flex items-start justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
+                <h2 className="break-words text-base font-bold sm:text-lg">
                   {mode === 'create' ? `New ${itemLabel}` : `Edit ${itemLabel}`}
                 </h2>
-                <p className="text-xs text-gray-400">
+                <p className="mt-0.5 text-xs text-gray-400">
                   Changes are written to the SQLite database immediately.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={close}
-                className="rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white"
+                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-400 transition hover:bg-white/10 hover:text-white sm:h-10 sm:w-10"
                 aria-label="Close"
               >
                 <i className="fas fa-xmark" />
@@ -335,12 +337,12 @@ export function ResourceManager({
               onJsonChange={changeJson}
             />
 
-            <div className="mt-6 flex items-center justify-end gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={close}
                 disabled={saving}
-                className="rounded-xl glass px-5 py-2.5 text-sm font-medium transition hover:bg-white/10 disabled:opacity-60"
+                className="rounded-xl glass px-4 py-2.5 text-sm font-medium transition hover:bg-white/10 disabled:opacity-60 sm:px-5"
               >
                 Cancel
               </button>
@@ -348,7 +350,7 @@ export function ResourceManager({
                 type="button"
                 onClick={() => void save()}
                 disabled={saving}
-                className="btn-shine glow-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-70"
+                className="btn-shine glow-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-70 sm:px-5"
               >
                 {saving ? (
                   <i className="fas fa-spinner fa-spin" />

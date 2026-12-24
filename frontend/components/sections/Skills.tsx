@@ -34,9 +34,9 @@ export function Skills({ skills, groups }: SkillsProps) {
   );
 
   return (
-    <section id="skills" className="relative scroll-mt-24 px-4 py-24 sm:px-6 lg:px-8">
+    <section id="skills" className="relative scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-16">
+        <Reveal className="mb-10 sm:mb-16">
           <SectionHeading
             eyebrow="05. SKILLS"
             title="My"
@@ -45,21 +45,21 @@ export function Skills({ skills, groups }: SkillsProps) {
           />
         </Reveal>
 
-        <Reveal className="mb-12">
+        <Reveal className="mb-8 sm:mb-12">
           <FilterTabs options={FILTERS} value={filter} onChange={setFilter} />
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
           {filtered.map((skill) => (
             <SkillCard key={skill.name} skill={skill} />
           ))}
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 sm:mt-16 sm:gap-6 md:grid-cols-2">
           {groups.map((group) => (
-            <Reveal key={group.title}>
-              <div className="glass rounded-2xl p-6">
-                <h3 className="mb-5 flex items-center gap-2 text-lg font-bold">
+            <Reveal key={group.title} className="min-w-0">
+              <div className="glass rounded-2xl p-5 sm:p-6">
+                <h3 className="mb-5 flex items-center gap-2 break-words text-base font-bold sm:text-lg">
                   <i className={cn(group.icon, group.accent)} /> {group.title}
                 </h3>
                 <div className="space-y-4">
