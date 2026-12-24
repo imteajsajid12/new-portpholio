@@ -109,7 +109,7 @@ export function FieldControl({
             </span>
           </button>
 
-          <div className="flex-1 space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -133,11 +133,11 @@ export function FieldControl({
                 </button>
               ) : null}
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="break-words text-xs text-gray-500">
               PNG, JPEG, WebP or GIF · up to 4 MB. Drag a file onto the preview.
             </p>
-            {uploadError ? <p className="text-xs text-red-400">{uploadError}</p> : null}
-            {error ? <p className="text-xs text-red-400">{error}</p> : null}
+            {uploadError ? <p className="break-words text-xs text-red-400">{uploadError}</p> : null}
+            {error ? <p className="break-words text-xs text-red-400">{error}</p> : null}
           </div>
         </div>
 
@@ -226,7 +226,7 @@ export function FieldControl({
             </span>
           </button>
 
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -250,11 +250,11 @@ export function FieldControl({
                 </button>
               ) : null}
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="break-words text-xs text-gray-500">
               PNG, JPEG, WebP or GIF · up to 4 MB. Recommended 1200×675 (16:9).
             </p>
-            {uploadError ? <p className="text-xs text-red-400">{uploadError}</p> : null}
-            {error ? <p className="text-xs text-red-400">{error}</p> : null}
+            {uploadError ? <p className="break-words text-xs text-red-400">{uploadError}</p> : null}
+            {error ? <p className="break-words text-xs text-red-400">{error}</p> : null}
           </div>
         </div>
 
@@ -319,7 +319,7 @@ export function FieldControl({
             onChange={(event) => onChange(event.target.checked)}
             className="h-4 w-4 accent-brand-500"
           />
-          <span>{field.help ?? (Boolean(value) ? 'Enabled' : 'Disabled')}</span>
+          <span className="min-w-0 break-words">{field.help ?? (Boolean(value) ? 'Enabled' : 'Disabled')}</span>
         </label>
         {error ? <p className="mt-1 text-xs text-red-400">{error}</p> : null}
       </div>
@@ -394,7 +394,7 @@ export function FieldControl({
             .map((entry) => (
               <span
                 key={entry}
-                className="rounded-full bg-brand-500/15 px-2 py-0.5 text-[11px] text-brand-300"
+                className="max-w-full break-words rounded-full bg-brand-500/15 px-2 py-0.5 text-[11px] text-brand-300"
               >
                 #{entry}
               </span>
@@ -403,9 +403,9 @@ export function FieldControl({
       ) : null}
 
       {field.help ? (
-        <p className="mt-1 text-xs text-gray-500">{field.help}</p>
+        <p className="mt-1 break-words text-xs text-gray-500">{field.help}</p>
       ) : null}
-      {error ? <p className="mt-1 text-xs text-red-400">{error}</p> : null}
+      {error ? <p className="mt-1 break-words text-xs text-red-400">{error}</p> : null}
     </div>
   );
 }

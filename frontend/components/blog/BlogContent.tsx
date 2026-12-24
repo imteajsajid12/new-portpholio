@@ -23,18 +23,18 @@ export function BlogContent({
         switch (block.type) {
           case 'heading':
             return block.level === 2 ? (
-              <h2 key={index} className="mt-10 scroll-mt-28 text-2xl font-bold sm:text-3xl">
+              <h2 key={index} className="mt-10 scroll-mt-28 break-words text-xl font-bold sm:text-3xl">
                 {block.text}
               </h2>
             ) : (
-              <h3 key={index} className="mt-8 scroll-mt-28 text-xl font-bold sm:text-2xl">
+              <h3 key={index} className="mt-8 scroll-mt-28 break-words text-lg font-bold sm:text-2xl">
                 {block.text}
               </h3>
             );
 
           case 'paragraph':
             return (
-              <p key={index} className="text-base leading-relaxed text-gray-400 sm:text-lg">
+              <p key={index} className="break-words text-base leading-relaxed text-gray-400 sm:text-lg">
                 {block.text}
               </p>
             );
@@ -43,19 +43,23 @@ export function BlogContent({
             return block.ordered ? (
               <ol
                 key={index}
-                className="list-decimal space-y-2 pl-6 text-base leading-relaxed text-gray-400 marker:text-brand-400 sm:text-lg"
+                className="list-decimal space-y-2 break-words pl-5 text-base leading-relaxed text-gray-400 marker:text-brand-400 sm:pl-6 sm:text-lg"
               >
                 {block.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} className="break-words">
+                    {item}
+                  </li>
                 ))}
               </ol>
             ) : (
               <ul
                 key={index}
-                className="list-disc space-y-2 pl-6 text-base leading-relaxed text-gray-400 marker:text-brand-400 sm:text-lg"
+                className="list-disc space-y-2 break-words pl-5 text-base leading-relaxed text-gray-400 marker:text-brand-400 sm:pl-6 sm:text-lg"
               >
                 {block.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} className="break-words">
+                    {item}
+                  </li>
                 ))}
               </ul>
             );
@@ -82,9 +86,11 @@ export function BlogContent({
                 key={index}
                 className="rounded-r-xl border-l-4 border-brand-500 bg-white/5 py-3 pl-5 pr-4 italic text-gray-300"
               >
-                <p>{block.text}</p>
+                <p className="break-words">{block.text}</p>
                 {block.cite ? (
-                  <footer className="mt-2 text-sm not-italic text-gray-500">— {block.cite}</footer>
+                  <footer className="mt-2 break-words text-sm not-italic text-gray-500">
+                    — {block.cite}
+                  </footer>
                 ) : null}
               </blockquote>
             );
@@ -100,7 +106,7 @@ export function BlogContent({
                   className="w-full rounded-2xl border border-white/10 object-cover"
                 />
                 {block.caption ? (
-                  <figcaption className="text-center text-sm text-gray-500">
+                  <figcaption className="break-words text-center text-sm text-gray-500">
                     {block.caption}
                   </figcaption>
                 ) : null}

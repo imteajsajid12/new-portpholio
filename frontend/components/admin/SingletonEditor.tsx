@@ -102,14 +102,16 @@ export function SingletonEditor({ title, description, resource, fields }: Single
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-        {description ? <p className="mt-1 text-sm text-gray-400">{description}</p> : null}
+      <div className="mb-5 sm:mb-6">
+        <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">{title}</h1>
+        {description ? (
+          <p className="mt-1 break-words text-sm text-gray-400">{description}</p>
+        ) : null}
       </div>
 
       {loadError ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
-          <span>{loadError}</span>
+          <span className="min-w-0 break-all">{loadError}</span>
           <button
             type="button"
             onClick={() => void load()}
@@ -120,7 +122,7 @@ export function SingletonEditor({ title, description, resource, fields }: Single
         </div>
       ) : null}
 
-      <div className="glass rounded-2xl p-5 sm:p-6">
+      <div className="glass rounded-2xl p-4 sm:p-6">
         {loading ? (
           <div className="py-12 text-center text-gray-400">
             <i className="fas fa-spinner fa-spin mr-2" /> Loading...
@@ -147,7 +149,7 @@ export function SingletonEditor({ title, description, resource, fields }: Single
                 type="button"
                 onClick={() => void save()}
                 disabled={saving}
-                className="btn-shine glow-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-6 py-2.5 text-sm font-medium text-white disabled:opacity-70"
+                className="btn-shine glow-btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-70 sm:w-auto sm:px-6"
               >
                 {saving ? (
                   <i className="fas fa-spinner fa-spin" />

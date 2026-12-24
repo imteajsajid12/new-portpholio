@@ -254,16 +254,16 @@ export function AccountSettings() {
         <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-cyan-500 text-sm text-white">
           <i className="fas fa-user-gear" />
         </span>
-        <div>
-          <h2 className="text-base font-semibold">Account settings</h2>
-          <p className="mt-0.5 text-xs leading-relaxed text-gray-400">
+        <div className="min-w-0">
+          <h2 className="break-words text-base font-semibold sm:text-lg">Account settings</h2>
+          <p className="mt-0.5 break-words text-xs leading-relaxed text-gray-400">
             Change the name, Gmail address and password you use to sign in to this dashboard.
           </p>
         </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <form onSubmit={handleProfileSubmit} noValidate className="space-y-4">
+        <form onSubmit={handleProfileSubmit} noValidate className="min-w-0 space-y-4">
           <div>
             <h3 className="text-sm font-semibold">Admin details</h3>
             <p className="mt-0.5 text-[11px] text-gray-500">
@@ -356,7 +356,7 @@ export function AccountSettings() {
         <form
           onSubmit={handlePasswordSubmit}
           noValidate
-          className="space-y-4 border-t border-white/10 pt-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"
+          className="min-w-0 space-y-4 border-t border-white/10 pt-5 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"
         >
           <div>
             <h3 className="text-sm font-semibold">Change password</h3>

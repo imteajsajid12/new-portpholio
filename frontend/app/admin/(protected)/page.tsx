@@ -72,7 +72,7 @@ function KpiCard({ label, value, icon, gradient, href, sub, badge, delay }: KpiC
   return (
     <Link
       href={href}
-      className="admin-enter group glass card-hover relative overflow-hidden rounded-2xl p-5"
+      className="admin-enter group glass card-hover relative overflow-hidden rounded-2xl p-4 sm:p-5"
       style={{ animationDelay: `${delay}ms` }}
     >
       <div
@@ -98,15 +98,15 @@ function KpiCard({ label, value, icon, gradient, href, sub, badge, delay }: KpiC
       </div>
 
       <div className="relative mt-5 flex items-end justify-between gap-2">
-        <div>
-          <div className="text-3xl font-bold tracking-tight">{display}</div>
-          <div className="mt-0.5 text-sm text-gray-400">{label}</div>
+        <div className="min-w-0">
+          <div className="break-words text-2xl font-bold tracking-tight sm:text-3xl">{display}</div>
+          <div className="mt-0.5 break-words text-sm text-gray-400">{label}</div>
         </div>
         <span className="mb-1 whitespace-nowrap text-[11px] font-medium text-gray-500 transition group-hover:text-brand-400">
           Manage <i className="fas fa-arrow-right ml-0.5" />
         </span>
       </div>
-      {sub ? <p className="relative mt-2 text-xs text-gray-500">{sub}</p> : null}
+      {sub ? <p className="relative mt-2 break-words text-xs text-gray-500">{sub}</p> : null}
     </Link>
   );
 }
@@ -285,10 +285,10 @@ export default function AdminDashboardPage() {
 
   if (!stats && error) {
     return (
-      <div className="glass mx-auto mt-10 max-w-lg rounded-2xl p-8 text-center">
+      <div className="glass mx-auto mt-10 max-w-lg rounded-2xl p-5 text-center sm:p-8">
         <i className="fas fa-chart-line mb-4 text-3xl text-brand-400" />
         <h1 className="text-xl font-bold">Dashboard unavailable</h1>
-        <p className="mt-2 text-sm text-gray-400">{error}</p>
+        <p className="mt-2 break-words text-sm text-gray-400">{error}</p>
         <button
           type="button"
           onClick={() => void load()}
@@ -303,7 +303,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-4">
-      <section className="admin-enter relative overflow-hidden rounded-3xl glass p-6 sm:p-8">
+      <section className="admin-enter relative overflow-hidden rounded-2xl glass p-5 sm:rounded-3xl sm:p-8">
         <div className="admin-float pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-cyan-500/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 grid-pattern opacity-30" />
@@ -314,10 +314,10 @@ export default function AdminDashboardPage() {
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
               API connected · live database
             </div>
-            <h1 className="text-2xl font-bold sm:text-3xl">
+            <h1 className="break-words text-xl font-bold sm:text-3xl">
               {greeting}, <span className="gradient-text">{firstName}</span>
             </h1>
-            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-gray-400">
+            <p className="mt-1.5 max-w-xl break-words text-sm leading-relaxed text-gray-400">
               Here is how your portfolio is performing. Every change you make here is published
               to the live site immediately.
             </p>
@@ -338,7 +338,7 @@ export default function AdminDashboardPage() {
             <Avatar
               name={profile?.name ?? 'Portfolio Admin'}
               src={profile?.avatarUrl}
-              className="h-16 w-16 rounded-2xl text-xl"
+              className="h-14 w-14 flex-shrink-0 rounded-2xl text-lg sm:h-16 sm:w-16 sm:text-xl"
             />
             <div className="min-w-0">
               <div className="truncate text-sm font-semibold">{profile?.name ?? 'Portfolio Admin'}</div>
@@ -424,7 +424,7 @@ export default function AdminDashboardPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <section
-          className="admin-enter glass rounded-2xl p-5"
+          className="admin-enter glass rounded-2xl p-4 sm:p-5"
           style={{ animationDelay: '300ms' }}
         >
           <div className="mb-5 flex items-center justify-between">
@@ -446,20 +446,20 @@ export default function AdminDashboardPage() {
               size={168}
               thickness={15}
             />
-            <ul className="grid w-full grid-cols-2 gap-x-4 gap-y-2.5">
+            <ul className="grid w-full grid-cols-1 gap-x-4 gap-y-2.5 min-[360px]:grid-cols-2">
               {segments.map((segment) => (
                 <li
                   key={segment.label}
-                  className="flex items-center justify-between gap-2 text-xs"
+                  className="flex min-w-0 items-center justify-between gap-2 text-xs"
                 >
-                  <span className="flex items-center gap-2 text-gray-400">
+                  <span className="flex min-w-0 items-center gap-2 text-gray-400">
                     <span
                       className="h-2 w-2 flex-shrink-0 rounded-full"
                       style={{ backgroundColor: segment.color }}
                     />
-                    {segment.label}
+                    <span className="truncate">{segment.label}</span>
                   </span>
-                  <span className="font-semibold text-gray-300">{segment.value}</span>
+                  <span className="flex-shrink-0 font-semibold text-gray-300">{segment.value}</span>
                 </li>
               ))}
             </ul>
@@ -467,7 +467,7 @@ export default function AdminDashboardPage() {
         </section>
 
         <section
-          className="admin-enter glass rounded-2xl p-5"
+          className="admin-enter glass rounded-2xl p-4 sm:p-5"
           style={{ animationDelay: '360ms' }}
         >
           <div className="mb-5 flex items-center justify-between">
@@ -493,7 +493,7 @@ export default function AdminDashboardPage() {
         </section>
 
         <section
-          className="admin-enter glass rounded-2xl p-5"
+          className="admin-enter glass rounded-2xl p-4 sm:p-5"
           style={{ animationDelay: '420ms' }}
         >
           <div className="mb-5 flex items-center justify-between">
@@ -521,7 +521,7 @@ export default function AdminDashboardPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <section
-          className="admin-enter glass rounded-2xl p-5"
+          className="admin-enter glass rounded-2xl p-4 sm:p-5"
           style={{ animationDelay: '460ms' }}
         >
           <div className="mb-5">
@@ -578,11 +578,11 @@ export default function AdminDashboardPage() {
               {(profile?.heroTech ?? []).slice(0, 6).map((tech, index) => (
                 <span
                   key={`${tech.name}-${index}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[10px] text-gray-300"
+                  className="inline-flex max-w-full items-center gap-1.5 break-words rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-left text-[10px] text-gray-300"
                   title={tech.name}
                 >
-                  <i className={`${tech.icon} ${tech.color} text-xs`} />
-                  {tech.name}
+                  <i className={`${tech.icon} ${tech.color} flex-shrink-0 text-xs`} />
+                  <span className="min-w-0 break-words">{tech.name}</span>
                 </span>
               ))}
               {(profile?.heroTech?.length ?? 0) === 0 ? (
@@ -593,7 +593,7 @@ export default function AdminDashboardPage() {
         </section>
 
         <section
-          className="admin-enter glass rounded-2xl p-5 lg:col-span-2"
+          className="admin-enter glass rounded-2xl p-4 sm:p-5 lg:col-span-2"
           style={{ animationDelay: '520ms' }}
         >
           <div className="mb-4 flex items-center justify-between">
@@ -635,7 +635,7 @@ export default function AdminDashboardPage() {
                       {message.name} · {message.email}
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1">
+                  <div className="flex flex-shrink-0 flex-col items-end gap-1">
                     <span className="whitespace-nowrap text-[10px] text-gray-500">
                       {timeAgo(message.createdAt)}
                     </span>

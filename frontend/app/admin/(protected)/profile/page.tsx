@@ -64,7 +64,7 @@ const FIELDS: FieldConfig[] = [
 
 export default function AdminProfilePage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <SingletonEditor
         title="Profile"
         description="Controls the hero tech orbit, bio, about section, contact details and footer."

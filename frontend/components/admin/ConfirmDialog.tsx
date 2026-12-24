@@ -89,7 +89,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-slate-950/70 p-3 backdrop-blur-sm sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !busy) onClose();
       }}
@@ -100,19 +100,19 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-description"
-        className="glass w-full max-w-md rounded-2xl border border-white/10 p-6 shadow-2xl"
+        className="glass my-4 w-full max-w-md rounded-2xl border border-white/10 p-5 shadow-2xl sm:my-0 sm:p-6"
       >
-        <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-red-500/25 bg-red-500/10 text-red-400">
-            <i className="fas fa-triangle-exclamation text-xl" aria-hidden="true" />
+        <div className="flex items-start gap-3 sm:gap-4">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl border border-red-500/25 bg-red-500/10 text-red-400 sm:h-12 sm:w-12">
+            <i className="fas fa-triangle-exclamation text-lg sm:text-xl" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h2 id="confirm-dialog-title" className="text-lg font-bold">
+            <h2 id="confirm-dialog-title" className="break-words text-base font-bold sm:text-lg">
               {title}
             </h2>
             <p
               id="confirm-dialog-description"
-              className="mt-1.5 text-sm leading-relaxed text-gray-400"
+              className="mt-1.5 break-words text-sm leading-relaxed text-gray-400"
             >
               {description}
             </p>
