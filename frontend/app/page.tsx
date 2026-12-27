@@ -13,8 +13,14 @@ import { Projects } from '@/components/sections/Projects';
 import { Blog } from '@/components/sections/Blog';
 import { GitHub } from '@/components/sections/GitHub';
 import { Contact } from '@/components/sections/Contact';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getPortfolioData, getProfile } from '@/lib/api';
-import { buildMetadata, profileDescription, profileTitle } from '@/lib/seo';
+import {
+  buildMetadata,
+  jsonLdProfilePage,
+  profileDescription,
+  profileTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -34,6 +40,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={jsonLdProfilePage(data.profile)} />
       <Background />
       <Navbar name={data.profile.name} resumeUrl={data.profile.resumeUrl} social={data.profile.social} />
 

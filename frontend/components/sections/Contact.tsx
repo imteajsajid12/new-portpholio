@@ -2,6 +2,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { assetUrl } from '@/lib/assets';
 import type { Profile } from '@/lib/types';
 
 export function Contact({ profile }: { profile: Profile }) {
@@ -80,6 +81,21 @@ export function Contact({ profile }: { profile: Profile }) {
                 className="flex-wrap"
               />
             </div>
+
+            {profile.ogImage ? (
+              <div className="glass card-hover overflow-hidden rounded-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetUrl(profile.ogImage)}
+                  alt={`${profile.name}${profile.role ? ` — ${profile.role}` : ''}`}
+                  width={1200}
+                  height={630}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[1200/630] w-full object-cover"
+                />
+              </div>
+            ) : null}
           </Reveal>
 
           <Reveal direction="left" className="min-w-0 lg:col-span-3">

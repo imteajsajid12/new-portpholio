@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ApiError, adminApi } from '@/lib/admin-api';
 import { useToast } from '@/components/ui/Toast';
 import { draftToItem, errorMessage, itemToDraft, type DraftState, type FieldConfig } from './admin-form';
@@ -11,9 +11,16 @@ interface SingletonEditorProps {
   description?: string;
   resource: string;
   fields: FieldConfig[];
+  renderPreview?: (values: Record<string, unknown>) => ReactNode;
 }
 
-export function SingletonEditor({ title, description, resource, fields }: SingletonEditorProps) {
+export function SingletonEditor({
+  title,
+  description,
+  resource,
+  fields,
+  renderPreview,
+}: SingletonEditorProps) {
   const toast = useToast();
   const [draft, setDraft] = useState<DraftState>({ values: {}, json: {} });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -143,6 +150,8 @@ export function SingletonEditor({ title, description, resource, fields }: Single
               onChange={changeValue}
               onJsonChange={changeJson}
             />
+
+            {renderPreview ? <div className="mt-6">{renderPreview(draft.values)}</div> : null}
 
             <div className="mt-6 flex items-center justify-end">
               <button

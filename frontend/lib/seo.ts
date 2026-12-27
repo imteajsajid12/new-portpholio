@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { assetUrl } from './assets';
 import type { BlogPost, Profile, Project } from './types';
 
 const DEFAULT_SITE_URL = 'http://localhost:3000';
@@ -66,7 +65,7 @@ export function absoluteAssetUrl(value: string | null | undefined, siteUrl: stri
   if (/^https?:\/\//i.test(raw)) return raw;
   if (raw.startsWith('//')) return `https:${raw}`;
   if (raw.startsWith('data:') || raw.startsWith('blob:')) return raw;
-  return absoluteUrl(assetUrl(raw), siteUrl);
+  return absoluteUrl(raw.startsWith('/') ? raw : `/${raw}`, siteUrl);
 }
 
 export function profileTitle(profile: Profile): string {
@@ -303,8 +302,38 @@ export function jsonLdWebsite(profile: Profile): Record<string, unknown> {
     name,
     url: `${siteUrl}/`,
     description: profileDescription(profile),
+    image: socialImageUrl(profile, siteUrl),
     inLanguage: 'en',
     publisher: { '@id': `${siteUrl}/#person` },
+  };
+}
+
+export function jsonLdProfilePage(profile: Profile): Record<string, unknown> {
+  const siteUrl = siteUrlFor(profile);
+  const name = clean(profile.name) || 'Portfolio';
+  const url = `${siteUrl}/`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${url}#webpage`,
+    url,
+    name: profileTitle(profile),
+    description: profileDescription(profile),
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: socialImageUrl(profile, siteUrl),
+    },
+    image: socialImageUrl(profile, siteUrl),
+    inLanguage: 'en',
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#person` },
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name,
+      url,
+      jobTitle: clean(profile.role) || undefined,
+    },
   };
 }
 

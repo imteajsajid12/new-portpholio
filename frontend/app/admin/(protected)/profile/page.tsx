@@ -1,6 +1,7 @@
 'use client';
 
 import { AccountSettings } from '@/components/admin/AccountSettings';
+import { SeoSocialPreview } from '@/components/admin/SeoSocialPreview';
 import { SingletonEditor } from '@/components/admin/SingletonEditor';
 import type { FieldConfig } from '@/components/admin/admin-form';
 
@@ -64,7 +65,7 @@ const FIELDS: FieldConfig[] = [
     label: 'Social share image (Open Graph)',
     type: 'image',
     span: 2,
-    help: 'Shown when the site is shared on social media and in search previews. Recommended 1200×630. If empty, a generated brand image is used.',
+    help: 'Shown when the site is shared on social media and in search previews, and displayed in the contact section. Recommended 1200×630. If empty, a generated brand image is used.',
   },
   {
     key: 'roles',
@@ -101,9 +102,18 @@ export default function AdminProfilePage() {
     <div className="space-y-6 sm:space-y-8">
       <SingletonEditor
         title="Profile"
-        description="Controls the hero tech orbit, bio, about section, contact details and footer."
+        description="Controls the hero tech orbit, bio, about section, contact details, footer and SEO metadata."
         resource="profile"
         fields={FIELDS}
+        renderPreview={(values) => (
+          <SeoSocialPreview
+            name={String(values.name ?? '')}
+            role={String(values.role ?? '')}
+            title={String(values.seoTitle ?? '')}
+            description={String(values.seoDescription ?? '')}
+            image={String(values.ogImage ?? '')}
+          />
+        )}
       />
       <AccountSettings />
     </div>

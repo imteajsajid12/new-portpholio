@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
-const backendOrigin = process.env.BACKEND_ORIGIN?.trim().replace(/\/$/, '');
+const backendOrigin = (
+  process.env.BACKEND_ORIGIN ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV !== 'production' ? 'http://localhost:4000' : '')
+)
+  .trim()
+  .replace(/\/$/, '');
 
 const nextConfig = {
   reactStrictMode: true,
