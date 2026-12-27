@@ -14,6 +14,11 @@ export const profile: Profile = {
   available: true,
   resumeUrl: '#',
   avatarUrl: '',
+  siteUrl: '',
+  seoTitle: '',
+  seoDescription: '',
+  seoKeywords: '',
+  ogImage: '',
   heroTech,
   roles: [
     'Full-Stack Developer',

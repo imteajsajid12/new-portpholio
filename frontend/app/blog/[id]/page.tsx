@@ -7,9 +7,16 @@ import { BlogContent } from '@/components/blog/BlogContent';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import { BlogCard } from '@/components/cards/BlogCard';
 import { Reveal } from '@/components/ui/Reveal';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getBlogPost, getBlogPosts, getProfile } from '@/lib/api';
 import { initialOf } from '@/components/ui/BrandName';
 import { assetUrl } from '@/lib/assets';
+import {
+  buildMetadata,
+  isoDate,
+  jsonLdBreadcrumbs,
+  jsonLdBlogPosting,
+} from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -19,21 +26,31 @@ interface BlogDetailProps {
 }
 
 export async function generateMetadata({ params }: BlogDetailProps): Promise<Metadata> {
-  const post = await getBlogPost(params.id);
+  const [post, profile] = await Promise.all([getBlogPost(params.id), getProfile()]);
 
   if (!post) {
-    return { title: 'Article not found' };
+    return {
+      title: 'Article not found',
+      robots: { index: false, follow: false },
+    };
   }
 
-  return {
+  const published = isoDate(post.date);
+  return buildMetadata({
+    profile,
     title: post.title,
-    description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-    },
-  };
+    description: post.excerpt || `${post.title} — article by ${post.author || profile.name}`,
+    path: `/blog/${encodeURIComponent(post.id)}`,
+    image: post.imageUrl,
+    imageAlt: post.title,
+    type: 'article',
+    keywords: [...(post.tags ?? []), post.category].filter(Boolean),
+    publishedTime: published,
+    modifiedTime: published,
+    authors: [post.author || profile.name],
+    section: post.category,
+    tags: post.tags,
+  });
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailProps) {
@@ -52,6 +69,19 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
       <ReadingProgress />
       <Background />
       <BlogHeader name={profile.name} />
+      <JsonLd
+        data={[
+          jsonLdBlogPosting(post, profile),
+          jsonLdBreadcrumbs(
+            [
+              { name: 'Home', path: '/' },
+              { name: 'Articles', path: '/blog' },
+              { name: post.title, path: `/blog/${encodeURIComponent(post.id)}` },
+            ],
+            profile,
+          ),
+        ]}
+      />
 
       <main className="relative px-4 pb-20 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
         <article className="mx-auto max-w-3xl">
@@ -114,7 +144,10 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={assetUrl(post.imageUrl)}
-                  alt={post.title}
+                  alt={`${post.title} cover image`}
+                  width={1200}
+                  height={675}
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               ) : (

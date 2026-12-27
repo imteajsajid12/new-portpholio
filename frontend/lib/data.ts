@@ -25,6 +25,11 @@ export const profile: Profile = {
   available: true,
   resumeUrl: '#',
   avatarUrl: '',
+  siteUrl: '',
+  seoTitle: '',
+  seoDescription: '',
+  seoKeywords: '',
+  ogImage: '',
   heroTech: [
     { name: 'React', icon: 'devicon-react-original', color: 'text-cyan-400' },
     { name: 'Node.js', icon: 'devicon-nodejs-plain', color: 'text-green-500' },

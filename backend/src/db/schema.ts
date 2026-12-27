@@ -38,6 +38,11 @@ CREATE TABLE IF NOT EXISTS profile (
   available INTEGER NOT NULL,
   resume_url TEXT NOT NULL,
   avatar_url TEXT NOT NULL DEFAULT '',
+  site_url TEXT NOT NULL DEFAULT '',
+  seo_title TEXT NOT NULL DEFAULT '',
+  seo_description TEXT NOT NULL DEFAULT '',
+  seo_keywords TEXT NOT NULL DEFAULT '',
+  og_image TEXT NOT NULL DEFAULT '',
   hero_tech TEXT NOT NULL DEFAULT '[]',
   social TEXT NOT NULL,
   roles TEXT NOT NULL,
@@ -216,6 +221,18 @@ export async function createSchema(): Promise<void> {
   );
   if (!profileColumns.some((column) => column.name === 'avatar_url')) {
     await addColumn('profile', 'avatar_url', "TEXT NOT NULL DEFAULT ''");
+  }
+  const profileSeoColumns: Array<[string, string]> = [
+    ['site_url', "TEXT NOT NULL DEFAULT ''"],
+    ['seo_title', "TEXT NOT NULL DEFAULT ''"],
+    ['seo_description', "TEXT NOT NULL DEFAULT ''"],
+    ['seo_keywords', "TEXT NOT NULL DEFAULT ''"],
+    ['og_image', "TEXT NOT NULL DEFAULT ''"],
+  ];
+  for (const [column, definition] of profileSeoColumns) {
+    if (!profileColumns.some((existing) => existing.name === column)) {
+      await addColumn('profile', column, definition);
+    }
   }
   if (!profileColumns.some((column) => column.name === 'hero_tech')) {
     const added = await addColumn('profile', 'hero_tech', "TEXT NOT NULL DEFAULT '[]'");

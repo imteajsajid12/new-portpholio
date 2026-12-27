@@ -26,6 +26,11 @@ export interface Profile {
   available: boolean;
   resumeUrl: string;
   avatarUrl: string;
+  siteUrl: string;
+  seoTitle: string;
+  seoDescription: string;
+  seoKeywords: string;
+  ogImage: string;
   heroTech: HeroTech[];
   social: { label: string; icon: string; url: string }[];
   roles: string[];

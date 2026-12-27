@@ -2,41 +2,79 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { ToastProvider } from '@/components/ui/Toast';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getProfile } from '@/lib/api';
+import {
+  jsonLdPerson,
+  jsonLdWebsite,
+  profileDescription,
+  profileKeywords,
+  profileTitle,
+  siteUrlFor,
+  socialImageUrl,
+} from '@/lib/seo';
 import './globals.css';
 import 'react-quill/dist/quill.snow.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
   const name = profile.name.trim() || 'Portfolio';
-  const role = profile.role.trim();
-  const title = role ? `${name} — ${role}` : name;
-  const cleanBio = profile.bio.replace(/\s+/g, ' ').trim();
-  const description =
-    cleanBio.length > 160 ? `${cleanBio.slice(0, 157).trimEnd()}...` : cleanBio || `${name} — ${role}.`;
+  const title = profileTitle(profile);
+  const description = profileDescription(profile);
+  const siteUrl = siteUrlFor(profile);
+  const image = socialImageUrl(profile, siteUrl);
 
   return {
+    metadataBase: new URL(siteUrl),
     title: {
       default: title,
       template: `%s — ${name}`,
     },
     description,
+    keywords: profileKeywords(profile),
     authors: [{ name }],
+    creator: name,
+    publisher: name,
+    applicationName: name,
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
     openGraph: {
       title,
       description,
       type: 'website',
       siteName: name,
+      url: `${siteUrl}/`,
+      locale: 'en_US',
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [image],
     },
   };
 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const profile = await getProfile();
+
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
@@ -66,6 +104,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="antialiased">
+        <JsonLd data={[jsonLdPerson(profile), jsonLdWebsite(profile)]} />
         <ThemeProvider>
           <ToastProvider>{children}</ToastProvider>
         </ThemeProvider>

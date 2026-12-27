@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import {
   getBlogPost as findBlogPost,
   getGithub as readGithub,
+  getItem,
   getPortfolioData,
   getProfile as readProfile,
   listItems,
@@ -38,6 +39,17 @@ export async function getProjects(req: Request, res: Response): Promise<void> {
       ? projects.filter((project) => project.category === category)
       : projects;
   res.json({ data });
+}
+
+export async function getProject(req: Request, res: Response): Promise<void> {
+  const project = await getItem('projects', String(req.params.id ?? ''));
+
+  if (!project) {
+    res.status(404).json({ error: 'Project not found' });
+    return;
+  }
+
+  res.json({ data: project });
 }
 
 export async function getExperience(_req: Request, res: Response): Promise<void> {

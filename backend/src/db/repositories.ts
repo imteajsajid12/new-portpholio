@@ -450,6 +450,11 @@ function mapProfile(row: Record<string, unknown>): Profile {
     available: Number(row.available ?? 0) !== 0,
     resumeUrl: String(row.resume_url ?? ''),
     avatarUrl: String(row.avatar_url ?? ''),
+    siteUrl: String(row.site_url ?? ''),
+    seoTitle: String(row.seo_title ?? ''),
+    seoDescription: String(row.seo_description ?? ''),
+    seoKeywords: String(row.seo_keywords ?? ''),
+    ogImage: String(row.og_image ?? ''),
     heroTech: parseJson(row.hero_tech, [] as Profile['heroTech']),
     social: parseJson(row.social, [] as Profile['social']),
     roles: parseJson(row.roles, [] as string[]),
@@ -472,7 +477,8 @@ export async function updateProfile(profile: Profile): Promise<Profile> {
   await db.run(
     `UPDATE profile SET
        name = ?, handle = ?, role = ?, tagline = ?, bio = ?, email = ?, phone = ?, location = ?,
-       years_experience = ?, available = ?, resume_url = ?, avatar_url = ?, hero_tech = ?,
+       years_experience = ?, available = ?, resume_url = ?, avatar_url = ?, site_url = ?,
+       seo_title = ?, seo_description = ?, seo_keywords = ?, og_image = ?, hero_tech = ?,
        social = ?, roles = ?, stats = ?, highlights = ?
      WHERE id = 1`,
     [
@@ -488,6 +494,11 @@ export async function updateProfile(profile: Profile): Promise<Profile> {
       profile.available ? 1 : 0,
       profile.resumeUrl,
       profile.avatarUrl,
+      profile.siteUrl,
+      profile.seoTitle,
+      profile.seoDescription,
+      profile.seoKeywords,
+      profile.ogImage,
       JSON.stringify(profile.heroTech),
       JSON.stringify(profile.social),
       JSON.stringify(profile.roles),

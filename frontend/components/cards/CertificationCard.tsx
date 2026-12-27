@@ -19,7 +19,10 @@ export function CertificationCard({ certification }: { certification: Certificat
           <img
             src={assetUrl(certification.imageUrl)}
             alt={`${certification.title} certificate`}
+            width={800}
+            height={500}
             loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

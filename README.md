@@ -95,7 +95,11 @@ Frontend (`frontend/.env.local`):
 
 ```
 NEXT_PUBLIC_API_URL=http://localhost:4000
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+`NEXT_PUBLIC_SITE_URL` is optional; it defines the canonical origin used for SEO metadata,
+sitemap and social images when the profile's **Site URL** is blank.
 
 Backend (`backend/.env`):
 
@@ -215,6 +219,24 @@ validates the magic bytes, and serves the result from `/uploads/<file>`.
 - The frontend uses relative `/uploads/...` URLs in production, so uploads work through the
   frontend proxy without hardcoding an origin
 
+## SEO
+
+Every public page renders complete search and social metadata: titles, descriptions, keywords,
+canonical URLs, Open Graph and Twitter cards, and JSON-LD structured data (Person, WebSite,
+BlogPosting, CreativeWork and Breadcrumbs).
+
+- `/sitemap.xml` lists the home page, blog archive, articles (with cover images) and project
+  detail pages.
+- `/robots.txt` allows public pages and blocks `/admin` and `/api/`.
+- `/og` generates a branded 1200×630 social share card when no image is configured.
+- **Admin → Profile** exposes SEO settings: site URL, SEO title, meta description, keywords and
+  an Open Graph share image with an upload preview.
+- Blog articles and projects can be shared individually at `/blog/<id>` and `/projects/<id>`,
+  each with its own metadata, canonical URL, structured data and image preview.
+
+Set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) on the frontend when the
+canonical origin is not the profile's **Site URL** or the Vercel deployment URL.
+
 ## Public API
 
 | Method | Endpoint | Description |
@@ -224,6 +246,7 @@ validates the magic bytes, and serves the result from `/uploads/<file>`.
 | GET | `/api/profile` | Profile / hero information |
 | GET | `/api/skills` | Skills + skill groups |
 | GET | `/api/projects?category=` | Projects (optionally filtered) |
+| GET | `/api/projects/:id` | Single project by id/slug |
 | GET | `/api/experience` | Work experience |
 | GET | `/api/education` | Education history |
 | GET | `/api/certifications` | Professional certifications |

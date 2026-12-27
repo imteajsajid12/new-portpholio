@@ -265,6 +265,9 @@ export async function saveProfile(req: Request, res: Response): Promise<void> {
   if (previous.avatarUrl !== updated.avatarUrl) {
     await removeUpload(previous.avatarUrl);
   }
+  if (previous.ogImage !== updated.ogImage) {
+    await removeUpload(previous.ogImage);
+  }
 
   res.json({ data: updated });
 }

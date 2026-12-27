@@ -4,16 +4,32 @@ import { BlogHeader } from '@/components/blog/BlogHeader';
 import { BlogCard } from '@/components/cards/BlogCard';
 import { Pagination } from '@/components/ui/Pagination';
 import { Reveal } from '@/components/ui/Reveal';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getBlogPage, getProfile } from '@/lib/api';
+import { buildMetadata, jsonLdBreadcrumbs } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 const PAGE_SIZE = 9;
 
-export const metadata: Metadata = {
-  title: 'Articles',
-  description: 'Thoughts, tutorials, and insights on software engineering, cloud, and product.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfile();
+  return buildMetadata({
+    profile,
+    title: 'Articles',
+    description:
+      'Thoughts, tutorials, and insights on software engineering, cloud, and product.',
+    path: '/blog',
+    keywords: [
+      'articles',
+      'blog',
+      'software engineering',
+      'web development',
+      'cloud',
+      'tutorials',
+    ],
+  });
+}
 
 interface BlogIndexProps {
   searchParams: { page?: string };
@@ -35,6 +51,15 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
     <>
       <Background />
       <BlogHeader name={profile.name} backHref="/" backLabel="Portfolio" />
+      <JsonLd
+        data={jsonLdBreadcrumbs(
+          [
+            { name: 'Home', path: '/' },
+            { name: 'Articles', path: '/blog' },
+          ],
+          profile,
+        )}
+      />
 
       <main className="relative px-4 pb-20 pt-24 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
         <div className="mx-auto max-w-6xl">

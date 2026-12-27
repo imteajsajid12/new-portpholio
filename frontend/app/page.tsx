@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Background } from '@/components/layout/Background';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -12,9 +13,21 @@ import { Projects } from '@/components/sections/Projects';
 import { Blog } from '@/components/sections/Blog';
 import { GitHub } from '@/components/sections/GitHub';
 import { Contact } from '@/components/sections/Contact';
-import { getPortfolioData } from '@/lib/api';
+import { getPortfolioData, getProfile } from '@/lib/api';
+import { buildMetadata, profileDescription, profileTitle } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfile();
+  return buildMetadata({
+    profile,
+    title: profileTitle(profile),
+    description: profileDescription(profile),
+    path: '/',
+    titleAbsolute: true,
+  });
+}
 
 export default async function HomePage() {
   const data = await getPortfolioData();

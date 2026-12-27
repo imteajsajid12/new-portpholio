@@ -17,8 +17,11 @@ export function BlogCard({ post }: { post: BlogPost }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={assetUrl(post.imageUrl)}
-            alt=""
+            alt={`${post.title} cover image`}
+            width={1200}
+            height={675}
             loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (

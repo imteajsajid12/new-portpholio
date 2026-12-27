@@ -1,17 +1,23 @@
+import Link from 'next/link';
 import { TagChip } from '@/components/ui/TagChip';
 import { assetUrl } from '@/lib/assets';
 import type { Project } from '@/lib/types';
 
 export function ProjectCard({ project }: { project: Project }) {
+  const detailsHref = `/projects/${encodeURIComponent(project.id)}`;
+
   return (
-    <div className="glass card-hover group overflow-hidden rounded-2xl">
+    <article className="glass card-hover group overflow-hidden rounded-2xl">
       <div className={`relative aspect-video overflow-hidden bg-gradient-to-br ${project.gradient}`}>
         {project.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={assetUrl(project.imageUrl)}
             alt={`${project.title} preview`}
+            width={1200}
+            height={675}
             loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -45,7 +51,9 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="p-5 sm:p-6">
         <h3 className="mb-2 break-words text-lg font-bold transition group-hover:text-brand-400 sm:text-xl">
-          {project.title}
+          <Link href={detailsHref} className="focus:outline-none">
+            {project.title}
+          </Link>
         </h3>
         <p className="mb-4 break-words text-sm leading-relaxed text-gray-400">
           {project.description}
@@ -55,7 +63,19 @@ export function ProjectCard({ project }: { project: Project }) {
             <TagChip key={tag}>{tag}</TagChip>
           ))}
         </div>
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <Link
+            href={detailsHref}
+            aria-label={`View details for ${project.title}`}
+            className="inline-flex items-center gap-2 text-sm font-medium text-brand-400 transition-all hover:gap-3"
+          >
+            View details <i className="fas fa-arrow-right text-xs" />
+          </Link>
+          <span className="text-[11px] uppercase tracking-wider text-gray-500">
+            {project.category}
+          </span>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

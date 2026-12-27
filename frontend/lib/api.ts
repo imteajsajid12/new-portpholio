@@ -1,5 +1,5 @@
 import { blog as fallbackBlog, portfolio as fallbackData, profile as fallbackProfile } from './data';
-import type { BlogPost, PaginationMeta, PortfolioData, Profile } from './types';
+import type { BlogPost, PaginationMeta, PortfolioData, Profile, Project } from './types';
 
 const API_URL = (() => {
   const bound = process.env.BACKEND_URL?.trim();
@@ -109,6 +109,23 @@ export async function getBlogPage(page = 1, limit = 9): Promise<BlogPage> {
       hasPrev: safePage > 1,
     },
   };
+}
+
+/**
+ * Loads projects for related-work lists and navigation.
+ */
+export async function getProjects(): Promise<Project[]> {
+  const data = await fetchJson<Project[]>('/api/projects');
+  return data ?? fallbackData.projects;
+}
+
+/**
+ * Loads a single project by id, falling back to bundled content.
+ */
+export async function getProject(id: string): Promise<Project | null> {
+  const data = await fetchJson<Project>(`/api/projects/${encodeURIComponent(id)}`);
+  if (data) return data;
+  return fallbackData.projects.find((project) => project.id === id) ?? null;
 }
 
 /**

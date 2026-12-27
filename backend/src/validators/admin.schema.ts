@@ -67,6 +67,20 @@ export const profileSchema = z.object({
   available: z.boolean(),
   resumeUrl: z.string(),
   avatarUrl: z.string().max(600).optional().default(''),
+  siteUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .optional()
+    .default('')
+    .refine(
+      (value) => value === '' || /^https?:\/\/[^\s]+$/i.test(value),
+      'Enter a full URL starting with http:// or https://',
+    ),
+  seoTitle: z.string().trim().max(120).optional().default(''),
+  seoDescription: z.string().trim().max(320).optional().default(''),
+  seoKeywords: z.string().trim().max(300).optional().default(''),
+  ogImage: z.string().trim().max(600).optional().default(''),
   heroTech: z
     .array(
       z.object({
